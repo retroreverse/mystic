@@ -1,0 +1,30 @@
+[project]
+name = "mystic105"
+root = "."
+src = "src"
+matched = "matched.txt"
+build = "build"
+
+[binary]
+exe = "original/MYSTIC.EXE"
+ovr = "original/MYSTIC.OVR"
+dgroup_para = 0x1600
+
+[toolchain]
+profile = "turbo-pascal"
+home = "<toolchains>/tp700-oct05"
+dos = "emu2"
+opts = "/B /GS /GP /$G+ /$O+"
+
+[pascal]
+program = "MYSTIC"
+globals_unit = "MCOMMON"
+units_file = "re/units.toml"
+symbols_file = "re/symbols.toml"
+dseg_file = "re/dseg.toml"
+rtl_units = ["SYSTEM", "CRT", "DOS", "OVERLAY"]
+data_pad = 64
+code_pad_procs = 1
+
+[pascal.gate]
+exact_rebuild = true

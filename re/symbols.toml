@@ -1,0 +1,2517 @@
+# Turbo Pascal routine symbol registry (offset & size within unit code segment)
+
+[[symbol]]
+unit = "AVIEW"
+name = "Get_Arc_Type"
+offset = 0x0005
+size = 0xEC
+level = "L1"
+signature = "function Get_Arc_Type(Name: String): Char;"
+stub_offset = 0x003E
+
+[[symbol]]
+unit = "AVIEW"
+name = "TGeneralArchive.Done"
+offset = 0x00F1
+size = 0xF
+level = "L1"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "AVIEW"
+name = "TArchive.Init"
+offset = 0x0100
+size = 0x29
+level = "L1"
+stub_offset = 0x0025
+
+[[symbol]]
+unit = "AVIEW"
+name = "TArchive.Done"
+offset = 0x0129
+size = 0x44
+level = "L1"
+stub_offset = 0x002A
+
+[[symbol]]
+unit = "AVIEW"
+name = "TArchive.Name"
+offset = 0x016D
+size = 0x173
+level = "L1"
+stub_offset = 0x002F
+
+[[symbol]]
+unit = "AVIEW"
+name = "TArchive.FindFirst"
+offset = 0x02E0
+size = 0x3D
+level = "L1"
+stub_offset = 0x0034
+
+[[symbol]]
+unit = "AVIEW"
+name = "TArchive.FindNext"
+offset = 0x031D
+size = 0x3D
+level = "L1"
+stub_offset = 0x0039
+
+[[symbol]]
+unit = "AVIEWARJ"
+name = "TArjArchive.Init"
+offset = 0x0000
+size = 0x29
+level = "L1"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "AVIEWARJ"
+name = "TArjArchive.GetHeader"
+offset = 0x0029
+size = 0x17A
+level = "L1"
+
+[[symbol]]
+unit = "AVIEWARJ"
+name = "TArjArchive.FindFirst"
+offset = 0x01A3
+size = 0x32
+level = "L1"
+stub_offset = 0x0025
+
+[[symbol]]
+unit = "AVIEWARJ"
+name = "TArjArchive.FindNext"
+offset = 0x01D5
+size = 0x15
+level = "L1"
+stub_offset = 0x002A
+
+[[symbol]]
+unit = "AVIEWLZH"
+name = "TLzhArchive.Init"
+offset = 0x0000
+size = 0x34
+level = "L1"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "AVIEWLZH"
+name = "TLzhArchive.GetHeader"
+offset = 0x0034
+size = 0xF8
+level = "L1"
+
+[[symbol]]
+unit = "AVIEWLZH"
+name = "TLzhArchive.FindFirst"
+offset = 0x012C
+size = 0x24
+level = "L1"
+stub_offset = 0x0025
+
+[[symbol]]
+unit = "AVIEWLZH"
+name = "TLzhArchive.FindNext"
+offset = 0x0150
+size = 0x15
+level = "L1"
+stub_offset = 0x002A
+
+[[symbol]]
+unit = "AVIEWRAR"
+name = "TRarArchive.Init"
+offset = 0x0000
+size = 0x16
+level = "L1"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "AVIEWRAR"
+name = "TRarArchive.FindFirst"
+offset = 0x0016
+size = 0xA1
+level = "L1"
+stub_offset = 0x0025
+
+[[symbol]]
+unit = "AVIEWRAR"
+name = "TRarArchive.FindNext"
+offset = 0x00B7
+size = 0x11E
+level = "L1"
+stub_offset = 0x002A
+
+[[symbol]]
+unit = "AVIEWZIP"
+name = "TZipArchive.Init"
+offset = 0x0000
+size = 0x27
+level = "L1"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "AVIEWZIP"
+name = "TZipArchive.GetHeader"
+offset = 0x0027
+size = 0x14B
+level = "L1"
+
+[[symbol]]
+unit = "AVIEWZIP"
+name = "TZipArchive.FindFirst"
+offset = 0x0172
+size = 0xBC
+level = "L1"
+stub_offset = 0x0025
+
+[[symbol]]
+unit = "AVIEWZIP"
+name = "TZipArchive.FindNext"
+offset = 0x022E
+size = 0x15
+level = "L1"
+stub_offset = 0x002A
+
+[[symbol]]
+unit = "BBSDOORS"
+name = "ExecuteDoor"
+offset = 0x0D69
+size = 0x1C9
+level = "L2"
+signature = "procedure ExecuteDoor(Format: Byte; Cmd: String)"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "BBSGEN"
+name = "Editor"
+offset = 0x0000
+size = 0x74
+level = "L2"
+signature = "function Editor(var Lines: Byte; MaxLen, MaxLines: Byte; TEdit, Forced: Boolean): Boolean;"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "BBSGEN"
+name = "Upgrade_User_Level"
+offset = 0x0074
+size = 0x13D
+level = "L2"
+signature = "procedure Upgrade_User_Level(A: Boolean; var U: UserRec; Level: Byte)"
+stub_offset = 0x0025
+
+[[symbol]]
+unit = "BBSGEN"
+name = "AutoSig_Edit"
+offset = 0x01BD
+size = 0x1B7
+level = "L2"
+signature = "procedure AutoSig_Edit;"
+stub_offset = 0x0034
+
+[[symbol]]
+unit = "BBSGEN"
+name = "AutoSig_View"
+offset = 0x0380
+size = 0xE9
+level = "L2"
+signature = "procedure AutoSig_View;"
+stub_offset = 0x0039
+
+[[symbol]]
+unit = "BBSGEN"
+name = "Add_Booth"
+offset = 0x046F
+size = 0x36D
+level = "L2"
+signature = "procedure Add_Booth;"
+stub_offset = 0x006B
+
+[[symbol]]
+unit = "BBSGEN"
+name = "Voting_Result"
+offset = 0x07DC
+size = 0x309
+level = "L2"
+signature = "procedure Voting_Result(N: Integer);"
+stub_offset = 0x0075
+
+[[symbol]]
+unit = "BBSGEN"
+name = "Voting_Booth"
+offset = 0x0AE5
+size = 0x455
+level = "L2"
+signature = "procedure Voting_Booth(A: Boolean; N: Integer);"
+stub_offset = 0x0070
+
+[[symbol]]
+unit = "BBSGEN"
+name = "ShowRandomQuote"
+offset = 0x0F3A
+size = 0x16D
+level = "L2"
+signature = "procedure ShowRandomQuote;"
+stub_offset = 0x0066
+
+[[symbol]]
+unit = "BBSGEN"
+name = "Add_BBS_List"
+offset = 0x118A
+size = 0x479
+level = "L2"
+signature = "procedure Add_BBS_List(S: String);"
+stub_offset = 0x002F
+
+[[symbol]]
+unit = "BBSGEN"
+name = "View_BBS_List"
+offset = 0x162D
+size = 0x510
+level = "L2"
+signature = "procedure View_BBS_List(A: Boolean; S: String);"
+stub_offset = 0x002A
+
+[[symbol]]
+unit = "BBSGEN"
+name = "ShowOneLiners"
+offset = 0x1B4F
+size = 0x355
+level = "L2"
+signature = "procedure ShowOneLiners(S: String);"
+stub_offset = 0x0061
+
+[[symbol]]
+unit = "BBSGEN"
+name = "Edit_User_Settings"
+offset = 0x1EA6
+size = 0x149
+level = "L2"
+signature = "procedure Edit_User_Settings(N: Byte);"
+stub_offset = 0x005C
+
+[[symbol]]
+unit = "BBSGEN"
+name = "Add_TimeBank"
+offset = 0x1FF0
+size = 0xA6
+level = "L2"
+signature = "procedure Add_TimeBank;"
+stub_offset = 0x0052
+
+[[symbol]]
+unit = "BBSGEN"
+name = "Get_TimeBank"
+offset = 0x2097
+size = 0x65
+level = "L2"
+signature = "procedure Get_TimeBank;"
+stub_offset = 0x0057
+
+[[symbol]]
+unit = "BBSGEN"
+name = "ShowUserList"
+offset = 0x2104
+size = 0x20c
+level = "L2"
+signature = "procedure ShowUserList(S: String);"
+stub_offset = 0x003E
+
+[[symbol]]
+unit = "BBSGEN"
+name = "PageForSysopChat"
+offset = 0x2352
+size = 0x21C
+level = "L2"
+signature = "procedure PageForSysopChat(A: Boolean);"
+stub_offset = 0x0043
+
+[[symbol]]
+unit = "BBSGEN"
+name = "Show_Whos_Online"
+offset = 0x2578
+size = 0x189
+level = "L2"
+signature = "procedure Show_Whos_Online;"
+stub_offset = 0x0048
+
+[[symbol]]
+unit = "BBSGEN"
+name = "ShowLastCallers"
+offset = 0x2701
+size = 0x154
+level = "L2"
+signature = "procedure ShowLastCallers;"
+stub_offset = 0x004D
+
+[[symbol]]
+unit = "BBSGEN"
+name = "CheckNodeMessages"
+offset = 0x286C
+size = 0x210
+level = "L2"
+signature = "procedure CheckNodeMessages;"
+stub_offset = 0x007A
+
+[[symbol]]
+unit = "BBSGEN"
+name = "Send_Node_Message"
+offset = 0x2A9A
+size = 0x3f6
+level = "L2"
+signature = "procedure Send_Node_Message(Mode: Byte; S: String; Channel: Byte);"
+stub_offset = 0x007F
+
+[[symbol]]
+unit = "BBSGEN"
+name = "Node_Chat"
+offset = 0x3519
+size = 0x549
+level = "L2"
+signature = "procedure Node_Chat;"
+stub_offset = 0x0084
+
+[[symbol]]
+unit = "BBSMENU"
+name = "ExecuteCommand"
+offset = 0x0045
+size = 0xAF4
+level = "L2"
+signature = "function ExecuteCommand(Cmd, Data: String): Boolean;"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "BBSMENU"
+name = "LoadMenu"
+offset = 0x0B39
+size = 0xE32
+level = "L2"
+signature = "function LoadMenu(A, B, C: Boolean): Byte;"
+stub_offset = 0x0025
+
+[[symbol]]
+unit = "BBSMENU"
+name = "ExecuteMenu"
+offset = 0x196B
+size = 0x2D7
+level = "L2"
+signature = "procedure ExecuteMenu(A, B, C: Boolean);"
+stub_offset = 0x002A
+
+[[symbol]]
+unit = "BBSUSER"
+name = "SearchUser"
+offset = 0x0007
+size = 0x156
+level = "L2"
+signature = "function SearchUser(var Str: String30; RealName: Boolean): Boolean;"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "BBSUSER"
+name = "FindUser"
+offset = 0x015D
+size = 0xE2
+level = "L2"
+signature = "function FindUser(Str: String30; SetNum: Boolean): Boolean;"
+stub_offset = 0x0025
+
+[[symbol]]
+unit = "BBSUSER"
+name = "GetMatrixUser"
+offset = 0x023F
+size = 0x193
+level = "L2"
+signature = "function GetMatrixUser: Boolean;"
+stub_offset = 0x002A
+
+[[symbol]]
+unit = "BBSUSER"
+name = "GetGraphics"
+offset = 0x03D2
+size = 0x47
+level = "L2"
+signature = "procedure GetGraphics;"
+stub_offset = 0x002F
+
+[[symbol]]
+unit = "BBSUSER"
+name = "GetEditor"
+offset = 0x0419
+size = 0x16A
+level = "L2"
+signature = "procedure GetEditor(Edit: Boolean);"
+stub_offset = 0x0075
+
+[[symbol]]
+unit = "BBSUSER"
+name = "GetRealName"
+offset = 0x0583
+size = 0xF4
+level = "L2"
+signature = "procedure GetRealName(Edit: Boolean);"
+stub_offset = 0x0066
+
+[[symbol]]
+unit = "BBSUSER"
+name = "GetAlias"
+offset = 0x0677
+size = 0xBE
+level = "L2"
+signature = "procedure GetAlias(Edit: Boolean);"
+stub_offset = 0x006B
+
+[[symbol]]
+unit = "BBSUSER"
+name = "GetAddress"
+offset = 0x0735
+size = 0x8B
+level = "L2"
+signature = "procedure GetAddress(Edit: Boolean);"
+stub_offset = 0x0039
+
+[[symbol]]
+unit = "BBSUSER"
+name = "GetCityState"
+offset = 0x07C0
+size = 0x8B
+level = "L2"
+signature = "procedure GetCityState(Edit: Boolean);"
+stub_offset = 0x003E
+
+[[symbol]]
+unit = "BBSUSER"
+name = "GetZipCode"
+offset = 0x084B
+size = 0x8B
+level = "L2"
+signature = "procedure GetZipCode(Edit: Boolean);"
+stub_offset = 0x0043
+
+[[symbol]]
+unit = "BBSUSER"
+name = "GetHomePhone"
+offset = 0x08D6
+size = 0xC9
+level = "L2"
+signature = "procedure GetHomePhone(Edit: Boolean);"
+stub_offset = 0x0048
+
+[[symbol]]
+unit = "BBSUSER"
+name = "GetDataPhone"
+offset = 0x099F
+size = 0xCA
+level = "L2"
+signature = "procedure GetDataPhone(Edit: Boolean);"
+stub_offset = 0x004D
+
+[[symbol]]
+unit = "BBSUSER"
+name = "GetBirthDate"
+offset = 0x0A69
+size = 0xA8
+level = "L2"
+signature = "procedure GetBirthDate(Edit: Boolean);"
+stub_offset = 0x0052
+
+[[symbol]]
+unit = "BBSUSER"
+name = "GetGender"
+offset = 0x0B11
+size = 0x52
+level = "L2"
+signature = "procedure GetGender(Edit: Boolean);"
+stub_offset = 0x0057
+
+[[symbol]]
+unit = "BBSUSER"
+name = "GetDateFormat"
+offset = 0x0B63
+size = 0x63
+level = "L2"
+signature = "procedure GetDateFormat(Edit: Boolean);"
+stub_offset = 0x0034
+
+[[symbol]]
+unit = "BBSUSER"
+name = "GetFileList"
+offset = 0x0BC6
+size = 0x63
+level = "L2"
+signature = "procedure GetFileList(Edit: Boolean);"
+stub_offset = 0x007A
+
+[[symbol]]
+unit = "BBSUSER"
+name = "GetScreenLength"
+offset = 0x0C29
+size = 0x75
+level = "L2"
+signature = "procedure GetScreenLength(Edit: Boolean);"
+stub_offset = 0x005C
+
+[[symbol]]
+unit = "BBSUSER"
+name = "GetPassword"
+offset = 0x0C9E
+size = 0x16D
+level = "L2"
+signature = "procedure GetPassword(Edit: Boolean);"
+stub_offset = 0x0061
+
+[[symbol]]
+unit = "BBSUSER"
+name = "GetLanguage"
+offset = 0x0E0B
+size = 0x228
+level = "L2"
+signature = "procedure GetLanguage;"
+stub_offset = 0x0070
+
+[[symbol]]
+unit = "BBSUSER"
+name = "CreateNewUser"
+offset = 0x1033
+size = 0x674
+level = "L2"
+signature = "procedure CreateNewUser;"
+stub_offset = 0x0089
+
+[[symbol]]
+unit = "BBSUSER"
+name = "User_Logon2"
+offset = 0x16A7
+size = 0x355
+level = "L2"
+signature = "procedure User_Logon2;"
+stub_offset = 0x0084
+
+[[symbol]]
+unit = "BBSUSER"
+name = "User_Logon"
+offset = 0x19FC
+size = 0x323
+level = "L2"
+signature = "procedure User_Logon;"
+stub_offset = 0x007F
+
+[[symbol]]
+unit = "BBS_WFC"
+name = "HangUp"
+offset = 0x0229
+size = 0x2EF
+level = "L2"
+signature = "procedure HangUp;"
+stub_offset = 0x0025
+
+[[symbol]]
+unit = "BBS_WFC"
+name = "ModemOffHook"
+offset = 0x0518
+size = 0x357
+level = "L2"
+signature = "procedure ModemOffHook;"
+stub_offset = 0x002A
+
+[[symbol]]
+unit = "BBS_WFC"
+name = "WaitForCaller"
+offset = 0x086F
+size = 0x418
+level = "L2"
+signature = "procedure WaitForCaller;"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "CFGARC"
+name = "Configuration_ArchiveEditor"
+offset = 0x015B
+size = 0x51F
+level = "L2"
+signature = "procedure Configuration_ArchiveEditor;"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "CFGEVENT"
+name = "Configuration_EventEditor"
+offset = 0x01E7
+size = 0x8AB
+level = "L2"
+signature = "procedure Configuration_EventEditor;"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "CFGFILE"
+name = "Configuration_FileBaseEditor"
+offset = 0x028B
+size = 0xAE2
+level = "L2"
+signature = "procedure Configuration_FileBaseEditor;"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "CFGGROUP"
+name = "EditFileGroups"
+offset = 0x011B
+size = 0x3F0
+level = "L2"
+signature = "procedure EditFileGroups;"
+
+[[symbol]]
+unit = "CFGGROUP"
+name = "EditMessageGroups"
+offset = 0x061E
+size = 0x3F0
+level = "L2"
+signature = "procedure EditMessageGroups;"
+
+[[symbol]]
+unit = "CFGGROUP"
+name = "Configuration_GroupEditor"
+offset = 0x0A49
+size = 0x56
+level = "L2"
+signature = "procedure Configuration_GroupEditor;"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "CFGLANG"
+name = "Configuration_LanguageEditor"
+offset = 0x02E0
+size = 0x89E
+level = "L2"
+signature = "procedure Configuration_LanguageEditor;"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "CFGMENU"
+name = "Menu_Editor"
+offset = 0x141F
+size = 0x46A
+level = "L2"
+signature = "procedure Menu_Editor;"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "CFGMSG"
+name = "Configuration_MessageBaseEditor"
+offset = 0x03F6
+size = 0x1125
+level = "L2"
+signature = "procedure Configuration_MessageBaseEditor;"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "CFGPROT"
+name = "Configuration_ProtocolEditor"
+offset = 0x0180
+size = 0x517
+level = "L2"
+signature = "procedure Configuration_ProtocolEditor;"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "CFGSEC"
+name = "Configuration_SecurityEditor"
+offset = 0x0224
+size = 0x7CC
+level = "L2"
+signature = "procedure Configuration_SecurityEditor;"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "CFGSYS"
+name = "Configuration_MainMenu"
+offset = 0x0CAE
+size = 0x29CF
+level = "L2"
+signature = "procedure Configuration_MainMenu;"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "CFGUSER"
+name = "Configuration_UserEditor"
+offset = 0x03DB
+size = 0x1289
+level = "L2"
+signature = "procedure Configuration_UserEditor(LocalEdit, OneUser: Boolean)"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "CFGVOTE"
+name = "Vote_Editor"
+offset = 0x0270
+size = 0x9A0
+level = "L2"
+signature = "procedure Vote_Editor;"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "CRT"
+name = "res12_init"
+offset = 0x000D
+size = 0x613
+level = "L0"
+is_init = true
+
+[[symbol]]
+unit = "EDITFULL"
+name = "AnsiEditor"
+offset = 0x1407
+size = 0x494
+level = "L2"
+signature = "function AnsiEditor(var Lines: Byte; WrapPos, MaxLines: Byte; TEdit, Forced: Boolean): Boolean;"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "EDITLINE"
+name = "Quote"
+offset = 0x000E
+size = 0x23E
+level = "L2"
+signature = "procedure Quote;"
+
+[[symbol]]
+unit = "EDITLINE"
+name = "Commands"
+offset = 0x0254
+size = 0xDF
+level = "L2"
+signature = "procedure Commands;"
+nested_in = "LineEditor"
+
+[[symbol]]
+unit = "EDITLINE"
+name = "FullRedraw"
+offset = 0x0334
+size = 0xE2
+level = "L2"
+signature = "procedure FullRedraw;"
+nested_in = "LineEditor"
+
+[[symbol]]
+unit = "EDITLINE"
+name = "GetText"
+offset = 0x041A
+size = 0x260
+level = "L2"
+signature = "procedure GetText;"
+nested_in = "LineEditor"
+
+[[symbol]]
+unit = "EDITLINE"
+name = "LineEditor"
+offset = 0x067A
+size = 0x80
+level = "L2"
+signature = "function LineEditor(var Lines: Byte; MaxLen, MaxLine: Byte; TEdit, Forced: Boolean): Boolean;"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "FOSSIL"
+name = "TFossil.Create"
+offset = 0x0000
+size = 0x1C
+level = "L1"
+signature = "constructor Create;"
+
+[[symbol]]
+unit = "FOSSIL"
+name = "TFossil.Done"
+offset = 0x001C
+size = 0x15
+level = "L1"
+signature = "destructor Done;"
+
+[[symbol]]
+unit = "FOSSIL"
+name = "TFossil.InitPort"
+offset = 0x0031
+size = 0xA1
+level = "L1"
+signature = "function InitPort(Port: Word; BaudRate: LongInt): Boolean;"
+
+[[symbol]]
+unit = "FOSSIL"
+name = "TFossil.DeinitPort"
+offset = 0x00D2
+size = 0x16
+level = "L1"
+signature = "procedure DeinitPort;"
+
+[[symbol]]
+unit = "FOSSIL"
+name = "TFossil.Carrier"
+offset = 0x00E8
+size = 0x2F
+level = "L1"
+signature = "function Carrier: Boolean;"
+
+[[symbol]]
+unit = "FOSSIL"
+name = "TFossil.CharReady"
+offset = 0x0117
+size = 0x2F
+level = "L1"
+signature = "function CharReady: Boolean;"
+
+[[symbol]]
+unit = "FOSSIL"
+name = "TFossil.SendChar"
+offset = 0x0146
+size = 0x19
+level = "L1"
+signature = "procedure SendChar(Value: Char);"
+
+[[symbol]]
+unit = "FOSSIL"
+name = "TFossil.ReadChar"
+offset = 0x015F
+size = 0x16
+level = "L1"
+signature = "function ReadChar: Char;"
+
+[[symbol]]
+unit = "FOSSIL"
+name = "TFossil.PurgeInput"
+offset = 0x0175
+size = 0x16
+level = "L1"
+signature = "procedure PurgeInput;"
+
+[[symbol]]
+unit = "FOSSIL"
+name = "TFossil.PurgeOutput"
+offset = 0x018B
+size = 0x16
+level = "L1"
+signature = "procedure PurgeOutput;"
+
+[[symbol]]
+unit = "FOSSIL"
+name = "TFossil.SetDTR"
+offset = 0x01A1
+size = 0x19
+level = "L1"
+signature = "procedure SetDTR(Enabled: Boolean);"
+
+[[symbol]]
+unit = "FOSSIL"
+name = "TFossil.SetFlowControl"
+offset = 0x01BA
+size = 0x28
+level = "L1"
+signature = "procedure SetFlowControl(CTS, XON: Boolean);"
+
+[[symbol]]
+unit = "MANSI"
+name = "ParseNumber"
+offset = 0x0000
+size = 0xA0
+level = "L2"
+signature = "function ParseNumber(var Params: String): Integer;"
+
+[[symbol]]
+unit = "MANSI"
+name = "ResetState"
+offset = 0x00A0
+size = 0xF
+level = "L2"
+signature = "procedure ResetState;"
+
+[[symbol]]
+unit = "MANSI"
+name = "CursorMove"
+offset = 0x00AF
+size = 0x43
+level = "L2"
+signature = "procedure CursorMove;"
+
+[[symbol]]
+unit = "MANSI"
+name = "CursorUp"
+offset = 0x00F2
+size = 0x55
+level = "L2"
+signature = "procedure CursorUp;"
+
+[[symbol]]
+unit = "MANSI"
+name = "CursorDown"
+offset = 0x0147
+size = 0x3C
+level = "L2"
+signature = "procedure CursorDown;"
+
+[[symbol]]
+unit = "MANSI"
+name = "CursorLeft"
+offset = 0x0183
+size = 0x55
+level = "L2"
+signature = "procedure CursorLeft;"
+
+[[symbol]]
+unit = "MANSI"
+name = "CursorRight"
+offset = 0x01D8
+size = 0x55
+level = "L2"
+signature = "procedure CursorRight;"
+
+[[symbol]]
+unit = "MANSI"
+name = "CheckCode"
+offset = 0x022D
+size = 0x26D
+level = "L2"
+signature = "procedure CheckCode(Ch: Char);"
+
+[[symbol]]
+unit = "MANSI"
+name = "AnsiWriteChar"
+offset = 0x049A
+size = 0x8E
+level = "L2"
+signature = "procedure AnsiWriteChar(Ch: Char);"
+
+[[symbol]]
+unit = "MFILEIO"
+name = "ioReset"
+offset = 0x0000
+size = 0x4E
+level = "L2"
+signature = "function ioReset(var F: File; RecSize: Word): Boolean;"
+
+[[symbol]]
+unit = "MFILEIO"
+name = "ioBlockRead"
+offset = 0x004E
+size = 0x58
+level = "L2"
+signature = "function ioBlockRead(var F: File; var Rec; Count: Word; var ReadCount: Word): Boolean;"
+
+[[symbol]]
+unit = "MFILEIO"
+name = "ioBlockWrite"
+offset = 0x00A6
+size = 0x57
+level = "L2"
+signature = "function ioBlockWrite(var F: File; var Rec; Count: Word): Boolean;"
+
+[[symbol]]
+unit = "MFILEIO"
+name = "LockFileRegion"
+offset = 0x00FD
+size = 0x5F
+level = "L2"
+signature = "function LockFileRegion(var F: File; Start, Count: LongInt): Word;"
+
+[[symbol]]
+unit = "MFILEIO"
+name = "DosLockRegion"
+offset = 0x015C
+size = 0x9E
+level = "L2"
+signature = "function DosLockRegion(var F: File; Start, Count: LongInt): Word;"
+
+[[symbol]]
+unit = "MFILEIO"
+name = "UnlockFileRegion"
+offset = 0x01FA
+size = 0x9E
+level = "L2"
+signature = "function UnlockFileRegion(var F: File; Start, Count: LongInt): Word;"
+
+[[symbol]]
+unit = "MFILEIO"
+name = "LowWord"
+offset = 0x0298
+size = 0x1B
+level = "L2"
+signature = "function LowWord(Value: LongInt): Word;"
+
+[[symbol]]
+unit = "MFILEIO"
+name = "HighWord"
+offset = 0x02B3
+size = 0x1E
+level = "L2"
+signature = "function HighWord(Value: LongInt): Word;"
+
+[[symbol]]
+unit = "MFILEIO"
+name = "FileLength"
+offset = 0x02D1
+size = 0x59
+level = "L2"
+signature = "function FileLength(Name: String): LongInt;"
+
+[[symbol]]
+unit = "MFILEIO"
+name = "ReadFile"
+offset = 0x032A
+size = 0x3B
+level = "L2"
+signature = "function ReadFile(Name: String; var Rec; Count: Word): Word;"
+
+[[symbol]]
+unit = "MFILEIO"
+name = "ReadFileAt"
+offset = 0x0365
+size = 0xE7
+level = "L2"
+signature = "function ReadFileAt(Name: String; var Rec; Count: Word; Position: LongInt): Word;"
+
+[[symbol]]
+unit = "MFILEIO"
+name = "WriteFile"
+offset = 0x044C
+size = 0x3B
+level = "L2"
+signature = "function WriteFile(Name: String; var Rec; Count: Word): Word;"
+
+[[symbol]]
+unit = "MFILEIO"
+name = "WriteFileAt"
+offset = 0x0487
+size = 0x100
+level = "L2"
+signature = "function WriteFileAt(Name: String; var Rec; Count: Word; Position: LongInt): Word;"
+
+[[symbol]]
+unit = "MFILEIO"
+name = "ExtendFile"
+offset = 0x0587
+size = 0x1DE
+level = "L2"
+signature = "function ExtendFile(Name: String; NewSize: LongInt): Word;"
+
+[[symbol]]
+unit = "MFILEIO"
+name = "TempFileName"
+offset = 0x0769
+size = 0x137
+level = "L2"
+signature = "function TempFileName(Path: String): String;"
+
+[[symbol]]
+unit = "MSTRINGS"
+name = "strStripLow"
+offset = 0x0000
+size = 0x27
+level = "L2"
+signature = "function strStripLow(S: String): String;"
+
+[[symbol]]
+unit = "MSTRINGS"
+name = "strStripMCI"
+offset = 0x0029
+size = 0x7C
+level = "L2"
+signature = "function strStripMCI(S: String): String;"
+
+[[symbol]]
+unit = "MSTRINGS"
+name = "strMCILen"
+offset = 0x00A7
+size = 0x7C
+level = "L2"
+signature = "function strMCILen(S: String): Byte;"
+
+[[symbol]]
+unit = "MSTRINGS"
+name = "strRep"
+offset = 0x0123
+size = 0x19
+level = "L2"
+signature = "function strRep(Value: Char; Len: Byte): String;"
+
+[[symbol]]
+unit = "MSTRINGS"
+name = "strPadC"
+offset = 0x013C
+size = 0xA2
+level = "L2"
+signature = "function strPadC(S: String; Len: Byte; Value: Char): String;"
+
+[[symbol]]
+unit = "MSTRINGS"
+name = "LoCase"
+offset = 0x01DE
+size = 0x14
+level = "L2"
+signature = "function LoCase(Value: Char): Char;"
+
+[[symbol]]
+unit = "MSTRINGS"
+name = "strS2I"
+offset = 0x01F2
+size = 0x7D
+level = "L2"
+signature = "function strS2I(S: String): LongInt;"
+
+[[symbol]]
+unit = "MSTRINGS"
+name = "strZero"
+offset = 0x0271
+size = 0x74
+level = "L2"
+signature = "function strZero(Num: Word): String;"
+
+[[symbol]]
+unit = "MSTRINGS"
+name = "DateJulian2Str"
+offset = 0x02E7
+size = 0x3CB
+level = "L2"
+signature = "function DateJulian2Str(Stamp: LongInt; Format: Byte): String;"
+
+[[symbol]]
+unit = "MSTRINGS"
+name = "DateDos2Str"
+offset = 0x06B4
+size = 0x165
+level = "L2"
+signature = "function DateDos2Str(Stamp: LongInt; Format: Byte): String;"
+
+[[symbol]]
+unit = "MSTRINGS"
+name = "TimeDos2Str"
+offset = 0x081F
+size = 0x10B
+level = "L2"
+signature = "function TimeDos2Str(Stamp: LongInt; Twelve: Boolean): String;"
+
+[[symbol]]
+unit = "MSTRINGS"
+name = "strI2S"
+offset = 0x092A
+size = 0x31
+level = "L2"
+signature = "function strI2S(Num: LongInt): String;"
+
+[[symbol]]
+unit = "MSTRINGS"
+name = "strComma"
+offset = 0x095D
+size = 0x6D
+level = "L2"
+signature = "function strComma(Num: LongInt): String;"
+
+[[symbol]]
+unit = "MSTRINGS"
+name = "strTitle"
+offset = 0x09CA
+size = 0xAE
+level = "L2"
+signature = "function strTitle(S: String): String;"
+
+[[symbol]]
+unit = "MSTRINGS"
+name = "strPadL"
+offset = 0x0A78
+size = 0x28
+level = "L2"
+signature = "function strPadL(S: String; Len: Byte; Value: Char): String;"
+
+[[symbol]]
+unit = "MSTRINGS"
+name = "strPadR"
+offset = 0x0AA0
+size = 0x2A
+level = "L2"
+signature = "function strPadR(S: String; Len: Byte; Value: Char): String;"
+
+[[symbol]]
+unit = "MSTRINGS"
+name = "strUpper"
+offset = 0x0ACA
+size = 0x26
+level = "L2"
+signature = "function strUpper(S: String): String;"
+
+[[symbol]]
+unit = "MSTRINGS"
+name = "strLower"
+offset = 0x0AF0
+size = 0x75
+level = "L2"
+signature = "function strLower(S: String): String;"
+
+[[symbol]]
+unit = "MSTRINGS"
+name = "strStripL"
+offset = 0x0B65
+size = 0x6C
+level = "L2"
+signature = "function strStripL(S: String; Value: Char): String;"
+
+[[symbol]]
+unit = "MSTRINGS"
+name = "strStripR"
+offset = 0x0BD1
+size = 0x49
+level = "L2"
+signature = "function strStripR(S: String; Value: Char): String;"
+
+[[symbol]]
+unit = "MSTRINGS"
+name = "strStripB"
+offset = 0x0C1A
+size = 0x4E
+level = "L2"
+signature = "function strStripB(S: String; Value: Char): String;"
+
+[[symbol]]
+unit = "MSTRINGS"
+name = "FormatDateTime"
+offset = 0x0C83
+size = 0x4E8
+level = "L2"
+signature = "function FormatDateTime(DT: DateTime; Format: String): String;"
+
+[[symbol]]
+unit = "MSTRINGS"
+name = "MonthName"
+offset = 0x119F
+size = 0x14F
+level = "L2"
+signature = "function MonthName(Month: Word): String;"
+
+[[symbol]]
+unit = "MSTRINGS"
+name = "BufToStr"
+offset = 0x12F0
+size = 0x64
+level = "L2"
+signature = "function BufToStr(var Buf; Len: Byte): String;"
+
+[[symbol]]
+unit = "MSTRINGS"
+name = "StrToBuf"
+offset = 0x1354
+size = 0x72
+level = "L2"
+signature = "procedure StrToBuf(S: String; Len: Byte; var Buf);"
+
+[[symbol]]
+unit = "MSTRINGS"
+name = "DateStr2Julian"
+offset = 0x13C6
+size = 0x210
+level = "L2"
+signature = "function DateStr2Julian(S: String): LongInt;"
+
+[[symbol]]
+unit = "MSTRINGS"
+name = "DateStr2Dos"
+offset = 0x15D6
+size = 0xC2
+level = "L2"
+signature = "function DateStr2Dos(S: String): LongInt;"
+
+[[symbol]]
+unit = "MYSTIC"
+name = "mystic_entry"
+offset = 0x13E1
+size = 0x2F8
+level = "L0"
+is_init = true
+
+[[symbol]]
+unit = "M_CRC"
+name = "Crc32"
+offset = 0x0000
+size = 0x4F
+level = "L2"
+signature = "function Crc32(Octet: Byte; CRC: LongInt): LongInt;"
+
+[[symbol]]
+unit = "M_DATE"
+name = "DateG2J"
+offset = 0x0000
+size = 0xF9
+level = "L2"
+
+[[symbol]]
+unit = "M_DATE"
+name = "DateJ2G"
+offset = 0x00F9
+size = 0x13C
+level = "L2"
+
+[[symbol]]
+unit = "M_DATE"
+name = "UnixToDateTime"
+offset = 0x0235
+size = 0xC1
+level = "L2"
+
+[[symbol]]
+unit = "M_DATE"
+name = "DateTimeToUnix"
+offset = 0x02F6
+size = 0x90
+level = "L2"
+
+[[symbol]]
+unit = "M_DATE"
+name = "DosToUnix"
+offset = 0x0386
+size = 0x2D
+level = "L2"
+
+[[symbol]]
+unit = "SCREENS"
+name = "SaveScreen"
+offset = 0x0000
+size = 0x3F
+level = "L2"
+signature = "procedure SaveScreen(var Image: ScreenImage);"
+
+[[symbol]]
+unit = "SCREENS"
+name = "RestoreScreen"
+offset = 0x003F
+size = 0x3C
+level = "L2"
+signature = "procedure RestoreScreen(var Image: ScreenImage);"
+
+[[symbol]]
+unit = "SPAWNO"
+name = "Init_Spawno"
+offset = 0x111C
+size = 0xA5
+level = "L1"
+signature = "procedure Init_Spawno(SwapDirs: String; SwapTypes, MinRes, ResStack: Integer);"
+
+[[symbol]]
+unit = "SPAWNO"
+name = "Spawn"
+offset = 0x11C1
+size = 0x4D
+level = "L1"
+signature = "function Spawn(ProgName, Arguments: String; EnvSeg: Integer): Integer;"
+
+[[symbol]]
+unit = "SYSCHAT"
+name = "OpenChatLog"
+offset = 0x0022
+size = 0x116
+level = "L2"
+signature = "procedure OpenChatLog;"
+
+[[symbol]]
+unit = "SYSCHAT"
+name = "CloseChatLog"
+offset = 0x0138
+size = 0x43
+level = "L2"
+signature = "procedure CloseChatLog;"
+
+[[symbol]]
+unit = "SYSCHAT"
+name = "TotalRedraw"
+offset = 0x01A6
+size = 0x9C
+level = "L2"
+signature = "procedure TotalRedraw;"
+nested_in = "SplitChat"
+
+[[symbol]]
+unit = "SYSCHAT"
+name = "SplitChat"
+offset = 0x024F
+size = 0x604
+level = "L2"
+signature = "procedure SplitChat;"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "SYSCHAT"
+name = "LineChat"
+offset = 0x0854
+size = 0x1A0
+level = "L2"
+signature = "procedure LineChat;"
+stub_offset = 0x0025
+
+[[symbol]]
+unit = "MYSTIC"
+name = "ExitHandle"
+offset = 0x003B
+size = 0x2C4
+level = "L0"
+signature = "procedure ExitHandle;"
+
+[[symbol]]
+unit = "MYSTIC"
+name = "CheckDIR"
+offset = 0x02FF
+size = 0x3AE
+level = "L0"
+signature = "procedure CheckDIR(Dir: String);"
+
+[[symbol]]
+unit = "MYSTIC"
+name = "InitSystem"
+offset = 0x06AD
+size = 0xD34
+level = "L0"
+signature = "procedure InitSystem;"
+
+[[symbol]]
+unit = "MSGABS"
+name = "TMsgBaseABS.SetCost"
+offset = 0x0000
+size = 0x7
+level = "L2"
+
+[[symbol]]
+unit = "MSGABS"
+name = "TMsgBaseABS.DoKludgeLn"
+offset = 0x0007
+size = 0x32
+level = "L2"
+
+[[symbol]]
+unit = "MSGABS"
+name = "TMsgBaseABS.GetCost"
+offset = 0x0039
+size = 0xB
+level = "L2"
+
+[[symbol]]
+unit = "MSGABS"
+name = "TMsgBaseABS.SetEcho"
+offset = 0x0044
+size = 0x7
+level = "L2"
+
+[[symbol]]
+unit = "MSGABS"
+name = "TMsgBaseABS.GetMsgDisplayNum"
+offset = 0x004B
+size = 0x21
+level = "L2"
+
+[[symbol]]
+unit = "MSGABS"
+name = "TMsgBaseABS.SetNextSeeAlso"
+offset = 0x006C
+size = 0x7
+level = "L2"
+
+[[symbol]]
+unit = "MSGABS"
+name = "TMsgBaseABS.GetNextSeeAlso"
+offset = 0x0073
+size = 0x16
+level = "L2"
+
+[[symbol]]
+unit = "MSGABS"
+name = "TMsgBaseABS.GetNoKludgeStr"
+offset = 0x0089
+size = 0x84
+level = "L2"
+
+[[symbol]]
+unit = "MSGABS"
+name = "TMsgBaseABS.GetHighActiveMsgNum"
+offset = 0x010D
+size = 0x76
+level = "L2"
+[[symbol]]
+unit = "BBSFILE"
+name = "MessageUpload"
+offset = 0x006E
+size = 0x50E
+level = "L2"
+signature = "procedure MessageUpload(var Lines: Byte);"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "BBSFILE"
+name = "SetFileScanDate"
+offset = 0x057C
+size = 0x176
+level = "L2"
+signature = "procedure SetFileScanDate;"
+stub_offset = 0x0025
+
+[[symbol]]
+unit = "BBSFILE"
+name = "SendFile"
+offset = 0x06F2
+size = 0x118
+level = "L2"
+signature = "function SendFile(S: String): Boolean;"
+stub_offset = 0x002A
+
+[[symbol]]
+unit = "BBSFILE"
+name = "DownloadFileList"
+offset = 0x080A
+size = 0x1BA
+level = "L2"
+signature = "procedure DownloadFileList(S: Str3);"
+stub_offset = 0x002F
+
+[[symbol]]
+unit = "BBSFILE"
+name = "ExportFileList"
+offset = 0x09C4
+size = 0xB87
+level = "L1"
+signature = "procedure ExportFileList(NewFiles, Qwk: Boolean);"
+stub_offset = 0x0034
+
+[[symbol]]
+unit = "BBSFILE"
+name = "dszSearch"
+offset = 0x154B
+size = 0x270
+level = "L2"
+signature = "function dszSearch(FName: String; DeleteLog: Boolean): Boolean;"
+stub_offset = 0x0093
+
+[[symbol]]
+unit = "BBSFILE"
+name = "ToggleFileNewScan"
+offset = 0x19E6
+size = 0x1D0
+level = "L2"
+signature = "procedure ToggleFileNewScan;"
+stub_offset = 0x0075
+
+[[symbol]]
+unit = "BBSFILE"
+name = "SelectArchive"
+offset = 0x1BB6
+size = 0x205
+level = "L2"
+signature = "function SelectArchive: Boolean;"
+stub_offset = 0x008E
+
+[[symbol]]
+unit = "BBSFILE"
+name = "SelectProtocol"
+offset = 0x1DBB
+size = 0x25D
+level = "L2"
+signature = "function SelectProtocol(Batch: Boolean): Boolean;"
+stub_offset = 0x0089
+
+[[symbol]]
+unit = "BBSFILE"
+name = "ExecuteArchive"
+offset = 0x2018
+size = 0x348
+level = "L2"
+signature = "procedure ExecuteArchive(FName, Temp, Mask: String; Mode: Byte);"
+stub_offset = 0x007F
+
+[[symbol]]
+unit = "BBSFILE"
+name = "ViewFile"
+offset = 0x2360
+size = 0x1F5
+level = "L2"
+signature = "procedure ViewFile;"
+stub_offset = 0x0070
+
+[[symbol]]
+unit = "BBSFILE"
+name = "BatchList"
+offset = 0x2555
+size = 0x125
+level = "L2"
+signature = "procedure BatchList;"
+stub_offset = 0x0043
+
+[[symbol]]
+unit = "BBSFILE"
+name = "BatchClear"
+offset = 0x267A
+size = 0x23
+level = "L2"
+signature = "procedure BatchClear;"
+stub_offset = 0x0039
+
+[[symbol]]
+unit = "BBSFILE"
+name = "BatchAdd"
+offset = 0x269D
+size = 0x35A
+level = "L2"
+signature = "procedure BatchAdd;"
+stub_offset = 0x003E
+
+[[symbol]]
+unit = "BBSFILE"
+name = "BatchDelete"
+offset = 0x29F7
+size = 0x151
+level = "L2"
+signature = "procedure BatchDelete;"
+stub_offset = 0x0048
+
+[[symbol]]
+unit = "BBSFILE"
+name = "ExecuteProtocol"
+offset = 0x2B48
+size = 0x351
+level = "L2"
+signature = "procedure ExecuteProtocol(FName: String; Receive: Boolean);"
+stub_offset = 0x0084
+
+[[symbol]]
+unit = "BBSFILE"
+name = "FileGroupChange"
+offset = 0x2E99
+size = 0x629
+level = "L2"
+signature = "procedure FileGroupChange(Data: Word; FirstBase: Boolean);"
+stub_offset = 0x0052
+
+[[symbol]]
+unit = "BBSFILE"
+name = "ChangeFileArea"
+offset = 0x34C2
+size = 0x229F
+level = "L2"
+signature = "procedure ChangeFileArea(Data: Str13);"
+stub_offset = 0x004D
+
+[[symbol]]
+unit = "BBSFILE"
+name = "ListFiles"
+offset = 0x5761
+size = 0x2A5
+level = "L2"
+signature = "function ListFiles(Mode: Byte; Data: Str12): Byte;"
+stub_offset = 0x0057
+
+[[symbol]]
+unit = "BBSFILE"
+name = "UploadFile"
+offset = 0x5A06
+size = 0xBBD
+level = "L2"
+signature = "procedure UploadFile;"
+stub_offset = 0x005C
+
+[[symbol]]
+unit = "BBSFILE"
+name = "DownloadFile"
+offset = 0x65C3
+size = 0x421
+level = "L2"
+signature = "procedure DownloadFile;"
+stub_offset = 0x0066
+
+[[symbol]]
+unit = "BBSFILE"
+name = "DownloadBatch"
+offset = 0x69E4
+size = 0x57B
+level = "L2"
+signature = "procedure DownloadBatch;"
+stub_offset = 0x0061
+
+[[symbol]]
+unit = "BBSFILE"
+name = "FileSearch"
+offset = 0x6F5F
+size = 0x29F
+level = "L2"
+signature = "procedure FileSearch;"
+stub_offset = 0x007A
+
+[[symbol]]
+unit = "BBSFILE"
+name = "NewFileScan"
+offset = 0x71FE
+size = 0x5A6
+level = "L2"
+signature = "procedure NewFileScan(C: Char);"
+stub_offset = 0x006B
+
+[[symbol]]
+unit = "BBSFILE"
+name = "DirectoryEditor"
+offset = 0x77A4
+size = 0x175D
+level = "L2"
+signature = "procedure DirectoryEditor(Mask: Str12);"
+stub_offset = 0x0098
+
+[[symbol]]
+unit = "BBSFILE"
+name = "MassUpload"
+offset = 0x8F01
+size = 0xED
+level = "L2"
+signature = "procedure MassUpload;"
+stub_offset = 0x009D
+
+[[symbol]]
+unit = "MPLEXEC"
+name = "ExecuteMPL"
+offset = 0x6374
+size = 0x252
+level = "L2"
+signature = "procedure ExecuteMPL(S: String);"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "MCOMMON"
+name = "EditColor"
+offset = 0x0019
+size = 0xA4
+level = "L2"
+signature = "function EditColor(Attr: Byte): Byte;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "RecordInsert"
+offset = 0x00BD
+size = 0xEB
+level = "L2"
+signature = "procedure RecordInsert(var F; Index: LongInt; RecordSize: Word);"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "RecordDelete"
+offset = 0x01A8
+size = 0x110
+level = "L2"
+signature = "procedure RecordDelete(var F; Index: LongInt; RecordSize: Word);"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "WriteXY"
+offset = 0x02B8
+size = 0x3A
+level = "L2"
+signature = "procedure WriteXY(X, Y: Byte; S: String; Attr: Byte);"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "LoadLanguage"
+offset = 0x035A
+size = 0x108
+level = "L2"
+signature = "function LoadLanguage(Name: LanguageName): Boolean;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "ScheduleEvents"
+offset = 0x046D
+size = 0x114
+level = "L2"
+signature = "procedure ScheduleEvents;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "SetNodeAction"
+offset = 0x0598
+size = 0x15D
+level = "L2"
+signature = "procedure SetNodeAction(S: String);"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "GetPrompt"
+offset = 0x0740
+size = 0x124
+level = "L2"
+signature = "function GetPrompt(Number: Word): String;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "SetEditorStatus"
+offset = 0x08CB
+size = 0x12C
+level = "L2"
+signature = "procedure SetEditorStatus(S: String);"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "MorePrompt"
+offset = 0x0BC1
+size = 0x51
+level = "L2"
+signature = "function MorePrompt: Char;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "UpdateStatusLine"
+offset = 0x0EAD
+size = 0x7F6
+level = "L2"
+signature = "procedure UpdateStatusLine(Mode: Byte; S: String);"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "GiveTimeSlice"
+offset = 0x16E1
+size = 0x2F
+level = "L2"
+signature = "procedure GiveTimeSlice;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "WaitMS"
+offset = 0x1724
+size = 0xB7
+level = "L2"
+signature = "procedure WaitMS(MS: Word);"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "Backspace"
+offset = 0x17E1
+size = 0x58
+level = "L2"
+signature = "procedure Backspace(Count: Byte; Erase: Boolean);"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "PutChar"
+offset = 0x1839
+size = 0x27
+level = "L2"
+signature = "procedure PutChar(Value: Char);"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "Prompt"
+offset = 0x1DDE
+size = 0xE5
+level = "L2"
+signature = "procedure Prompt(S: String);"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "WriteLine"
+offset = 0x1EC6
+size = 0x42
+level = "L2"
+signature = "procedure WriteLine(S: String);"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "WritePrompt"
+offset = 0x3080
+size = 0x25C
+level = "L2"
+signature = "procedure WritePrompt(S: String);"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "WriteMCI"
+offset = 0x32DF
+size = 0x42
+level = "L2"
+signature = "procedure WriteMCI(S: String);"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "AnsiClrEOL"
+offset = 0x3325
+size = 0x19
+level = "L2"
+signature = "procedure AnsiClrEOL;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "WriteColor"
+offset = 0x3799
+size = 0x6e
+level = "L2"
+signature = "procedure WriteColor(Attr: Byte);"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "AnsiGotoXY"
+offset = 0x380E
+size = 0x87
+level = "L2"
+signature = "procedure AnsiGotoXY(X, Y: Byte);"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "ClearScreen"
+offset = 0x3895
+size = 0x10
+level = "L2"
+signature = "procedure ClearScreen;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "strAddr2Str"
+offset = 0x3A35
+size = 0xd1
+level = "L2"
+signature = "function strAddr2Str(Addr: EchoAddrRec): String"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "YesNo"
+offset = 0x3B0D
+size = 0x33
+level = "L2"
+signature = "function YesNo(Value: Boolean): String;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "ShowScreen"
+offset = 0x3BFE
+size = 0x4A4
+level = "L2"
+signature = "procedure ShowScreen(Name: String);"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "ProcessSysopCommand"
+offset = 0x40D2
+size = 0x30C
+level = "L2"
+signature = "procedure ProcessSysopCommand(Ch: Char);"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "BBSReadKey"
+offset = 0x4733
+size = 0x7A
+level = "L2"
+signature = "function BBSReadKey: Char;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "ReadYesNo"
+offset = 0x48B2
+size = 0x8D
+level = "L2"
+signature = "function ReadYesNo(S: String; Initial: Boolean): Boolean;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "AskPassword"
+offset = 0x4949
+size = 0x10D
+level = "L2"
+signature = "function AskPassword(S: String; Tries: Byte; Password: PasswordText): Boolean;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "ReadChoice"
+offset = 0x4A56
+size = 0x70
+level = "L2"
+signature = "function ReadChoice(S: String; Echo: Boolean): Char;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "ReadInput"
+offset = 0x4D1C
+size = 0x5D8
+level = "L2"
+signature = "function ReadInput(Field, MaxLen, Mode: Byte; S: String): String;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "EditInput"
+offset = 0x52FA
+size = 0x71
+level = "L2"
+signature = "function EditInput(X, Y, MaxLen, Width, Mode: Byte; S: String): String;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "FileExist"
+offset = 0x536B
+size = 0x1F
+level = "L2"
+signature = "function FileExist(const Name: String): Boolean;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "FileErase"
+offset = 0x548F
+size = 0x5a
+level = "L2"
+signature = "function FileErase(Name: String): Boolean;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "DirSlash"
+offset = 0x5655
+size = 0xac
+level = "L2"
+signature = "function DirSlash(S: String): String;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "WrapLine"
+offset = 0x5703
+size = 0x99
+level = "L2"
+signature = "procedure WrapLine(var Current, Next);"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "CurDateDos"
+offset = 0x579C
+size = 0x59
+level = "L2"
+signature = "function CurDateDos: LongInt;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "ShellDOS"
+offset = 0x5801
+size = 0x24B
+level = "L2"
+signature = "function ShellDOS(Cmd: String): Integer;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "CheckACS"
+offset = 0x5D0E
+size = 0x55D
+level = "L2"
+signature = "function CheckACS(S: PasswordText): Boolean;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "TimerSeconds"
+offset = 0x626B
+size = 0x3D
+level = "L2"
+signature = "function TimerSeconds: LongInt;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "TimerMinutes"
+offset = 0x62A8
+size = 0x16
+level = "L2"
+signature = "function TimerMinutes: Integer;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "SetTimeLeft"
+offset = 0x62BE
+size = 0x1C
+level = "L2"
+signature = "procedure SetTimeLeft(Mins: Integer)"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "TimeLeft"
+offset = 0x6304
+size = 0x3b
+level = "L2"
+signature = "function TimeLeft: Integer"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "MinutesUntil"
+offset = 0x636A
+size = 0xFF
+level = "L2"
+signature = "function MinutesUntil(Time: Integer): Integer;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "DetectOS"
+offset = 0x16A3
+size = 0x3E
+level = "L2"
+signature = "procedure DetectOS;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "ShareInstalled"
+offset = 0x1710
+size = 0x6
+level = "L2"
+signature = "function ShareInstalled: Boolean;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "DirClean"
+offset = 0x54ED
+size = 0x7f
+level = "L2"
+signature = "procedure DirClean(Path: DirectoryPath);"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "DirExists"
+offset = 0x556F
+size = 0x92
+level = "L2"
+signature = "function DirExists(Dir: DirectoryPath): Boolean;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "SessionMinutes"
+offset = 0x62DA
+size = 0x2A
+level = "L2"
+signature = "function SessionMinutes: Integer;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "AnsiGotoY"
+offset = 0x9FE
+size = 0xAA
+level = "L2"
+signature = "procedure AnsiGotoY(Y: Byte);"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "AnsiGotoX"
+offset = 0xAAF
+size = 0xAA
+level = "L2"
+signature = "procedure AnsiGotoX(X: Byte);"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "PauseForKey"
+offset = 0xB5A
+size = 0x62
+level = "L2"
+signature = "procedure PauseForKey;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "strStr2Addr"
+offset = 0x38AB
+size = 0x184
+level = "L2"
+signature = "function strStr2Addr(S: String; var Addr: EchoAddrRec): Boolean;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "FileCopy"
+offset = 0x538A
+size = 0x105
+level = "L2"
+signature = "function FileCopy(SourceName, DestName: String): Boolean;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "Bool_Search"
+offset = 0x2F2
+size = 0x63
+level = "L2"
+signature = "function Bool_Search(Mask, Value: String): Boolean;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "AnsiColor"
+offset = 0x33E8
+size = 0x3B1
+level = "L2"
+signature = "function AnsiColor(Code: Byte): AnsiSequence;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "UserAge"
+offset = 0x864
+size = 0x5C
+level = "L2"
+signature = "function UserAge: Byte;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "ReadSessionKey"
+offset = 0x4409
+size = 0x317
+level = "L2"
+signature = "function ReadSessionKey: Char;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "LightbarYesNo"
+offset = 0x47AE
+size = 0x100
+level = "L2"
+signature = "function LightbarYesNo(S: String; Initial: Boolean): Boolean;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "WriteColorPrompt"
+offset = 0x18A8
+size = 0x536
+level = "L2"
+signature = "procedure WriteColorPrompt(S: String);"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "WritePromptCode"
+offset = 0x2080
+size = 0x1000
+level = "L2"
+signature = "function WritePromptCode(Code: PromptCode): Boolean;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "OnOff"
+offset = 0x3B47
+size = 0x33
+level = "L2"
+signature = "function OnOff(Value: Boolean): String;"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "GetChar"
+offset = 0x3B7A
+size = 0x74
+level = "L2"
+signature = "function GetChar: Char;"
+nested_in = "ShowScreen"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "EvaluateTest"
+offset = 0x5A50
+size = 0x2A4
+level = "L2"
+signature = "procedure EvaluateTest;"
+nested_in = "CheckACS"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "Echo"
+offset = 0x4AC6
+size = 0x4D
+level = "L2"
+signature = "procedure Echo(S: String);"
+nested_in = "ReadInput"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "Redraw"
+offset = 0x4B13
+size = 0x6E
+level = "L2"
+signature = "procedure Redraw;"
+nested_in = "ReadInput"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "RedrawTail"
+offset = 0x4B81
+size = 0x6F
+level = "L2"
+signature = "procedure RedrawTail;"
+nested_in = "ReadInput"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "ScrollRight"
+offset = 0x4BF0
+size = 0x64
+level = "L2"
+signature = "procedure ScrollRight;"
+nested_in = "ReadInput"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "ScrollLeft"
+offset = 0x4C54
+size = 0x3E
+level = "L2"
+signature = "procedure ScrollLeft;"
+nested_in = "ReadInput"
+
+[[symbol]]
+unit = "MCOMMON"
+name = "AddChar"
+offset = 0x4C92
+size = 0x7F
+level = "L2"
+signature = "procedure AddChar(Ch: Char);"
+nested_in = "ReadInput"
+[[symbol]]
+unit = "BBSMSG"
+name = "ToggleNewScan"
+offset = 0x07FF
+size = 0x1DF
+level = "L2"
+signature = "procedure ToggleNewScan(QWK: Boolean);"
+stub_offset = 0x0020
+
+[[symbol]]
+unit = "BBSMSG"
+name = "MessageGroupChange"
+offset = 0x09E7
+size = 0x3A6
+level = "L2"
+signature = "procedure MessageGroupChange(N: Word; SelectFirst: Boolean);"
+stub_offset = 0x0025
+
+[[symbol]]
+unit = "BBSMSG"
+name = "ChangeArea"
+offset = 0x1056
+size = 0x4BF
+level = "L2"
+signature = "procedure ChangeArea(S: String);"
+stub_offset = 0x002A
+
+[[symbol]]
+unit = "BBSMSG"
+name = "ReadMessages"
+offset = 0x22D5
+size = 0xE8B
+level = "L2"
+signature = "function ReadMessages(C: Char): Boolean;"
+stub_offset = 0x002F
+
+[[symbol]]
+unit = "BBSMSG"
+name = "PostMessage"
+offset = 0x3190
+size = 0x6C4
+level = "L2"
+signature = "procedure PostMessage(A: Boolean; S: String);"
+stub_offset = 0x0034
+
+[[symbol]]
+unit = "BBSMSG"
+name = "CheckEMail"
+offset = 0x3854
+size = 0x2B3
+level = "L2"
+signature = "procedure CheckEMail;"
+stub_offset = 0x0039
+
+[[symbol]]
+unit = "BBSMSG"
+name = "MessageNewScan"
+offset = 0x3B43
+size = 0x1EE
+level = "L2"
+signature = "procedure MessageNewScan(S: String);"
+stub_offset = 0x003E
+
+[[symbol]]
+unit = "BBSMSG"
+name = "UploadREP"
+offset = 0x477A
+size = 0x5BC
+level = "L2"
+signature = "procedure UploadREP;"
+stub_offset = 0x0048
+
+[[symbol]]
+unit = "BBSMSG"
+name = "DownloadQWK"
+offset = 0x4DAE
+size = 0x496
+level = "L2"
+signature = "procedure DownloadQWK;"
+stub_offset = 0x0043
+
+[[symbol]]
+unit = "BBSMSG"
+name = "AssignMessageData"
+offset = 0x1F4
+size = 0x15B
+level = "L2"
+signature = "procedure AssignMessageData(var Msg: PMsgBaseABS);"
+
+[[symbol]]
+unit = "BBSMSG"
+name = "SetMessageScan"
+offset = 0x354
+size = 0x126
+level = "L2"
+signature = "procedure SetMessageScan;"
+
+[[symbol]]
+unit = "BBSMSG"
+name = "GetMessageScan"
+offset = 0x47F
+size = 0xB4
+level = "L2"
+signature = "procedure GetMessageScan;"
+
+[[symbol]]
+unit = "BBSMSG"
+name = "AppendMessageText"
+offset = 0x0038
+size = 0x1BC
+level = "L2"
+signature = "procedure AppendMessageText(var Msg: PMsgBaseABS; Lines: Byte);"
+
+[[symbol]]
+unit = "BBSMSG"
+name = "ListMessageAreas"
+offset = 0x0D90
+size = 0x24F
+level = "L2"
+signature = "function ListMessageAreas(Compress: Boolean): Word;"
+
+[[symbol]]
+unit = "BBSMSG"
+name = "WriteQwkControl"
+offset = 0x3D41
+size = 0x2EE
+level = "L2"
+signature = "procedure WriteQwkControl;"
+
+[[symbol]]
+unit = "BBSMSG"
+name = "WriteQwkArea"
+offset = 0x4063
+size = 0x6DE
+level = "L2"
+signature = "function WriteQwkArea: LongInt;"
+
+[[symbol]]
+unit = "BBSMSG"
+name = "QwkIndex"
+offset = 0x402F
+size = 0x20
+level = "L2"
+signature = "procedure QwkIndex(Value: Real; var Entry: QwkIndexRec);"
+
+[[symbol]]
+unit = "BBSMSG"
+name = "ReplyToMessage"
+offset = 0x1561
+size = 0x668
+level = "L2"
+signature = "procedure ReplyToMessage(Email: Boolean);"
+
+[[symbol]]
+unit = "BBSMSG"
+name = "EditMessage"
+offset = 0x1C45
+size = 0x316
+level = "L2"
+signature = "procedure EditMessage;"
+
+[[symbol]]
+unit = "MSGJAM"
+name = "TMsgBaseJAM.Init"
+offset = 0
+level = "L1"
+
+[[symbol]]
+unit = "MSGSQU"
+name = "TMsgBaseSquish.Init"
+offset = 0
+level = "L1"

@@ -1,0 +1,84 @@
+unit	old	new	provenance	evidence
+BBSUSER	ovl18_fn_0007	SearchUser	donor	TBBSUser.SearchUser(Var Str; Real:Boolean):Boolean
+BBSUSER	ovl18_fn_015D	FindUser	donor	TBBSUser.FindUser(Str; Adjust:Boolean):Boolean
+BBSUSER	ovl18_fn_023F	GetMatrixUser	donor	TBBSUser.GetMatrixUser:Boolean (prompt 273)
+BBSUSER	ovl18_fn_03D2	GetGraphics	donor	TBBSUser.GetGraphics (prompt 154)
+BBSUSER	ovl18_fn_0419	GetEditor	donor	TBBSUser.GetEditor(Edit) - EditType
+BBSUSER	ovl18_fn_0583	GetRealName	donor	TBBSUser.GetRealName(Edit)
+BBSUSER	ovl18_fn_0677	GetAlias	donor	TBBSUser.GetAlias(Edit)
+BBSUSER	ovl18_fn_0735	GetAddress	donor	TBBSUser.GetAddress(Edit)
+BBSUSER	ovl18_fn_07C0	GetCityState	donor	TBBSUser.GetCityState(Edit)
+BBSUSER	ovl18_fn_084B	GetZipCode	donor	TBBSUser.GetZipCode(Edit)
+BBSUSER	ovl18_fn_08D6	GetHomePhone	donor	TBBSUser.GetHomePhone(Edit)
+BBSUSER	ovl18_fn_099F	GetDataPhone	donor	TBBSUser.GetDataPhone(Edit)
+BBSUSER	ovl18_fn_0A69	GetBirthDate	donor	TBBSUser.GetBirthDate(Edit)
+BBSUSER	ovl18_fn_0B11	GetGender	donor	TBBSUser.GetGender(Edit)
+BBSUSER	ovl18_fn_0B63	GetDateFormat	donor	TBBSUser.GetDateFormat(Edit) - DateOrder
+BBSUSER	ovl18_fn_0BC6	GetFileList	donor	TBBSUser.GetFileList(Edit)
+BBSUSER	ovl18_fn_0C29	GetScreenLength	donor	TBBSUser.GetScreenLength(Edit)
+BBSUSER	ovl18_fn_0C9E	GetPassword	donor	TBBSUser.GetPassword(Edit)
+BBSUSER	ovl18_fn_0E0B	GetLanguage	donor	TBBSUser.GetLanguage
+BBSUSER	ovl18_fn_1033	CreateNewUser	donor	TBBSUser.CreateNewUser (NONEWUSR/NEWUSER1)
+BBSUSER	ovl18_fn_16A7	User_Logon2	donor	TBBSUser.User_Logon2 (security reload, CallsToday reset)
+BBSUSER	ovl18_fn_19FC	User_Logon	donor	TBBSUser.User_Logon (system password, 'Failed system password')
+BBSGEN	ovl16_fn_0000	Editor	donor	bbs_general Editor(Lines,MaxLen,MaxLine,TEdit,Forced) ANSI/line editor switch
+BBSGEN	ovl16_fn_0074	Upgrade_User_Level	donor	bbs_general Upgrade_User_Level(Now; Var U; Sec)
+BBSGEN	ovl16_fn_01BD	AutoSig_Edit	donor	bbs_general AutoSig_Edit (AUTOSIG.DAT)
+BBSGEN	ovl16_fn_0380	AutoSig_View	donor	bbs_general AutoSig_View
+BBSGEN	ovl16_fn_046F	Add_Booth	donor	bbs_general Add_Booth (prompts 275-278)
+BBSGEN	ovl16_fn_07DC	Voting_Result	donor	bbs_general Voting_Result(Data:Integer)
+BBSGEN	ovl16_fn_0AE5	Voting_Booth	donor	bbs_general Voting_Booth(Forced; Num)
+BBSGEN	ovl16_fn_0F3A	ShowRandomQuote	donor	bbs_general ShowRandomQuote (QUOTES.DAT)
+BBSGEN	ovl16_fn_118A	Add_BBS_List	donor	bbs_general Add_BBS_List(Name) (prompt 361)
+BBSGEN	ovl16_fn_162D	View_BBS_List	donor	bbs_general View_BBS_List(Long; Data)
+BBSGEN	ovl16_fn_1B4F	ShowOneLiners	donor	bbs_general ShowOneLiners(Data)
+BBSGEN	ovl16_fn_1EA6	Edit_User_Settings	donor	TBBSUser.Edit_User_Settings(What) - case over Get* routines
+BBSGEN	ovl16_fn_1FF0	Add_TimeBank	donor	bbs_general Add_TimeBank (prompt 172)
+BBSGEN	ovl16_fn_2097	Get_TimeBank	donor	bbs_general Get_TimeBank (prompt 173)
+BBSGEN	ovl16_fn_2104	ShowUserList	donor	bbs_general ShowUserList(Data) (prompts 29/32)
+BBSGEN	ovl16_fn_2352	PageForSysopChat	donor	bbs_general PageForSysopChat(Forced)
+BBSGEN	ovl16_fn_2578	Show_Whos_Online	donor	bbs_nodeinfo Show_Whos_Online (prompt 138)
+BBSGEN	ovl16_fn_2701	ShowLastCallers	donor	bbs_general ShowLastCallers (prompt 141)
+BBSGEN	ovl16_fn_286C	CheckNodeMessages	donor	bbs_nodeinfo CheckNodeMessages (CHAT.TMP)
+BBSGEN	ovl16_fn_2A9A	Send_Node_Message	donor	bbs_nodeinfo Send_Node_Message(MsgType; Data; Room) (prompt 146)
+BBSGEN	ovl16_fn_3519	Node_Chat	donor	bbs_nodechat Node_Chat (teleconference rooms)
+BBSMENU	ovl02_fn_0045	ExecuteCommand	donor	bbs_menus ExecuteCommand(Cmd, Data):Boolean
+BBSMENU	ovl02_fn_0B39	LoadMenu	donor	bbs_menus LoadMenu(CheckSec, RunCmd, Global):Byte
+BBSMENU	ovl02_fn_196B	ExecuteMenu	donor	bbs_menus ExecuteMenu(FallBack, Global, View)
+CFGSYS	ovl08_fn_0CAE	Configuration_MainMenu	donor	bbs_cfg_main Configuration_MainMenu; donor menu cmd *S calls it, as 1.05 BBSMENU 'S' does
+MPLEXEC	ovl19_fn_6374	ExecuteMPL	donor	mpl_execute ExecuteMPL(Owner; Str)
+BBSMSG	ovl17_fn_07FF	ToggleNewScan	donor	bbs_msgbase ToggleNewScan(QWK)
+BBSMSG	ovl17_fn_09E7	MessageGroupChange	donor	bbs_msgbase MessageGroupChange
+BBSMSG	ovl17_fn_1056	ChangeArea	donor	bbs_msgbase ChangeArea(Data)
+BBSMSG	ovl17_fn_22D5	ReadMessages	donor	bbs_msgbase ReadMessages(Mode:Char):Boolean
+BBSMSG	ovl17_fn_3190	PostMessage	donor	bbs_msgbase PostMessage(Email; Data)
+BBSMSG	ovl17_fn_3854	CheckEMail	donor	bbs_msgbase CheckEMail (prompt 123)
+BBSMSG	ovl17_fn_3B43	MessageNewScan	donor	bbs_msgbase MessageNewScan(Data)
+BBSMSG	ovl17_fn_477A	UploadREP	donor	bbs_msgbase UploadREP (.REP packet)
+BBSMSG	ovl17_fn_4DAE	DownloadQWK	donor	bbs_msgbase DownloadQWK
+BBSFILE	ovl20_fn_006E	MessageUpload	donor	bbs_msgbase MessageUpload(Var CurLine) (prompt 352)
+BBSFILE	ovl20_fn_057C	SetFileScanDate	donor	bbs_filebase SetFileScanDate (prompts 255-257)
+BBSFILE	ovl20_fn_06F2	SendFile	donor	bbs_filebase SendFile(Data):Boolean
+BBSFILE	ovl20_fn_080A	DownloadFileList	donor	bbs_filebase DownloadFileList(Data) (prompt 227)
+BBSFILE	ovl20_fn_09C4	ExportFileList	donor	bbs_filebase ExportFileList(NewFiles, Qwk)
+BBSFILE	ovl20_fn_154B	dszSearch	donor	bbs_filebase dszSearch (XFER.LOG)
+BBSFILE	ovl20_fn_19E6	ToggleFileNewScan	donor	bbs_filebase ToggleFileNewScan (prompts 200-204)
+BBSFILE	ovl20_fn_1BB6	SelectArchive	donor	bbs_filebase SelectArchive (prompts 169-171)
+BBSFILE	ovl20_fn_1DBB	SelectProtocol	donor	bbs_filebase SelectProtocol(Batch) (prompts 60-63)
+BBSFILE	ovl20_fn_2018	ExecuteArchive	donor	bbs_filebase ExecuteArchive(FName, Temp, Mask, Mode)
+BBSFILE	ovl20_fn_2360	ViewFile	donor	bbs_filebase ViewFile (prompt 353)
+BBSFILE	ovl20_fn_2555	BatchList	donor	bbs_filebase BatchList
+BBSFILE	ovl20_fn_267A	BatchClear	donor	bbs_filebase BatchClear (prompt 59)
+BBSFILE	ovl20_fn_269D	BatchAdd	donor	bbs_filebase BatchAdd
+BBSFILE	ovl20_fn_29F7	BatchDelete	donor	bbs_filebase BatchDelete
+BBSFILE	ovl20_fn_2B48	ExecuteProtocol	donor	bbs_filebase ExecuteProtocol (prompt 65)
+BBSFILE	ovl20_fn_2E99	FileGroupChange	donor	bbs_filebase FileGroupChange (prompts 214-217)
+BBSFILE	ovl20_fn_34C2	ChangeFileArea	donor	bbs_filebase ChangeFileArea(Data)
+BBSFILE	ovl20_fn_5761	ListFiles	donor	bbs_filebase ListFiles(Mode; Data):Byte
+BBSFILE	ovl20_fn_5A06	UploadFile	donor	bbs_filebase UploadFile
+BBSFILE	ovl20_fn_65C3	DownloadFile	donor	bbs_filebase DownloadFile
+BBSFILE	ovl20_fn_69E4	DownloadBatch	donor	bbs_filebase DownloadBatch (prompt 79)
+BBSFILE	ovl20_fn_6F5F	FileSearch	donor	bbs_filebase FileSearch (nested Scan_Base)
+BBSFILE	ovl20_fn_71FE	NewFileScan	donor	bbs_filebase NewFileScan(Mode:Char) (nested Scan_Current_Base)
+BBSFILE	ovl20_fn_77A4	DirectoryEditor	donor	bbs_filebase DirectoryEditor (nested Get_Next_File)
+BBSFILE	ovl20_fn_8F01	MassUpload	donor	bbs_filebase MassUpload (nested Do_Area)

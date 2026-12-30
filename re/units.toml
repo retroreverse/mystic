@@ -1,0 +1,363 @@
+# Turbo Pascal unit registry (generated/maintained by Exhume turbo-pascal profile)
+
+[[unit]]
+id = "MYSTIC"
+kind = "program"
+segment = 0x0000
+size = 0x16E0
+source = "MYSTIC.PAS"
+init_offset = 0x13E1
+
+[[unit]]
+id = "MCOMMON"
+kind = "resident"
+segment = 0x0171
+size = 0x6470
+source = "MCOMMON.PAS"
+
+[[unit]]
+id = "MSGJAM"
+kind = "resident"
+segment = 0x07F3
+size = 0x3BE0
+source = "MSGJAM.PAS"
+wip = true
+
+[[unit]]
+id = "M_DATE"
+kind = "resident"
+segment = 0x0BB1
+size = 0x3C0
+source = "M_DATE.PAS"
+
+[[unit]]
+id = "M_CRC"
+kind = "resident"
+segment = 0x0BED
+size = 0x50
+source = "M_CRC.PAS"
+
+[[unit]]
+id = "MSGSQU"
+kind = "resident"
+segment = 0x0BF2
+size = 0x3320
+source = "MSGSQU.PAS"
+wip = true
+
+[[unit]]
+id = "MFILEIO"
+kind = "resident"
+segment = 0x0F24
+size = 0x8A0
+source = "MFILEIO.PAS"
+
+[[unit]]
+# Linked code and inherited VMT entries verified by tools/verify_msgabs.py.
+# Retain wip for the stock gate because TP7 omits object methods from its MAP.
+id = "MSGABS"
+kind = "resident"
+segment = 0x0FAE
+size = 0x190
+source = "MSGABS.PAS"
+wip = true
+
+[[unit]]
+id = "SCREENS"
+kind = "resident"
+segment = 0x0FF2
+size = 0x80
+source = "SCREENS.PAS"
+
+[[unit]]
+id = "MSTRINGS"
+kind = "resident"
+segment = 0x0FFD
+size = 0x16A0
+source = "MSTRINGS.PAS"
+
+[[unit]]
+id = "DOS"
+kind = "rtl"
+segment = 0x1167
+size = 0x3F0
+
+[[unit]]
+# Linked comparison passes with tools/verify_linked.py. Stock matcher coverage is pending.
+id = "SPAWNO"
+kind = "resident"
+segment = 0x11A6
+size = 0x1210
+source = "SPAWNO.PAS"
+wip = true
+
+[[unit]]
+id = "MANSI"
+kind = "resident"
+segment = 0x12C7
+size = 0x530
+source = "MANSI.PAS"
+
+[[unit]]
+id = "CRT"
+kind = "rtl"
+segment = 0x131A
+size = 0x620
+init_offset = 0x000D
+
+[[unit]]
+id = "OVERLAY"
+kind = "rtl"
+segment = 0x137C
+size = 0x750
+
+[[unit]]
+# Linked code and VMT verified. TP7 omits these methods from its MAP.
+id = "FOSSIL"
+kind = "resident"
+segment = 0x13F1
+size = 0x1F0
+source = "FOSSIL.PAS"
+wip = true
+
+[[unit]]
+id = "SYSTEM"
+kind = "rtl"
+segment = 0x1410
+size = 0x1F00
+init_offset = 0x0000
+
+[[unit]]
+id = "BBS_WFC"
+kind = "overlay"
+segment = 0x016E
+size = 0xC87
+source = "BBS_WFC.PAS"
+overlay_index = 0
+
+[[unit]]
+id = "CFGUSER"
+kind = "overlay"
+segment = 0x07B8
+size = 0x1664
+source = "CFGUSER.PAS"
+overlay_index = 1
+
+[[unit]]
+id = "BBSMENU"
+kind = "overlay"
+segment = 0x07BB
+size = 0x1C42
+source = "BBSMENU.PAS"
+overlay_index = 2
+
+[[unit]]
+id = "CFGVOTE"
+kind = "overlay"
+segment = 0x07BE
+size = 0xC10
+source = "CFGVOTE.PAS"
+overlay_index = 3
+
+[[unit]]
+id = "CFGEVENT"
+kind = "overlay"
+segment = 0x07C1
+size = 0xA92
+source = "CFGEVENT.PAS"
+overlay_index = 4
+
+[[unit]]
+id = "CFGARC"
+kind = "overlay"
+segment = 0x07C4
+size = 0x67A
+source = "CFGARC.PAS"
+overlay_index = 5
+
+[[unit]]
+id = "CFGGROUP"
+kind = "overlay"
+segment = 0x07C7
+size = 0xA9F
+source = "CFGGROUP.PAS"
+overlay_index = 6
+
+[[unit]]
+id = "CFGPROT"
+kind = "overlay"
+segment = 0x07CA
+size = 0x697
+source = "CFGPROT.PAS"
+overlay_index = 7
+
+[[unit]]
+id = "CFGSYS"
+kind = "overlay"
+segment = 0x07CD
+size = 0x367D
+source = "CFGSYS.PAS"
+overlay_index = 8
+
+[[unit]]
+id = "CFGLANG"
+kind = "overlay"
+segment = 0x07D0
+size = 0xB7E
+source = "CFGLANG.PAS"
+overlay_index = 9
+
+[[unit]]
+id = "CFGSEC"
+kind = "overlay"
+segment = 0x07D3
+size = 0x9F0
+source = "CFGSEC.PAS"
+overlay_index = 10
+
+[[unit]]
+id = "CFGMSG"
+kind = "overlay"
+segment = 0x07D6
+size = 0x151B
+source = "CFGMSG.PAS"
+overlay_index = 11
+
+[[unit]]
+id = "CFGFILE"
+kind = "overlay"
+segment = 0x07D9
+size = 0xD6D
+source = "CFGFILE.PAS"
+overlay_index = 12
+
+[[unit]]
+id = "CFGMENU"
+kind = "overlay"
+segment = 0x07DC
+size = 0x1889
+source = "CFGMENU.PAS"
+overlay_index = 13
+
+[[unit]]
+id = "EDITLINE"
+kind = "overlay"
+segment = 0x07DF
+size = 0x6FA
+source = "EDITLINE.PAS"
+overlay_index = 14
+
+[[unit]]
+id = "EDITFULL"
+kind = "overlay"
+segment = 0x07E2
+size = 0x189B
+source = "EDITFULL.PAS"
+overlay_index = 15
+
+[[unit]]
+id = "BBSGEN"
+kind = "overlay"
+segment = 0x07E5
+size = 0x3A62
+source = "BBSGEN.PAS"
+overlay_index = 16
+
+[[unit]]
+id = "BBSMSG"
+kind = "overlay"
+segment = 0x07EE
+size = 0x5244
+source = "BBSMSG.PAS"
+overlay_index = 17
+
+[[unit]]
+id = "BBSUSER"
+kind = "overlay"
+segment = 0x0FC7
+size = 0x1D1F
+source = "BBSUSER.PAS"
+overlay_index = 18
+
+[[unit]]
+id = "MPLEXEC"
+kind = "overlay"
+segment = 0x0FD0
+size = 0x65C6
+source = "MPLEXEC.PAS"
+overlay_index = 19
+
+[[unit]]
+id = "BBSFILE"
+kind = "overlay"
+segment = 0x0FD3
+size = 0x8FEE
+source = "BBSFILE.PAS"
+overlay_index = 20
+wip = true
+
+[[unit]]
+# Linked comparison passes with tools/verify_linked.py. Stock matcher coverage is pending.
+id = "AVIEW"
+kind = "overlay"
+segment = 0x0FDE
+size = 0x35A
+source = "AVIEW.PAS"
+overlay_index = 21
+wip = true
+
+[[unit]]
+# Linked comparison passes with tools/verify_linked.py. Stock matcher coverage is pending.
+id = "AVIEWRAR"
+kind = "overlay"
+segment = 0x0FE3
+size = 0x1D5
+source = "AVIEWRAR.PAS"
+overlay_index = 22
+wip = true
+
+[[unit]]
+# Linked comparison passes with tools/verify_linked.py. Stock matcher coverage is pending.
+id = "AVIEWLZH"
+kind = "overlay"
+segment = 0x0FE6
+size = 0x165
+source = "AVIEWLZH.PAS"
+overlay_index = 23
+wip = true
+
+[[unit]]
+# Linked comparison passes with tools/verify_linked.py. Stock matcher coverage is pending.
+id = "AVIEWARJ"
+kind = "overlay"
+segment = 0x0FE9
+size = 0x1EA
+source = "AVIEWARJ.PAS"
+overlay_index = 24
+wip = true
+
+[[unit]]
+# Linked comparison passes with tools/verify_linked.py. Stock matcher coverage is pending.
+id = "AVIEWZIP"
+kind = "overlay"
+segment = 0x0FEC
+size = 0x243
+source = "AVIEWZIP.PAS"
+overlay_index = 25
+wip = true
+
+[[unit]]
+id = "BBSDOORS"
+kind = "overlay"
+segment = 0x0FEF
+size = 0xF32
+source = "BBSDOORS.PAS"
+overlay_index = 26
+
+[[unit]]
+id = "SYSCHAT"
+kind = "overlay"
+segment = 0x0FFA
+size = 0x9F4
+source = "SYSCHAT.PAS"
+overlay_index = 27

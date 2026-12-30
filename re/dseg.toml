@@ -1,0 +1,1761 @@
+# Turbo Pascal DGROUP global variable registry
+
+[[global]]
+offset = 0x0314
+name = "CRC_32_TAB"
+type = "array[0..255] of LongInt"
+size = 1024
+unit = "M_CRC"
+comment = "Initialized CRC-32 table used by Crc32."
+
+[[global]]
+offset = 0xD436
+name = "TextAttr"
+type = "Byte"
+size = 1
+unit = "CRT"
+comment = "Used by the screen save/restore routines and CRT text output."
+
+[[global]]
+offset = 0xD32C
+name = "AnsiState"
+type = "Byte"
+size = 1
+unit = "MANSI"
+
+[[global]]
+offset = 0xD32D
+name = "AnsiSaveX"
+type = "Byte"
+size = 1
+unit = "MANSI"
+
+[[global]]
+offset = 0xD32E
+name = "AnsiSaveY"
+type = "Byte"
+size = 1
+unit = "MANSI"
+
+[[global]]
+offset = 0xD330
+name = "AnsiParams"
+type = "String"
+size = 256
+unit = "MANSI"
+
+[[global]]
+offset = 0xD552
+name = "Output"
+type = "Text"
+size = 256
+unit = "SYSTEM"
+
+[[global]]
+offset = 0x090C
+name = "ioRetries"
+type = "Word"
+size = 2
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x090E
+name = "ioLockWait"
+type = "Word"
+size = 2
+unit = "MCOMMON"
+
+[[global]]
+offset = 0xBF52
+name = "ioCode"
+type = "Word"
+size = 2
+unit = "MFILEIO"
+
+[[global]]
+offset = 0x0A04
+name = "FileMode"
+type = "Byte"
+size = 1
+unit = "SYSTEM"
+
+[[global]]
+offset = 0xD054
+name = "DosError"
+type = "Integer"
+size = 2
+unit = "DOS"
+
+[[global]]
+offset = 0xD44E
+name = "FossilPort"
+type = "Word"
+size = 2
+unit = "FOSSIL"
+
+[[global]]
+offset = 0xD450
+name = "FossilBaudRate"
+type = "Word"
+size = 2
+unit = "FOSSIL"
+
+[[global]]
+offset = 0x1EC8
+name = "ArchiveFile"
+type = "file of RecArchive"
+size = 128
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x1E48
+name = "ProtocolFile"
+type = "file of RecProtocol"
+size = 128
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x286E
+name = "Arc"
+type = "RecArchive"
+size = 208
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x27D8
+name = "Prot"
+type = "RecProtocol"
+size = 150
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x18C8
+name = "EventFile"
+type = "file of EventRec"
+size = 128
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2978
+name = "Event"
+type = "EventRec"
+size = 43
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2A22
+name = "DataPath"
+type = "String[40]"
+size = 41
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x1DC8
+name = "SecurityFile"
+type = "file of SecurityRec"
+size = 128
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x293E
+name = "Security"
+type = "SecurityRec"
+size = 58
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x20C8
+name = "LanguageFile"
+type = "file of LanguageRec"
+size = 128
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x261A
+name = "Language"
+type = "LanguageRec"
+size = 341
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2148
+name = "VoteFile"
+type = "file of VoteRec"
+size = 128
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x21C8
+name = "Vote"
+type = "VoteRec"
+size = 822
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x1D48
+name = "UserFile"
+type = "file of UserRec"
+size = 128
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x348E
+name = "CurrentUser"
+type = "UserRec"
+size = 390
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x3614
+name = "TempUser"
+type = "UserRec"
+size = 390
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x1CC8
+name = "FileGroupFile"
+type = "file of GroupRec"
+size = 128
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x1C48
+name = "MessageGroupFile"
+type = "file of GroupRec"
+size = 128
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x345A
+name = "FileGroup"
+type = "GroupRec"
+size = 52
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x3426
+name = "MessageGroup"
+type = "GroupRec"
+size = 52
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x013E
+name = "AllowPause"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0155
+name = "NodeNumber"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0157
+name = "PausePosition"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0C30
+name = "PromptInfo"
+type = "array[1..10] of MessageLine"
+size = 800
+unit = "MCOMMON"
+
+[[global]]
+offset = 0xBF46
+name = "CurLine"
+type = "Byte"
+size = 1
+unit = "EDITLINE"
+
+[[global]]
+offset = 0xBF47
+name = "Done"
+type = "Boolean"
+size = 1
+unit = "EDITLINE"
+
+[[global]]
+offset = 0xBF48
+name = "Save"
+type = "Boolean"
+size = 1
+unit = "EDITLINE"
+
+[[global]]
+offset = 0x3614
+name = "MessageState"
+type = "MessageStateRec"
+size = 16390
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0141
+name = "LocalInput"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0149
+name = "InChat"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0158
+name = "StatusPointer"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0B18
+name = "SessionTimeout"
+type = "LongInt"
+size = 4
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0F50
+name = "ScreenInfo"
+type = "array[0..9] of ScreenMarker"
+size = 30
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2B18
+name = "LogsPath"
+type = "String[40]"
+size = 41
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2B60
+name = "SysopName"
+type = "String[30]"
+size = 31
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2DF8
+name = "ChatLogging"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0xCF54
+name = "ChatFile"
+type = "Text"
+size = 256
+unit = "SYSCHAT"
+
+[[global]]
+offset = 0x0984
+name = "FossilVMT"
+type = "virtual method table"
+size = 52
+unit = "FOSSIL"
+comment = "Object size 2, with 11 virtual method entries verified by tools/verify_fossil.py."
+
+[[global]]
+offset = 0x0002
+name = "EMSOverlay"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+comment = "Set when OvrInitEMS succeeds."
+
+[[global]]
+offset = 0x014D
+name = "LocalMode"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x014E
+name = "UserNumber"
+type = "Integer"
+size = 2
+unit = "MCOMMON"
+comment = "Current user record number, -1 when none."
+
+[[global]]
+offset = 0x0150
+name = "BaudRate"
+type = "LongInt"
+size = 4
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0B10
+name = "WFCBlanked"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0B12
+name = "WFCTopNode"
+type = "Integer"
+size = 2
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0B14
+name = "Com"
+type = "PFossil"
+size = 4
+unit = "MCOMMON"
+comment = "FOSSIL port object."
+
+[[global]]
+offset = 0x1948
+name = "ModemFile"
+type = "file of ModemRec"
+size = 128
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x1FC8
+name = "ChatNodeFile"
+type = "file of ChatRec"
+size = 128
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x29A4
+name = "NextEvent"
+type = "EventRec"
+size = 43
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2B41
+name = "BBSName"
+type = "String[30]"
+size = 31
+unit = "MCOMMON"
+comment = "MYSTIC.DAT +0x171."
+
+[[global]]
+offset = 0x2BBC
+name = "ScreenBlank"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+comment = "MYSTIC.DAT +0x1EC, WFC blank minutes."
+
+[[global]]
+offset = 0x2F8C
+name = "Modem"
+type = "ModemRec"
+size = 624
+unit = "MCOMMON"
+comment = "NODEn.DAT record."
+
+[[global]]
+offset = 0xBE0A
+name = "OSType"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+comment = "0 DOS, 1 OS/2, 2 Windows, 3 DesqView."
+
+[[global]]
+offset = 0x19C8
+name = "FBaseFile"
+type = "file of FBaseRec"
+size = 128
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x31FC
+name = "FBase"
+type = "FBaseRec"
+size = 204
+unit = "MCOMMON"
+comment = "FBASES.DAT record."
+
+[[global]]
+offset = 0x0000
+name = "Unknown0000"
+type = "Word"
+size = 2
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x000A
+name = "DateTypeStr"
+type = "array[1..4] of String[8]"
+size = 36
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0039
+name = "InUserEdit"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0003
+name = "Unknown0003"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0004
+name = "Unknown0004"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0005
+name = "Unknown0005"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0006
+name = "Unknown0006"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0007
+name = "Unknown0007"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0008
+name = "Unknown0008"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0009
+name = "Unknown0009"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0156
+name = "Graphics"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+comment = "Terminal emulation: 1 = ANSI."
+
+[[global]]
+offset = 0x2A4B
+name = "MsgsPath"
+type = "String[40]"
+size = 41
+unit = "MCOMMON"
+
+[[global]]
+offset = 0xBE12
+name = "TempPath"
+type = "String[50]"
+size = 51
+unit = "MCOMMON"
+comment = "Node temp directory used for door drop files."
+
+[[global]]
+offset = 0x1AC8
+name = "MBaseFile"
+type = "file of MBaseRec"
+size = 128
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x3304
+name = "MBase"
+type = "MBaseRec"
+size = 282
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2D00
+name = "Unknown2D00"
+type = "String[7]"
+size = 8
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2D08
+name = "NetAddress"
+type = "array[1..20] of EchoAddrRec"
+size = 160
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2DA8
+name = "DefOrigin"
+type = "String[50]"
+size = 51
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2DDB
+name = "ColorQuote"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2DDC
+name = "ColorText"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2DDD
+name = "ColorTear"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2DDE
+name = "ColorOrigin"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x015E
+name = "MsgFormatStr"
+type = "array[0..1] of String[6]"
+size = 14
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x016C
+name = "MsgNetType"
+type = "array[0..3] of String[8]"
+size = 36
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x761A
+name = "Menu"
+type = "MenuRec"
+size = 572
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x7856
+name = "MenuCmd"
+type = "array[1..50] of MenuCmdRec"
+size = 17750
+unit = "MCOMMON"
+
+[[global]]
+offset = 0xBDAC
+name = "CmdCount"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0xBDB8
+name = "MenuName"
+type = "String[8]"
+size = 9
+unit = "MCOMMON"
+
+[[global]]
+offset = 0xBE46
+name = "MenuFile"
+type = "Text"
+size = 256
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x16C8
+name = "PromptFile"
+type = "file of String"
+size = 128
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0190
+name = "WinStart"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0191
+name = "WinEnd"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0192
+name = "InsertMode"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0142
+name = "AllowArrow"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0143
+name = "IsArrow"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x002E
+name = "MenuStackPos"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0147
+name = "CmdResult"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x014C
+name = "MenuListing"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0159
+name = "BatchCount"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2B7F
+name = "SysopPassword"
+type = "String[15]"
+size = 16
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2BA9
+name = "DefaultMenu"
+type = "String[8]"
+size = 9
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2BF9
+name = "StartMenu"
+type = "String[8]"
+size = 9
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2C02
+name = "MatrixPassword"
+type = "String[15]"
+size = 16
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2C12
+name = "MatrixACS"
+type = "String[20]"
+size = 21
+unit = "MCOMMON"
+
+[[global]]
+offset = 0xBDAE
+name = "PrevMenu"
+type = "String[8]"
+size = 9
+unit = "MCOMMON"
+
+[[global]]
+offset = 0xBDC2
+name = "MenuStack"
+type = "array[1..8] of String[8]"
+size = 72
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x1848
+name = "ConfigFile"
+type = "file of ConfigRec"
+size = 128
+unit = "MCOMMON"
+comment = "MYSTIC.DAT file variable."
+
+[[global]]
+offset = 0x29D0
+name = "Config"
+type = "ConfigRec"
+size = 1467
+unit = "MCOMMON"
+comment = "Whole MYSTIC.DAT record; overlaps the separately named config globals below it. MaxAutoSig is byte $572 in this record (DS:2F42)."
+
+[[global]]
+offset = 0x2DDF
+name = "TotalCalls"
+type = "LongInt"
+size = 4
+unit = "MCOMMON"
+comment = "System call counter in MYSTIC.DAT."
+
+[[global]]
+offset = 0x2DE3
+name = "InvisibleACS"
+type = "String[20]"
+size = 21
+unit = "MCOMMON"
+comment = "ACS allowed to log on invisibly."
+
+[[global]]
+offset = 0x2AEF
+name = "ScriptPath"
+type = "String[40]"
+size = 41
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2B8F
+name = "SystemPassword"
+type = "String[15]"
+size = 16
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2BB2
+name = "DefLanguage"
+type = "LanguageName"
+size = 9
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2BBB
+name = "ANSIDetect"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+comment = "0 = ask, 1 = detect, 2 = detect then ask."
+
+[[global]]
+offset = 0x2BD8
+name = "AllowNewUsers"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2BD9
+name = "NewUserPassword"
+type = "String[15]"
+size = 16
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2BE9
+name = "NewUserSecurity"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2BEB
+name = "AskRealName"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2BEC
+name = "AskHandle"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2BED
+name = "AskAddress"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2BEE
+name = "AskCity"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2BEF
+name = "AskZipCode"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2BF0
+name = "AskHomePhone"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2BF1
+name = "AskDataPhone"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2BF2
+name = "AskBirthday"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2BF3
+name = "AskGender"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2BF4
+name = "AskLanguage"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2BF5
+name = "UsePhoneMask"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2BF6
+name = "DefEditType"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+comment = "2 = ask."
+
+[[global]]
+offset = 0x2BF7
+name = "DefDateOrder"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+comment = "4 = ask."
+
+[[global]]
+offset = 0x2BF8
+name = "UseMatrix"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2DFA
+name = "DefFileList"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+comment = "2 = ask."
+
+[[global]]
+offset = 0x2C27
+name = "NewUserFeedback"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x1F48
+name = "LastCallerFile"
+type = "file of LastCallerRec"
+size = 128
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2770
+name = "LastCaller"
+type = "LastCallerRec"
+size = 104
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0030
+name = "TimeOffset"
+type = "Word"
+comment = "Session time limit from the -T command-line switch."
+size = 2
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0032
+name = "TimeSaved"
+type = "Word"
+size = 2
+unit = "MCOMMON"
+comment = "User time left when the -T limit was applied."
+
+[[global]]
+offset = 0x003A
+name = "Unknown003A"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+comment = "Set while WaitForCaller runs from the main program."
+
+[[global]]
+offset = 0x0154
+name = "ExitLevel"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+comment = "Errorlevel requested by a menu command."
+
+[[global]]
+offset = 0x29D0
+name = "SystemPath"
+type = "String[40]"
+size = 41
+unit = "MCOMMON"
+comment = "First field of MYSTIC.DAT."
+
+[[global]]
+offset = 0x29F9
+name = "Unknown29F9"
+type = "String[40]"
+size = 41
+unit = "MCOMMON"
+comment = "MYSTIC.DAT path checked at start-up."
+
+[[global]]
+offset = 0x2A74
+name = "Unknown2A74"
+type = "String[40]"
+size = 41
+unit = "MCOMMON"
+comment = "MYSTIC.DAT path checked at start-up."
+
+[[global]]
+offset = 0x2A9D
+name = "Unknown2A9D"
+type = "String[40]"
+size = 41
+unit = "MCOMMON"
+comment = "MYSTIC.DAT path checked at start-up."
+
+[[global]]
+offset = 0x2AC6
+name = "Unknown2AC6"
+type = "String[40]"
+size = 41
+unit = "MCOMMON"
+comment = "MYSTIC.DAT path checked at start-up."
+
+[[global]]
+offset = 0x2BA0
+name = "DefStartMenu"
+type = "String[8]"
+size = 9
+unit = "MCOMMON"
+comment = "Start menu for users without their own."
+
+[[global]]
+offset = 0x2048
+name = "RoomFile"
+type = "file of RoomRec"
+size = 128
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2570
+name = "Room"
+type = "RoomRec"
+size = 169
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0974
+name = "OvrResult"
+type = "Integer"
+size = 2
+unit = "OVERLAY"
+
+[[global]]
+offset = 0x09E4
+name = "ExitProc"
+type = "Pointer"
+size = 4
+unit = "SYSTEM"
+
+[[global]]
+offset = 0x09E8
+name = "ExitCode"
+type = "Integer"
+size = 2
+unit = "SYSTEM"
+
+[[global]]
+offset = 0x09EA
+name = "ErrorAddr"
+type = "Pointer"
+size = 4
+unit = "SYSTEM"
+
+[[global]]
+offset = 0x0A08
+name = "ExitSave"
+type = "Pointer"
+size = 4
+unit = "MYSTIC"
+
+[[global]]
+offset = 0x0A0C
+name = "ParamIdx"
+type = "Byte"
+size = 1
+unit = "MYSTIC"
+
+[[global]]
+offset = 0x0A0E
+name = "Param"
+type = "String"
+size = 256
+unit = "MYSTIC"
+[[global]]
+offset = 0x0037
+name = "TimeLimitActive"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0xBE0C
+name = "SessionStartMinute"
+type = "Integer"
+size = 2
+unit = "MCOMMON"
+
+[[global]]
+offset = 0xBE0E
+name = "SessionEndMinute"
+type = "Integer"
+size = 2
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x1B48
+name = "MScanFile"
+type = "file of MessageScanRec"
+size = 128
+unit = "BBSMSG"
+
+[[global]]
+offset = 0x341E
+name = "MScan"
+type = "MessageScanRec"
+size = 2
+unit = "BBSMSG"
+
+[[global]]
+offset = 0x24FE
+name = "ChatNode"
+type = "ChatRec"
+size = 113
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2F91
+name = "TelnetConnection"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x2BBD
+name = "InactivityLimit"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x015A
+name = "DelayCalibration"
+type = "LongInt"
+size = 4
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x09FA
+name = "Seg0040"
+type = "Word"
+size = 2
+unit = "SYSTEM"
+
+[[global]]
+offset = 0x0A02
+name = "Test8086"
+type = "Byte"
+size = 1
+unit = "SYSTEM"
+[[global]]
+offset = 0x0194
+name = "MaxLines"
+type = "Byte"
+size = 1
+unit = "BBSGEN"
+
+[[global]]
+offset = 0x0195
+name = "MaxLen"
+type = "Byte"
+size = 1
+unit = "BBSGEN"
+
+[[global]]
+offset = 0x0196
+name = "MaxField"
+type = "Byte"
+size = 1
+unit = "BBSGEN"
+
+[[global]]
+offset = 0x2BC3
+name = "BBSListEditorACS"
+type = "String[20]"
+size = 21
+unit = "MCOMMON"
+
+[[global]]
+offset = 0x0B1C
+name = "CurrentRoom"
+type = "Byte"
+size = 1
+unit = "BBSGEN"
+
+[[global]]
+offset = 0x0B1E
+name = "ChatMessageFile"
+type = "file of ChatMessageRec"
+size = 128
+unit = "BBSGEN"
+
+[[global]]
+offset = 0x0B9E
+name = "ChatMessage"
+type = "ChatMessageRec"
+size = 146
+unit = "BBSGEN"
+
+[[global]]
+offset = 0x24FE
+name = "LocalChat"
+type = "ChatRec"
+size = 113
+unit = "BBSGEN"
+
+[[global]]
+offset = 0x2B9F
+name = "MaxNodes"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2BBD
+name = "InactiveTimeout"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2BBE
+name = "ChatStart"
+type = "Integer"
+size = 2
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2BC0
+name = "ChatEnd"
+type = "Integer"
+size = 2
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2BC2
+name = "ChatFeedback"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2C28
+name = "FCompress"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2C29
+name = "ImportDIZ"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2C2A
+name = "ACSValidate"
+type = "String[20]"
+size = 21
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2C3F
+name = "ACSSeeUnvalid"
+type = "String[20]"
+size = 21
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2C54
+name = "ACSDLUnvalid"
+type = "String[20]"
+size = 21
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2C69
+name = "ACSSeeFailed"
+type = "String[20]"
+size = 21
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2C7E
+name = "ACSDLFailed"
+type = "String[20]"
+size = 21
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2C93
+name = "TestUploads"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2C94
+name = "TestPassLevel"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2C95
+name = "TestCmdLine"
+type = "String[60]"
+size = 61
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2CD2
+name = "MaxFileDesc"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2CD3
+name = "FreeUL"
+type = "LongInt"
+size = 4
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2CD7
+name = "FreeCDROM"
+type = "LongInt"
+size = 4
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2CDB
+name = "MCompress"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2CDC
+name = "QWKBBSID"
+type = "String[8]"
+size = 9
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2CE5
+name = "QWKWelcome"
+type = "String[8]"
+size = 9
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2CEE
+name = "QWKNews"
+type = "String[8]"
+size = 9
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2CF7
+name = "QWKGoodbye"
+type = "String[8]"
+size = 9
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2D04
+name = "QWKMaxBase"
+type = "Integer"
+size = 2
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2D06
+name = "QWKMaxPacket"
+type = "Integer"
+size = 2
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2DF9
+name = "StatusLineType"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2DFB
+name = "FShowHeader"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2DFC
+name = "F1Macro"
+type = "String[80]"
+size = 81
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2E4D
+name = "F2Macro"
+type = "String[80]"
+size = 81
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2E9E
+name = "F3Macro"
+type = "String[80]"
+size = 81
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2EEF
+name = "F4Macro"
+type = "String[80]"
+size = 81
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2F40
+name = "UploadBase"
+type = "Integer"
+size = 2
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2F42
+name = "MaxAutoSig"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2F43
+name = "FColumns"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2F44
+name = "MColumns"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2F45
+name = "NetCrash"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2F46
+name = "NetHold"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2F47
+name = "NetKillsent"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2F48
+name = "UserNameFormat"
+type = "Byte"
+size = 1
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+offset = 0x2F49
+name = "MShowHeader"
+type = "Boolean"
+size = 1
+unit = "MCOMMON"
+comment = "MYSTIC.DAT field recovered from CFGSYS."
+
+[[global]]
+unit = "MCOMMON"
+name = "MacroPending"
+offset = 0x003B
+size = 1
+
+[[global]]
+unit = "MCOMMON"
+name = "MacroPosition"
+offset = 0x003C
+size = 1
+
+[[global]]
+unit = "MCOMMON"
+name = "MacroText"
+offset = 0x003E
+size = 256
+
+[[global]]
+unit = "MCOMMON"
+name = "PromptBuffer"
+offset = 0x1748
+size = 256
+
+[[global]]
+unit = "MPLEXEC"
+name = "MPEHeader"
+offset = 0x0910
+size = 12
+
+[[global]]
+unit = "MCOMMON"
+name = "SkipBaseACS"
+offset = 0x0148
+size = 1
+
+[[global]]
+unit = "MCOMMON"
+name = "BatchQueue"
+offset = 0x0F6E
+size = 1881
+
+[[global]]
+unit = "MCOMMON"
+name = "FDirFile"
+offset = 0x1A48
+size = 128
+
+[[global]]
+unit = "MCOMMON"
+name = "FScanFile"
+offset = 0x1BC8
+size = 128
+
+[[global]]
+unit = "MCOMMON"
+name = "FDir"
+offset = 0x32C8
+size = 60
+
+[[global]]
+unit = "MCOMMON"
+name = "FScan"
+offset = 0x3420
+size = 5
+
+[[global]]
+unit = "MCOMMON"
+name = "PadNextPrompt"
+offset = 0x0034
+size = 1
+
+[[global]]
+unit = "MCOMMON"
+name = "PromptPadWidth"
+offset = 0x0035
+size = 1
+
+[[global]]
+unit = "MCOMMON"
+name = "PromptPadMode"
+offset = 0x0036
+size = 1
+
+[[global]]
+unit = "MCOMMON"
+name = "OverrideInputLength"
+offset = 0x0145
+size = 1
+
+[[global]]
+unit = "MCOMMON"
+name = "NextInputLength"
+offset = 0x0146
+size = 1
+
+[[global]]
+unit = "MCOMMON"
+name = "TimeWarningShown"
+offset = 0x0038
+size = 1
+
+[[global]]
+unit = "MCOMMON"
+name = "DisplayedTimeLeft"
+offset = 0xBE10
+size = 2
+
+[[global]]
+unit = "MCOMMON"
+name = "DrawInputField"
+offset = 0x0144
+size = 1
+
+[[global]]
+unit = "MCOMMON"
+name = "AllowMCI"
+offset = 0x013F
+size = 1
+
+[[global]]
+unit = "BBSMSG"
+name = "MsgBase"
+offset = 0xBF4A
+size = 4
+
+[[global]]
+unit = "MSGSQU"
+name = "SqISize"
+offset = 0x071A
+size = 2
+
+[[global]]
+unit = "BBSMSG"
+name = "QwkMessageCount"
+offset = 0xBF4E
+size = 2
+
+[[global]]
+unit = "BBSMSG"
+name = "QwkAreaCount"
+offset = 0xBF50
+size = 2

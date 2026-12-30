@@ -1,0 +1,3822 @@
+{
+  "exe": "<workspace>/mystic105-decomp/original/MYSTIC.EXE",
+  "ovr": "<workspace>/mystic105-decomp/original/MYSTIC.OVR",
+  "dgroup_para": 5632,
+  "donors": {
+    "mystic": "<workspace>/donors/mystic-src/mysticbbs-code",
+    "inq26": "<bbs-lineage>/src_work/INIQUITY__inq26src",
+    "rgy2k": "<bbs-lineage>/src_work/RENEGADE__rgy2ksrc"
+  },
+  "donor_file_count": 317,
+  "directive_summary": {
+    "mystic": [
+      [
+        "I-",
+        4
+      ],
+      [
+        "I+",
+        4
+      ],
+      [
+        "R-",
+        1
+      ]
+    ],
+    "inq26": [
+      [
+        "F-,A+,O+,G+,R-,S+,I+,Q-,V-,B-,X+,T-,P-,D-,L-,N-,E+",
+        60
+      ],
+      [
+        "I-",
+        19
+      ],
+      [
+        "I+",
+        15
+      ],
+      [
+        "F-,A+,O+,G+,R-,S+,I+,Q-,V-,B-,X+,T-,P-,N-,E+",
+        9
+      ],
+      [
+        "D+,L+",
+        2
+      ],
+      [
+        "F-,A+,O+,G+,R-,S+,I+,Q-,V-,B-,X+,T-,P-,D+,L-,N-,E+",
+        1
+      ],
+      [
+        "D+,L+,F-,A+,O+,G+,R-,S+,I+,Q-,V-,B-,X+,T-,P-,N-,E+",
+        1
+      ],
+      [
+        "D-,L-",
+        1
+      ]
+    ],
+    "rgy2k": [
+      [
+        "A+,B-,D-,E-,F+,I-,L-,N-,O+,R-,S+,V-",
+        78
+      ],
+      [
+        "A+,B-,D-,E-,F+,I-,L-,N-,O+,R-,S-,V-",
+        4
+      ],
+      [
+        "A-,B-,D-,E-,F+,G+,I-,L-,N-,O+,P+,Q-,R-,S-,T-,V-,X+",
+        2
+      ],
+      [
+        "A+,B-,D-,E-,F+,I-,L-,N-,O-,R-,S-,V-",
+        1
+      ],
+      [
+        "A+,B-,D-,E-,F+,I-,L-,N-,O+,R-,S-,V-,X-",
+        1
+      ],
+      [
+        "G-",
+        1
+      ],
+      [
+        "G+",
+        1
+      ],
+      [
+        "A+,B-,D-,E-,F+,I-,L-,N-,O-,R-,S+,V-",
+        1
+      ]
+    ]
+  },
+  "units": [
+    {
+      "id": "MYSTIC",
+      "kind": "program",
+      "segment": 0,
+      "overlay_index": null,
+      "size": 5856,
+      "entries": 0,
+      "literal_count": 53,
+      "suggested_name": "BOOT",
+      "file_matches": [
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/boot.pas",
+          "unit_name": "BOOT",
+          "score": 162.82,
+          "hits": 18,
+          "directives": [
+            "A+,B-,D-,E-,F+,I-,L-,N-,O+,R-,S+,V-"
+          ],
+          "sample_literals": [
+            "CONNECT 115200",
+            "CONNECT 14400",
+            "CONNECT 33600",
+            "CONNECT 31200",
+            "CONNECT 21600"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/sysop2b.pas",
+          "unit_name": "SYSOP2B",
+          "score": 162.82,
+          "hits": 18,
+          "directives": [
+            "A+,B-,D-,E-,F+,I-,L-,N-,O+,R-,S+,V-"
+          ],
+          "sample_literals": [
+            "CONNECT 115200",
+            "CONNECT 14400",
+            "CONNECT 33600",
+            "CONNECT 31200",
+            "CONNECT 21600"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/mystic.pas",
+          "unit_name": "MYSTIC",
+          "score": 32.31,
+          "hits": 3,
+          "directives": [],
+          "sample_literals": [
+            "Exiting with Errorlevel",
+            "does not exist.",
+            "ERROR:"
+          ]
+        },
+        {
+          "donor": "inq26",
+          "rel_path": "INIQUITY__inq26src/src/go/CONSTANT.PAS",
+          "unit_name": "CONSTANT",
+          "score": 24.28,
+          "hits": 3,
+          "directives": [],
+          "sample_literals": [
+            "PROTOCOL.DAT",
+            "CALLERS.DAT",
+            "USERS.DAT"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/boot.pas",
+          "unit_name": "BOOT",
+          "name": "findbadpaths",
+          "signature": "procedure findbadpaths;",
+          "start_line": 77,
+          "end_line": 456,
+          "score": 235.05,
+          "hits": 18,
+          "sample_literals": [
+            "CONNECT 115200",
+            "CONNECT 14400",
+            "CONNECT 33600",
+            "CONNECT 31200"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/sysop2b.pas",
+          "unit_name": "SYSOP2B",
+          "name": "WhichBaud",
+          "signature": "function WhichBaud(i:integer):string;",
+          "start_line": 57,
+          "end_line": 260,
+          "score": 235.05,
+          "hits": 18,
+          "sample_literals": [
+            "CONNECT 115200",
+            "CONNECT 14400",
+            "CONNECT 33600",
+            "CONNECT 31200"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/mystic.pas",
+          "unit_name": "MYSTIC",
+          "name": "ExitHandle",
+          "signature": "procedure ExitHandle;",
+          "start_line": 76,
+          "end_line": 141,
+          "score": 24.67,
+          "hits": 1,
+          "sample_literals": [
+            "Exiting with Errorlevel"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/mystic.pas",
+          "unit_name": "MYSTIC",
+          "name": "CheckDIR",
+          "signature": "procedure CheckDIR(Dir: String);",
+          "start_line": 142,
+          "end_line": 153,
+          "score": 21.46,
+          "hits": 2,
+          "sample_literals": [
+            "does not exist.",
+            "ERROR:"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/sysop9.pas",
+          "unit_name": "SYSOP9",
+          "name": "dlbem",
+          "signature": "procedure dlbem;",
+          "start_line": 152,
+          "end_line": 375,
+          "score": 15.33,
+          "hits": 1,
+          "sample_literals": [
+            "does not exist."
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/renemail.pas",
+          "unit_name": "RENEMAIL",
+          "name": "nextboard",
+          "signature": "procedure nextboard(Scanning:boolean);",
+          "start_line": 489,
+          "end_line": 532,
+          "score": 10.73,
+          "hits": 1,
+          "sample_literals": [
+            "MBASES.DAT"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/install.pas",
+          "unit_name": "INSTALL",
+          "name": "ShowError",
+          "signature": "procedure ShowError(Str : String);",
+          "start_line": 86,
+          "end_line": 101,
+          "score": 6.13,
+          "hits": 1,
+          "sample_literals": [
+            "ERROR:"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RES00",
+      "kind": "resident",
+      "segment": 369,
+      "overlay_index": null,
+      "size": 25712,
+      "entries": 0,
+      "literal_count": 39,
+      "suggested_name": "BBS_COMM",
+      "file_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_common.pas",
+          "unit_name": "BBS_COMMON",
+          "score": 100.09,
+          "hits": 6,
+          "directives": [],
+          "sample_literals": [
+            "[Alias]                                [Baud]          [Sec]       [Time]",
+            "ALT (C)hat  (S)plit  (E)dit  (H)angup  (J) DOS  (U)pgrade  (B) Status Bar",
+            "[BDay]           [Sex]     [Home PH]                 [Data PH]",
+            "SysOp hungup on user.",
+            "[Address]"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_io.pas",
+          "unit_name": "BBS_IO",
+          "score": 66.6,
+          "hits": 8,
+          "directives": [],
+          "sample_literals": [
+            "User ran out of time",
+            "User dropped carrier",
+            "Inactivity timeout",
+            "Lightbar",
+            "Bad PW:"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_core.pas",
+          "unit_name": "BBS_CORE",
+          "score": 28.52,
+          "hits": 2,
+          "directives": [],
+          "sample_literals": [
+            "User disconnected for system event",
+            "Event:"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/common.pas",
+          "unit_name": "COMMON",
+          "score": 8.37,
+          "hits": 2,
+          "directives": [
+            "A+,B-,D-,E-,F+,I-,L-,N-,O-,R-,S-,V-"
+          ],
+          "sample_literals": [
+            "COMSPEC",
+            "Female"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_common.pas",
+          "unit_name": "BBS_COMMON",
+          "name": "DrawAccessFlags",
+          "signature": "function DrawAccessFlags(Var Flags : AccessFlagType) : String;",
+          "start_line": 241,
+          "end_line": 296,
+          "score": 112.63,
+          "hits": 4,
+          "sample_literals": [
+            "[Alias]                                [Baud]          [Sec]       [Time]",
+            "ALT (C)hat  (S)plit  (E)dit  (H)angup  (J) DOS  (U)pgrade  (B) Status Bar",
+            "[BDay]           [Sex]     [Home PH]                 [Data PH]",
+            "[Address]"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_io.pas",
+          "unit_name": "BBS_IO",
+          "name": "TBBSIO",
+          "signature": "function TBBSIO.GetKey : Char;",
+          "start_line": 1242,
+          "end_line": 1328,
+          "score": 40.76,
+          "hits": 2,
+          "sample_literals": [
+            "User ran out of time",
+            "Inactivity timeout"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_core.pas",
+          "unit_name": "BBS_CORE",
+          "name": "TBBSCore",
+          "signature": "function TBBSCore.MinutesUntilEvent (ExecTime: Integer): Integer;",
+          "start_line": 274,
+          "end_line": 302,
+          "score": 40.46,
+          "hits": 2,
+          "sample_literals": [
+            "User disconnected for system event",
+            "Event:"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_io.pas",
+          "unit_name": "BBS_IO",
+          "name": "TBBSIO",
+          "signature": "function TBBSIO.ParseMCI (Display: Boolean;",
+          "start_line": 372,
+          "end_line": 691,
+          "score": 25.45,
+          "hits": 4,
+          "sample_literals": [
+            "Lightbar",
+            "Female",
+            "Normal",
+            "TELNET"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_common.pas",
+          "unit_name": "BBS_COMMON",
+          "name": "ProcessSysopCommand",
+          "signature": "procedure ProcessSysopCommand(Cmd: Char);",
+          "start_line": 297,
+          "end_line": 354,
+          "score": 22.53,
+          "hits": 1,
+          "sample_literals": [
+            "SysOp hungup on user."
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_io.pas",
+          "unit_name": "BBS_IO",
+          "name": "TBBSIO",
+          "signature": "function TBBSIO.InKey (Wait: LongInt) : Char;",
+          "start_line": 1141,
+          "end_line": 1241,
+          "score": 21.45,
+          "hits": 1,
+          "sample_literals": [
+            "User dropped carrier"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_menuedit.pas",
+          "unit_name": "BBS_CFG_MENUEDIT",
+          "name": "ModifyMenu",
+          "signature": "procedure ModifyMenu;",
+          "start_line": 25,
+          "end_line": 304,
+          "score": 8.18,
+          "hits": 1,
+          "sample_literals": [
+            "Lightbar"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_io.pas",
+          "unit_name": "BBS_IO",
+          "name": "TBBSIO",
+          "signature": "function TBBSIO.GetPW (Str: String;",
+          "start_line": 1402,
+          "end_line": 1433,
+          "score": 7.51,
+          "hits": 1,
+          "sample_literals": [
+            "Bad PW:"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RES01",
+      "kind": "resident",
+      "segment": 2035,
+      "overlay_index": null,
+      "size": 15328,
+      "entries": 0,
+      "literal_count": 1,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "RES02",
+      "kind": "resident",
+      "segment": 2993,
+      "overlay_index": null,
+      "size": 960,
+      "entries": 0,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "RES03",
+      "kind": "resident",
+      "segment": 3053,
+      "overlay_index": null,
+      "size": 80,
+      "entries": 0,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "RES04",
+      "kind": "resident",
+      "segment": 3058,
+      "overlay_index": null,
+      "size": 13088,
+      "entries": 0,
+      "literal_count": 1,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_msgbase_squish.pas",
+          "unit_name": "BBS_MSGBASE_SQUISH",
+          "score": 6.83,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "DD NNN YY"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_msgbase_squish.pas",
+          "unit_name": "BBS_MSGBASE_SQUISH",
+          "name": "TMsgBaseSquish",
+          "signature": "function TMsgBaseSquish.WriteMsg: Word;",
+          "start_line": 905,
+          "end_line": 1000,
+          "score": 9.65,
+          "hits": 1,
+          "sample_literals": [
+            "DD NNN YY"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RES05",
+      "kind": "resident",
+      "segment": 3876,
+      "overlay_index": null,
+      "size": 2208,
+      "entries": 0,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "RES06",
+      "kind": "resident",
+      "segment": 4014,
+      "overlay_index": null,
+      "size": 400,
+      "entries": 0,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "RES07",
+      "kind": "resident",
+      "segment": 4082,
+      "overlay_index": null,
+      "size": 128,
+      "entries": 0,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "RES08",
+      "kind": "resident",
+      "segment": 4093,
+      "overlay_index": null,
+      "size": 5792,
+      "entries": 0,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "RES09",
+      "kind": "resident",
+      "segment": 4455,
+      "overlay_index": null,
+      "size": 1008,
+      "entries": 0,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "RES10",
+      "kind": "resident",
+      "segment": 4518,
+      "overlay_index": null,
+      "size": 4624,
+      "entries": 0,
+      "literal_count": 2,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "RES11",
+      "kind": "resident",
+      "segment": 4807,
+      "overlay_index": null,
+      "size": 1328,
+      "entries": 0,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "RES12",
+      "kind": "resident",
+      "segment": 4890,
+      "overlay_index": null,
+      "size": 1568,
+      "entries": 0,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "RES13",
+      "kind": "resident",
+      "segment": 4988,
+      "overlay_index": null,
+      "size": 1872,
+      "entries": 0,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "RES14",
+      "kind": "resident",
+      "segment": 5105,
+      "overlay_index": null,
+      "size": 496,
+      "entries": 0,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL00",
+      "kind": "overlay",
+      "segment": 366,
+      "overlay_index": 0,
+      "size": 3207,
+      "entries": 3,
+      "literal_count": 14,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/boot.pas",
+          "unit_name": "BOOT",
+          "score": 7.08,
+          "hits": 1,
+          "directives": [
+            "A+,B-,D-,E-,F+,I-,L-,N-,O+,R-,S+,V-"
+          ],
+          "sample_literals": [
+            "NO CARRIER"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/maint.pas",
+          "unit_name": "MAINT",
+          "score": 7.08,
+          "hits": 1,
+          "directives": [
+            "A+,B-,D-,E-,F+,I-,L-,N-,O+,R-,S+,V-"
+          ],
+          "sample_literals": [
+            "NO CARRIER"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_archive.pas",
+          "unit_name": "BBS_CFG_ARCHIVE",
+          "score": 4.51,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Windows"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_protocol.pas",
+          "unit_name": "BBS_CFG_PROTOCOL",
+          "score": 4.51,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Windows"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/boot.pas",
+          "unit_name": "BOOT",
+          "name": "findbadpaths",
+          "signature": "procedure findbadpaths;",
+          "start_line": 77,
+          "end_line": 456,
+          "score": 10.22,
+          "hits": 1,
+          "sample_literals": [
+            "NO CARRIER"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/maint.pas",
+          "unit_name": "MAINT",
+          "name": "LogoffMaint",
+          "signature": "procedure LogoffMaint;",
+          "start_line": 322,
+          "end_line": 453,
+          "score": 10.22,
+          "hits": 1,
+          "sample_literals": [
+            "NO CARRIER"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_archive.pas",
+          "unit_name": "BBS_CFG_ARCHIVE",
+          "name": "MakeList",
+          "signature": "procedure MakeList;",
+          "start_line": 61,
+          "end_line": 163,
+          "score": 6.9,
+          "hits": 1,
+          "sample_literals": [
+            "Windows"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_protocol.pas",
+          "unit_name": "BBS_CFG_PROTOCOL",
+          "name": "MakeList",
+          "signature": "procedure MakeList;",
+          "start_line": 59,
+          "end_line": 166,
+          "score": 6.9,
+          "hits": 1,
+          "sample_literals": [
+            "Windows"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/mide.pas",
+          "unit_name": "MIDE",
+          "name": "CoolBoxClose",
+          "signature": "procedure CoolBoxClose;",
+          "start_line": 1229,
+          "end_line": 1718,
+          "score": 6.9,
+          "hits": 1,
+          "sample_literals": [
+            "Windows"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL01",
+      "kind": "overlay",
+      "segment": 1976,
+      "overlay_index": 1,
+      "size": 5732,
+      "entries": 1,
+      "literal_count": 47,
+      "suggested_name": "BBS_CFG_",
+      "file_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_useredit.pas",
+          "unit_name": "BBS_CFG_USEREDIT",
+          "score": 54.92,
+          "hits": 8,
+          "directives": [],
+          "sample_literals": [
+            "Calls Today",
+            "First Call",
+            "Downloads",
+            "Msg Posts",
+            "Last Call"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_io.pas",
+          "unit_name": "BBS_IO",
+          "score": 9.7,
+          "hits": 2,
+          "directives": [],
+          "sample_literals": [
+            "Lightbar",
+            "Normal"
+          ]
+        },
+        {
+          "donor": "inq26",
+          "rel_path": "INIQUITY__inq26src/src/go/CONFIG9.PAS",
+          "unit_name": "CONFIG9",
+          "score": 6.37,
+          "hits": 1,
+          "directives": [
+            "F-,A+,O+,G+,R-,S+,I+,Q-,V-,B-,X+,T-,P-,D-,L-,N-,E+"
+          ],
+          "sample_literals": [
+            "Downloads"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_menuedit.pas",
+          "unit_name": "BBS_CFG_MENUEDIT",
+          "score": 5.66,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Lightbar"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_useredit.pas",
+          "unit_name": "BBS_CFG_USEREDIT",
+          "name": "UpdatePage",
+          "signature": "procedure UpdatePage(Restore: Boolean);",
+          "start_line": 36,
+          "end_line": 245,
+          "score": 77.85,
+          "hits": 8,
+          "sample_literals": [
+            "Calls Today",
+            "First Call",
+            "Downloads",
+            "Msg Posts"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_io.pas",
+          "unit_name": "BBS_IO",
+          "name": "TBBSIO",
+          "signature": "function TBBSIO.ParseMCI (Display: Boolean;",
+          "start_line": 372,
+          "end_line": 691,
+          "score": 14.09,
+          "hits": 2,
+          "sample_literals": [
+            "Lightbar",
+            "Normal"
+          ]
+        },
+        {
+          "donor": "inq26",
+          "rel_path": "INIQUITY__inq26src/src/go/CONFIG9.PAS",
+          "unit_name": "CONFIG9",
+          "name": "cfgEditFileArea",
+          "signature": "procedure cfgEditFileArea;",
+          "start_line": 161,
+          "end_line": 312,
+          "score": 9.2,
+          "hits": 1,
+          "sample_literals": [
+            "Downloads"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_menuedit.pas",
+          "unit_name": "BBS_CFG_MENUEDIT",
+          "name": "ModifyMenu",
+          "signature": "procedure ModifyMenu;",
+          "start_line": 25,
+          "end_line": 304,
+          "score": 8.18,
+          "hits": 1,
+          "sample_literals": [
+            "Lightbar"
+          ]
+        },
+        {
+          "donor": "inq26",
+          "rel_path": "INIQUITY__inq26src/src/go/CONFIG4.PAS",
+          "unit_name": "CONFIG4",
+          "name": "cfgEditMenu",
+          "signature": "procedure cfgEditMenu;",
+          "start_line": 371,
+          "end_line": 548,
+          "score": 5.92,
+          "hits": 1,
+          "sample_literals": [
+            "Normal"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/doors.pas",
+          "unit_name": "DOORS",
+          "name": "bo",
+          "signature": "function bo(b:boolean):astr;",
+          "start_line": 271,
+          "end_line": 333,
+          "score": 5.92,
+          "hits": 1,
+          "sample_literals": [
+            "Normal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL02",
+      "kind": "overlay",
+      "segment": 1979,
+      "overlay_index": 2,
+      "size": 7234,
+      "entries": 3,
+      "literal_count": 11,
+      "suggested_name": "BBS_MENU",
+      "file_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_menus.pas",
+          "unit_name": "BBS_MENUS",
+          "score": 86.97,
+          "hits": 7,
+          "directives": [],
+          "sample_literals": [
+            "|CR|14Menu not found, loading fallback.",
+            "|CR|09Sysop Password:",
+            "Error Loading Menu:",
+            "|CRError Loading",
+            "User logged off"
+          ]
+        },
+        {
+          "donor": "inq26",
+          "rel_path": "INIQUITY__inq26src/src/go/CONSTANT.PAS",
+          "unit_name": "CONSTANT",
+          "score": 8.83,
+          "hits": 2,
+          "directives": [],
+          "sample_literals": [
+            "FIRSTCMD",
+            "LOGOFF"
+          ]
+        },
+        {
+          "donor": "inq26",
+          "rel_path": "INIQUITY__inq26src/src/go/CONFIG4.PAS",
+          "unit_name": "CONFIG4",
+          "score": 4.28,
+          "hits": 1,
+          "directives": [
+            "F-,A+,O+,G+,R-,S+,I+,Q-,V-,B-,X+,T-,P-,D-,L-,N-,E+"
+          ],
+          "sample_literals": [
+            "FIRSTCMD"
+          ]
+        },
+        {
+          "donor": "inq26",
+          "rel_path": "INIQUITY__inq26src/src/go/MENUS.PAS",
+          "unit_name": "MENUS",
+          "score": 4.28,
+          "hits": 1,
+          "directives": [
+            "F-,A+,O+,G+,R-,S+,I+,Q-,V-,B-,X+,T-,P-,D-,L-,N-,E+"
+          ],
+          "sample_literals": [
+            "FIRSTCMD"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_menus.pas",
+          "unit_name": "BBS_MENUS",
+          "name": "Do_Internal_Menu",
+          "signature": "procedure Do_Internal_Menu;",
+          "start_line": 597,
+          "end_line": 851,
+          "score": 43.67,
+          "hits": 3,
+          "sample_literals": [
+            "Error Loading Menu:",
+            "|CRError Loading",
+            "ESCAPE"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_menus.pas",
+          "unit_name": "BBS_MENUS",
+          "name": "TMenuSystem",
+          "signature": "function TMenuSystem.LoadMenu (CheckSec: Boolean;",
+          "start_line": 335,
+          "end_line": 443,
+          "score": 41.2,
+          "hits": 2,
+          "sample_literals": [
+            "|CR|14Menu not found, loading fallback.",
+            "FIRSTCMD"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_menus.pas",
+          "unit_name": "BBS_MENUS",
+          "name": "TMenuSystem",
+          "signature": "function TMenuSystem.ExecuteCommand (Cmd: String;",
+          "start_line": 117,
+          "end_line": 334,
+          "score": 38.62,
+          "hits": 2,
+          "sample_literals": [
+            "|CR|09Sysop Password:",
+            "User logged off"
+          ]
+        },
+        {
+          "donor": "inq26",
+          "rel_path": "INIQUITY__inq26src/src/go/CONFIG4.PAS",
+          "unit_name": "CONFIG4",
+          "name": "cfgEditMenuCommand",
+          "signature": "procedure cfgEditMenuCommand;",
+          "start_line": 251,
+          "end_line": 334,
+          "score": 6.88,
+          "hits": 1,
+          "sample_literals": [
+            "FIRSTCMD"
+          ]
+        },
+        {
+          "donor": "inq26",
+          "rel_path": "INIQUITY__inq26src/src/go/MENUS.PAS",
+          "unit_name": "MENUS",
+          "name": "menuLoad",
+          "signature": "function menuLoad(S : String;",
+          "start_line": 114,
+          "end_line": 173,
+          "score": 6.88,
+          "hits": 1,
+          "sample_literals": [
+            "FIRSTCMD"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/file11.pas",
+          "unit_name": "FILE11",
+          "name": "pause_files",
+          "signature": "procedure pause_files;",
+          "start_line": 29,
+          "end_line": 108,
+          "score": 6.88,
+          "hits": 1,
+          "sample_literals": [
+            "FIRSTCMD"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/logon.pas",
+          "unit_name": "LOGON",
+          "name": "doshuttle",
+          "signature": "procedure doshuttle;",
+          "start_line": 514,
+          "end_line": 633,
+          "score": 6.88,
+          "hits": 1,
+          "sample_literals": [
+            "FIRSTCMD"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/mail5.pas",
+          "unit_name": "MAIL5",
+          "name": "CantBeSeen",
+          "signature": "function CantBeSeen:boolean;",
+          "start_line": 183,
+          "end_line": 565,
+          "score": 6.88,
+          "hits": 1,
+          "sample_literals": [
+            "FIRSTCMD"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL03",
+      "kind": "overlay",
+      "segment": 1982,
+      "overlay_index": 3,
+      "size": 3088,
+      "entries": 1,
+      "literal_count": 21,
+      "suggested_name": "BBS_CFG_",
+      "file_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_vote.pas",
+          "unit_name": "BBS_CFG_VOTE",
+          "score": 220.59,
+          "hits": 18,
+          "directives": [],
+          "sample_literals": [
+            "|CR|15## Answer                              ## Answer",
+            "|CR|09(A)dd, (D)elete, (E)dit, (Q)uit?",
+            "|CR|14Max # of questions is",
+            "Delete which answer?",
+            "New voting answer"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_events.pas",
+          "unit_name": "BBS_CFG_EVENTS",
+          "score": 15.76,
+          "hits": 2,
+          "directives": [
+            "I-",
+            "I+"
+          ],
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_menuedit.pas",
+          "unit_name": "BBS_CFG_MENUEDIT",
+          "score": 15.76,
+          "hits": 2,
+          "directives": [],
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/sysop2l.pas",
+          "unit_name": "SYSOP2L",
+          "score": 8.37,
+          "hits": 1,
+          "directives": [
+            "A+,B-,D-,E-,F+,I-,L-,N-,O+,R-,S+,V-"
+          ],
+          "sample_literals": [
+            "Delete which?"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_vote.pas",
+          "unit_name": "BBS_CFG_VOTE",
+          "name": "Vote_Editor",
+          "signature": "procedure Vote_Editor;",
+          "start_line": 17,
+          "end_line": 153,
+          "score": 312.92,
+          "hits": 18,
+          "sample_literals": [
+            "|CR|15## Answer                              ## Answer",
+            "|CR|09(A)dd, (D)elete, (E)dit, (Q)uit?",
+            "|CR|14Max # of questions is",
+            "Delete which answer?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_events.pas",
+          "unit_name": "BBS_CFG_EVENTS",
+          "name": "Event_Editor",
+          "signature": "procedure Event_Editor;",
+          "start_line": 18,
+          "end_line": 127,
+          "score": 23.3,
+          "hits": 2,
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_menuedit.pas",
+          "unit_name": "BBS_CFG_MENUEDIT",
+          "name": "ModifyMenu",
+          "signature": "procedure ModifyMenu;",
+          "start_line": 25,
+          "end_line": 304,
+          "score": 23.3,
+          "hits": 2,
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/sysop2l.pas",
+          "unit_name": "SYSOP2L",
+          "name": "poarcconfig",
+          "signature": "procedure poarcconfig;",
+          "start_line": 35,
+          "end_line": 195,
+          "score": 12.46,
+          "hits": 1,
+          "sample_literals": [
+            "Delete which?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL04",
+      "kind": "overlay",
+      "segment": 1985,
+      "overlay_index": 4,
+      "size": 2706,
+      "entries": 1,
+      "literal_count": 21,
+      "suggested_name": "BBS_CFG_",
+      "file_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_events.pas",
+          "unit_name": "BBS_CFG_EVENTS",
+          "score": 235.31,
+          "hits": 18,
+          "directives": [
+            "I-",
+            "I+"
+          ],
+          "sample_literals": [
+            "|CR|09(I)nsert, (D)elete, (E)dit, (Q)uit?",
+            "|CR|09Command (Q/Quit):",
+            "B. Forced         :",
+            "F. Last Ran on    :",
+            "A. Description    :"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_menuedit.pas",
+          "unit_name": "BBS_CFG_MENUEDIT",
+          "score": 15.76,
+          "hits": 2,
+          "directives": [],
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_vote.pas",
+          "unit_name": "BBS_CFG_VOTE",
+          "score": 15.76,
+          "hits": 2,
+          "directives": [],
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/sysop2l.pas",
+          "unit_name": "SYSOP2L",
+          "score": 8.37,
+          "hits": 1,
+          "directives": [
+            "A+,B-,D-,E-,F+,I-,L-,N-,O+,R-,S+,V-"
+          ],
+          "sample_literals": [
+            "Delete which?"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_events.pas",
+          "unit_name": "BBS_CFG_EVENTS",
+          "name": "Event_Editor",
+          "signature": "procedure Event_Editor;",
+          "start_line": 18,
+          "end_line": 127,
+          "score": 333.91,
+          "hits": 18,
+          "sample_literals": [
+            "|CR|09(I)nsert, (D)elete, (E)dit, (Q)uit?",
+            "|CR|09Command (Q/Quit):",
+            "B. Forced         :",
+            "F. Last Ran on    :"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_menuedit.pas",
+          "unit_name": "BBS_CFG_MENUEDIT",
+          "name": "ModifyMenu",
+          "signature": "procedure ModifyMenu;",
+          "start_line": 25,
+          "end_line": 304,
+          "score": 23.3,
+          "hits": 2,
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_vote.pas",
+          "unit_name": "BBS_CFG_VOTE",
+          "name": "Vote_Editor",
+          "signature": "procedure Vote_Editor;",
+          "start_line": 17,
+          "end_line": 153,
+          "score": 23.3,
+          "hits": 2,
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/sysop2l.pas",
+          "unit_name": "SYSOP2L",
+          "name": "poarcconfig",
+          "signature": "procedure poarcconfig;",
+          "start_line": 35,
+          "end_line": 195,
+          "score": 12.46,
+          "hits": 1,
+          "sample_literals": [
+            "Delete which?"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/boot.pas",
+          "unit_name": "BOOT",
+          "name": "findbadpaths",
+          "signature": "procedure findbadpaths;",
+          "start_line": 77,
+          "end_line": 456,
+          "score": 9.2,
+          "hits": 1,
+          "sample_literals": [
+            "New Event"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL05",
+      "kind": "overlay",
+      "segment": 1988,
+      "overlay_index": 5,
+      "size": 1658,
+      "entries": 1,
+      "literal_count": 15,
+      "suggested_name": "BBS_CFG_",
+      "file_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_events.pas",
+          "unit_name": "BBS_CFG_EVENTS",
+          "score": 57.49,
+          "hits": 4,
+          "directives": [
+            "I-",
+            "I+"
+          ],
+          "sample_literals": [
+            "|CR|09(I)nsert, (D)elete, (E)dit, (Q)uit?",
+            "|CR|09Command (Q/Quit):",
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_menuedit.pas",
+          "unit_name": "BBS_CFG_MENUEDIT",
+          "score": 15.76,
+          "hits": 2,
+          "directives": [],
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_vote.pas",
+          "unit_name": "BBS_CFG_VOTE",
+          "score": 15.76,
+          "hits": 2,
+          "directives": [],
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/sysop2l.pas",
+          "unit_name": "SYSOP2L",
+          "score": 8.37,
+          "hits": 1,
+          "directives": [
+            "A+,B-,D-,E-,F+,I-,L-,N-,O+,R-,S+,V-"
+          ],
+          "sample_literals": [
+            "Delete which?"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_events.pas",
+          "unit_name": "BBS_CFG_EVENTS",
+          "name": "Event_Editor",
+          "signature": "procedure Event_Editor;",
+          "start_line": 18,
+          "end_line": 127,
+          "score": 82.3,
+          "hits": 4,
+          "sample_literals": [
+            "|CR|09(I)nsert, (D)elete, (E)dit, (Q)uit?",
+            "|CR|09Command (Q/Quit):",
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_menuedit.pas",
+          "unit_name": "BBS_CFG_MENUEDIT",
+          "name": "ModifyMenu",
+          "signature": "procedure ModifyMenu;",
+          "start_line": 25,
+          "end_line": 304,
+          "score": 23.3,
+          "hits": 2,
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_vote.pas",
+          "unit_name": "BBS_CFG_VOTE",
+          "name": "Vote_Editor",
+          "signature": "procedure Vote_Editor;",
+          "start_line": 17,
+          "end_line": 153,
+          "score": 23.3,
+          "hits": 2,
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/sysop2l.pas",
+          "unit_name": "SYSOP2L",
+          "name": "poarcconfig",
+          "signature": "procedure poarcconfig;",
+          "start_line": 35,
+          "end_line": 195,
+          "score": 12.46,
+          "hits": 1,
+          "sample_literals": [
+            "Delete which?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL06",
+      "kind": "overlay",
+      "segment": 1991,
+      "overlay_index": 6,
+      "size": 2719,
+      "entries": 1,
+      "literal_count": 17,
+      "suggested_name": "BBS_CFG_",
+      "file_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_events.pas",
+          "unit_name": "BBS_CFG_EVENTS",
+          "score": 71.14,
+          "hits": 5,
+          "directives": [
+            "I-",
+            "I+"
+          ],
+          "sample_literals": [
+            "|CR|09(I)nsert, (D)elete, (E)dit, (Q)uit?",
+            "|CR|09Command (Q/Quit):",
+            "Insert before? (1-",
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_menuedit.pas",
+          "unit_name": "BBS_CFG_MENUEDIT",
+          "score": 15.76,
+          "hits": 2,
+          "directives": [],
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_vote.pas",
+          "unit_name": "BBS_CFG_VOTE",
+          "score": 15.76,
+          "hits": 2,
+          "directives": [],
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/sysop2l.pas",
+          "unit_name": "SYSOP2L",
+          "score": 8.37,
+          "hits": 1,
+          "directives": [
+            "A+,B-,D-,E-,F+,I-,L-,N-,O+,R-,S+,V-"
+          ],
+          "sample_literals": [
+            "Delete which?"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_events.pas",
+          "unit_name": "BBS_CFG_EVENTS",
+          "name": "Event_Editor",
+          "signature": "procedure Event_Editor;",
+          "start_line": 18,
+          "end_line": 127,
+          "score": 101.61,
+          "hits": 5,
+          "sample_literals": [
+            "|CR|09(I)nsert, (D)elete, (E)dit, (Q)uit?",
+            "|CR|09Command (Q/Quit):",
+            "Insert before? (1-",
+            "Delete which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_menuedit.pas",
+          "unit_name": "BBS_CFG_MENUEDIT",
+          "name": "ModifyMenu",
+          "signature": "procedure ModifyMenu;",
+          "start_line": 25,
+          "end_line": 304,
+          "score": 23.3,
+          "hits": 2,
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_vote.pas",
+          "unit_name": "BBS_CFG_VOTE",
+          "name": "Vote_Editor",
+          "signature": "procedure Vote_Editor;",
+          "start_line": 17,
+          "end_line": 153,
+          "score": 23.3,
+          "hits": 2,
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/sysop2l.pas",
+          "unit_name": "SYSOP2L",
+          "name": "poarcconfig",
+          "signature": "procedure poarcconfig;",
+          "start_line": 35,
+          "end_line": 195,
+          "score": 12.46,
+          "hits": 1,
+          "sample_literals": [
+            "Delete which?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL07",
+      "kind": "overlay",
+      "segment": 1994,
+      "overlay_index": 7,
+      "size": 1687,
+      "entries": 1,
+      "literal_count": 15,
+      "suggested_name": "BBS_CFG_",
+      "file_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_events.pas",
+          "unit_name": "BBS_CFG_EVENTS",
+          "score": 57.49,
+          "hits": 4,
+          "directives": [
+            "I-",
+            "I+"
+          ],
+          "sample_literals": [
+            "|CR|09(I)nsert, (D)elete, (E)dit, (Q)uit?",
+            "|CR|09Command (Q/Quit):",
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_menuedit.pas",
+          "unit_name": "BBS_CFG_MENUEDIT",
+          "score": 15.76,
+          "hits": 2,
+          "directives": [],
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_vote.pas",
+          "unit_name": "BBS_CFG_VOTE",
+          "score": 15.76,
+          "hits": 2,
+          "directives": [],
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/sysop2l.pas",
+          "unit_name": "SYSOP2L",
+          "score": 8.37,
+          "hits": 1,
+          "directives": [
+            "A+,B-,D-,E-,F+,I-,L-,N-,O+,R-,S+,V-"
+          ],
+          "sample_literals": [
+            "Delete which?"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_events.pas",
+          "unit_name": "BBS_CFG_EVENTS",
+          "name": "Event_Editor",
+          "signature": "procedure Event_Editor;",
+          "start_line": 18,
+          "end_line": 127,
+          "score": 82.3,
+          "hits": 4,
+          "sample_literals": [
+            "|CR|09(I)nsert, (D)elete, (E)dit, (Q)uit?",
+            "|CR|09Command (Q/Quit):",
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_menuedit.pas",
+          "unit_name": "BBS_CFG_MENUEDIT",
+          "name": "ModifyMenu",
+          "signature": "procedure ModifyMenu;",
+          "start_line": 25,
+          "end_line": 304,
+          "score": 23.3,
+          "hits": 2,
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_vote.pas",
+          "unit_name": "BBS_CFG_VOTE",
+          "name": "Vote_Editor",
+          "signature": "procedure Vote_Editor;",
+          "start_line": 17,
+          "end_line": 153,
+          "score": 23.3,
+          "hits": 2,
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/sysop2l.pas",
+          "unit_name": "SYSOP2L",
+          "name": "poarcconfig",
+          "signature": "procedure poarcconfig;",
+          "start_line": 35,
+          "end_line": 195,
+          "score": 12.46,
+          "hits": 1,
+          "sample_literals": [
+            "Delete which?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL08",
+      "kind": "overlay",
+      "segment": 1997,
+      "overlay_index": 8,
+      "size": 13949,
+      "entries": 1,
+      "literal_count": 149,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_events.pas",
+          "unit_name": "BBS_CFG_EVENTS",
+          "score": 17.45,
+          "hits": 1,
+          "directives": [
+            "I-",
+            "I+"
+          ],
+          "sample_literals": [
+            "|CR|09Command (Q/Quit):"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_io.pas",
+          "unit_name": "BBS_IO",
+          "score": 9.7,
+          "hits": 2,
+          "directives": [],
+          "sample_literals": [
+            "Lightbar",
+            "Normal"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/sysop2k.pas",
+          "unit_name": "SYSOP2K",
+          "score": 7.59,
+          "hits": 1,
+          "directives": [
+            "A+,B-,D-,E-,F+,I-,L-,N-,O+,R-,S+,V-"
+          ],
+          "sample_literals": [
+            "ABCDEFGHIQ"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_menuedit.pas",
+          "unit_name": "BBS_CFG_MENUEDIT",
+          "score": 5.66,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Lightbar"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_events.pas",
+          "unit_name": "BBS_CFG_EVENTS",
+          "name": "Event_Editor",
+          "signature": "procedure Event_Editor;",
+          "start_line": 18,
+          "end_line": 127,
+          "score": 24.67,
+          "hits": 1,
+          "sample_literals": [
+            "|CR|09Command (Q/Quit):"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_io.pas",
+          "unit_name": "BBS_IO",
+          "name": "TBBSIO",
+          "signature": "function TBBSIO.ParseMCI (Display: Boolean;",
+          "start_line": 372,
+          "end_line": 691,
+          "score": 14.09,
+          "hits": 2,
+          "sample_literals": [
+            "Lightbar",
+            "Normal"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/sysop2k.pas",
+          "unit_name": "SYSOP2K",
+          "name": "emailcolors",
+          "signature": "procedure emailcolors;",
+          "start_line": 430,
+          "end_line": 629,
+          "score": 10.73,
+          "hits": 1,
+          "sample_literals": [
+            "ABCDEFGHIQ"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_menuedit.pas",
+          "unit_name": "BBS_CFG_MENUEDIT",
+          "name": "ModifyMenu",
+          "signature": "procedure ModifyMenu;",
+          "start_line": 25,
+          "end_line": 304,
+          "score": 8.18,
+          "hits": 1,
+          "sample_literals": [
+            "Lightbar"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_msgbase.pas",
+          "unit_name": "BBS_MSGBASE",
+          "name": "TMsgBase",
+          "signature": "procedure TMsgBase.AppendMessageText (Var Msg: PMsgBaseABS;",
+          "start_line": 204,
+          "end_line": 242,
+          "score": 7.96,
+          "hits": 1,
+          "sample_literals": [
+            "* Origin:"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_msgbase.pas",
+          "unit_name": "BBS_MSGBASE",
+          "name": "TMsgBase",
+          "signature": "procedure TMsgBase.UploadREP;",
+          "start_line": 3194,
+          "end_line": 3308,
+          "score": 7.96,
+          "hits": 1,
+          "sample_literals": [
+            "* Origin:"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_msgbase.pas",
+          "unit_name": "BBS_MSGBASE",
+          "name": "TMsgBase",
+          "signature": "function TMsgBase.SaveMessage (mArea: RecMessageBase;",
+          "start_line": 3558,
+          "end_line": 3619,
+          "score": 7.96,
+          "hits": 1,
+          "sample_literals": [
+            "* Origin:"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/mail0.pas",
+          "unit_name": "MAIL0",
+          "name": "readmsg",
+          "signature": "procedure readmsg(anum,mnum,tnum:word);",
+          "start_line": 527,
+          "end_line": 665,
+          "score": 7.96,
+          "hits": 1,
+          "sample_literals": [
+            "* Origin:"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL09",
+      "kind": "overlay",
+      "segment": 2000,
+      "overlay_index": 9,
+      "size": 2942,
+      "entries": 1,
+      "literal_count": 29,
+      "suggested_name": "BBS_CFG_",
+      "file_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_events.pas",
+          "unit_name": "BBS_CFG_EVENTS",
+          "score": 71.14,
+          "hits": 5,
+          "directives": [
+            "I-",
+            "I+"
+          ],
+          "sample_literals": [
+            "|CR|09(I)nsert, (D)elete, (E)dit, (Q)uit?",
+            "|CR|09Command (Q/Quit):",
+            "Insert before? (1-",
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_menuedit.pas",
+          "unit_name": "BBS_CFG_MENUEDIT",
+          "score": 15.76,
+          "hits": 2,
+          "directives": [],
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_vote.pas",
+          "unit_name": "BBS_CFG_VOTE",
+          "score": 15.76,
+          "hits": 2,
+          "directives": [],
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/sysop2l.pas",
+          "unit_name": "SYSOP2L",
+          "score": 8.37,
+          "hits": 1,
+          "directives": [
+            "A+,B-,D-,E-,F+,I-,L-,N-,O+,R-,S+,V-"
+          ],
+          "sample_literals": [
+            "Delete which?"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_events.pas",
+          "unit_name": "BBS_CFG_EVENTS",
+          "name": "Event_Editor",
+          "signature": "procedure Event_Editor;",
+          "start_line": 18,
+          "end_line": 127,
+          "score": 101.61,
+          "hits": 5,
+          "sample_literals": [
+            "|CR|09(I)nsert, (D)elete, (E)dit, (Q)uit?",
+            "|CR|09Command (Q/Quit):",
+            "Insert before? (1-",
+            "Delete which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_menuedit.pas",
+          "unit_name": "BBS_CFG_MENUEDIT",
+          "name": "ModifyMenu",
+          "signature": "procedure ModifyMenu;",
+          "start_line": 25,
+          "end_line": 304,
+          "score": 23.3,
+          "hits": 2,
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_vote.pas",
+          "unit_name": "BBS_CFG_VOTE",
+          "name": "Vote_Editor",
+          "signature": "procedure Vote_Editor;",
+          "start_line": 17,
+          "end_line": 153,
+          "score": 23.3,
+          "hits": 2,
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/sysop2l.pas",
+          "unit_name": "SYSOP2L",
+          "name": "poarcconfig",
+          "signature": "procedure poarcconfig;",
+          "start_line": 35,
+          "end_line": 195,
+          "score": 12.46,
+          "hits": 1,
+          "sample_literals": [
+            "Delete which?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL10",
+      "kind": "overlay",
+      "segment": 2003,
+      "overlay_index": 10,
+      "size": 2544,
+      "entries": 1,
+      "literal_count": 22,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "inq26",
+          "rel_path": "INIQUITY__inq26src/src/go/CONFIG1.PAS",
+          "unit_name": "CONFIG1",
+          "score": 5.66,
+          "hits": 1,
+          "directives": [
+            "F-,A+,O+,G+,R-,S+,I+,Q-,V-,B-,X+,T-,P-,D-,L-,N-,E+"
+          ],
+          "sample_literals": [
+            "Disabled"
+          ]
+        },
+        {
+          "donor": "inq26",
+          "rel_path": "INIQUITY__inq26src/src/go/CONFIG4.PAS",
+          "unit_name": "CONFIG4",
+          "score": 5.66,
+          "hits": 1,
+          "directives": [
+            "F-,A+,O+,G+,R-,S+,I+,Q-,V-,B-,X+,T-,P-,D-,L-,N-,E+"
+          ],
+          "sample_literals": [
+            "Disabled"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "inq26",
+          "rel_path": "INIQUITY__inq26src/src/go/CONFIG1.PAS",
+          "unit_name": "CONFIG1",
+          "name": "cfgWaitForCall",
+          "signature": "procedure cfgWaitForCall;",
+          "start_line": 408,
+          "end_line": 489,
+          "score": 7.89,
+          "hits": 1,
+          "sample_literals": [
+            "Disabled"
+          ]
+        },
+        {
+          "donor": "inq26",
+          "rel_path": "INIQUITY__inq26src/src/go/CONFIG1.PAS",
+          "unit_name": "CONFIG1",
+          "name": "cfgFileSystem",
+          "signature": "procedure cfgFileSystem;",
+          "start_line": 1351,
+          "end_line": 1537,
+          "score": 7.89,
+          "hits": 1,
+          "sample_literals": [
+            "Disabled"
+          ]
+        },
+        {
+          "donor": "inq26",
+          "rel_path": "INIQUITY__inq26src/src/go/CONFIG4.PAS",
+          "unit_name": "CONFIG4",
+          "name": "cfgEditMenu",
+          "signature": "procedure cfgEditMenu;",
+          "start_line": 371,
+          "end_line": 548,
+          "score": 7.89,
+          "hits": 1,
+          "sample_literals": [
+            "Disabled"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL11",
+      "kind": "overlay",
+      "segment": 2006,
+      "overlay_index": 11,
+      "size": 5403,
+      "entries": 1,
+      "literal_count": 46,
+      "suggested_name": "BBS_CFG_",
+      "file_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_events.pas",
+          "unit_name": "BBS_CFG_EVENTS",
+          "score": 29.42,
+          "hits": 3,
+          "directives": [
+            "I-",
+            "I+"
+          ],
+          "sample_literals": [
+            "Insert before? (1-",
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_menuedit.pas",
+          "unit_name": "BBS_CFG_MENUEDIT",
+          "score": 24.11,
+          "hits": 3,
+          "directives": [],
+          "sample_literals": [
+            "Delete which?",
+            "Move which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_vote.pas",
+          "unit_name": "BBS_CFG_VOTE",
+          "score": 15.76,
+          "hits": 2,
+          "directives": [],
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/multnode.pas",
+          "unit_name": "MULTNODE",
+          "score": 8.9,
+          "hits": 2,
+          "directives": [
+            "A+,B-,D-,E-,F+,I-,L-,N-,O+,R-,S+,V-"
+          ],
+          "sample_literals": [
+            "Private",
+            "Public"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_events.pas",
+          "unit_name": "BBS_CFG_EVENTS",
+          "name": "Event_Editor",
+          "signature": "procedure Event_Editor;",
+          "start_line": 18,
+          "end_line": 127,
+          "score": 42.61,
+          "hits": 3,
+          "sample_literals": [
+            "Insert before? (1-",
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_menuedit.pas",
+          "unit_name": "BBS_CFG_MENUEDIT",
+          "name": "ModifyMenu",
+          "signature": "procedure ModifyMenu;",
+          "start_line": 25,
+          "end_line": 304,
+          "score": 35.1,
+          "hits": 3,
+          "sample_literals": [
+            "Delete which?",
+            "Move which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_vote.pas",
+          "unit_name": "BBS_CFG_VOTE",
+          "name": "Vote_Editor",
+          "signature": "procedure Vote_Editor;",
+          "start_line": 17,
+          "end_line": 153,
+          "score": 23.3,
+          "hits": 2,
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/multnode.pas",
+          "unit_name": "MULTNODE",
+          "name": "showroom",
+          "signature": "procedure showroom(Chan:integer);",
+          "start_line": 382,
+          "end_line": 430,
+          "score": 12.85,
+          "hits": 2,
+          "sample_literals": [
+            "Private",
+            "Public"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/sysop2l.pas",
+          "unit_name": "SYSOP2L",
+          "name": "poarcconfig",
+          "signature": "procedure poarcconfig;",
+          "start_line": 35,
+          "end_line": 195,
+          "score": 12.46,
+          "hits": 1,
+          "sample_literals": [
+            "Delete which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_msgbase.pas",
+          "unit_name": "BBS_CFG_MSGBASE",
+          "name": "EditMessageBase",
+          "signature": "procedure EditMessageBase(Var MBase: RecMessageBase);",
+          "start_line": 20,
+          "end_line": 85,
+          "score": 6.41,
+          "hits": 1,
+          "sample_literals": [
+            "Private"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/file1.pas",
+          "unit_name": "FILE1",
+          "name": "dodescrs",
+          "signature": "procedure dodescrs(var f:ulfrec;",
+          "start_line": 341,
+          "end_line": 388,
+          "score": 6.41,
+          "hits": 1,
+          "sample_literals": [
+            "Private"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/nodelist.pas",
+          "unit_name": "NODELIST",
+          "name": "netmail_attr",
+          "signature": "function netmail_attr(netattribute:netattribs):string;",
+          "start_line": 98,
+          "end_line": 113,
+          "score": 6.41,
+          "hits": 1,
+          "sample_literals": [
+            "Private"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL12",
+      "kind": "overlay",
+      "segment": 2009,
+      "overlay_index": 12,
+      "size": 3437,
+      "entries": 1,
+      "literal_count": 27,
+      "suggested_name": "BBS_CFG_",
+      "file_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_menuedit.pas",
+          "unit_name": "BBS_CFG_MENUEDIT",
+          "score": 27.87,
+          "hits": 3,
+          "directives": [],
+          "sample_literals": [
+            "[]ABCDEFGHIJKLMQ",
+            "Move which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_filebase.pas",
+          "unit_name": "BBS_CFG_FILEBASE",
+          "score": 9.86,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "New File Base"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_events.pas",
+          "unit_name": "BBS_CFG_EVENTS",
+          "score": 7.39,
+          "hits": 1,
+          "directives": [
+            "I-",
+            "I+"
+          ],
+          "sample_literals": [
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_vote.pas",
+          "unit_name": "BBS_CFG_VOTE",
+          "score": 7.39,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Edit which?"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_menuedit.pas",
+          "unit_name": "BBS_CFG_MENUEDIT",
+          "name": "ModifyMenu",
+          "signature": "procedure ModifyMenu;",
+          "start_line": 25,
+          "end_line": 304,
+          "score": 39.81,
+          "hits": 3,
+          "sample_literals": [
+            "[]ABCDEFGHIJKLMQ",
+            "Move which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_filebase.pas",
+          "unit_name": "BBS_CFG_FILEBASE",
+          "name": "InsertRecord",
+          "signature": "procedure InsertRecord;",
+          "start_line": 89,
+          "end_line": 193,
+          "score": 13.94,
+          "hits": 1,
+          "sample_literals": [
+            "New File Base"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_events.pas",
+          "unit_name": "BBS_CFG_EVENTS",
+          "name": "Event_Editor",
+          "signature": "procedure Event_Editor;",
+          "start_line": 18,
+          "end_line": 127,
+          "score": 10.85,
+          "hits": 1,
+          "sample_literals": [
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_vote.pas",
+          "unit_name": "BBS_CFG_VOTE",
+          "name": "Vote_Editor",
+          "signature": "procedure Vote_Editor;",
+          "start_line": 17,
+          "end_line": 153,
+          "score": 10.85,
+          "hits": 1,
+          "sample_literals": [
+            "Edit which?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL13",
+      "kind": "overlay",
+      "segment": 2012,
+      "overlay_index": 13,
+      "size": 6281,
+      "entries": 1,
+      "literal_count": 48,
+      "suggested_name": "BBS_CFG_",
+      "file_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_menuedit.pas",
+          "unit_name": "BBS_CFG_MENUEDIT",
+          "score": 459.43,
+          "hits": 35,
+          "directives": [],
+          "sample_literals": [
+            "|15## Hot-Key  Cmd Text                   ## Hot-Key  Cmd Text",
+            "|CR|09(E)dit, (I)nsert, (D)elete, (Q)uit?",
+            "|CR|09([) Previous, (]) Next, (Q)uit:",
+            "|CL|14Menu Command List|CR|03",
+            "|CL|14Menu Editor (Language:"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/sysop2l.pas",
+          "unit_name": "SYSOP2L",
+          "score": 23.83,
+          "hits": 2,
+          "directives": [
+            "A+,B-,D-,E-,F+,I-,L-,N-,O+,R-,S+,V-"
+          ],
+          "sample_literals": [
+            "Insert before which (1-",
+            "Delete which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_events.pas",
+          "unit_name": "BBS_CFG_EVENTS",
+          "score": 15.76,
+          "hits": 2,
+          "directives": [
+            "I-",
+            "I+"
+          ],
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_vote.pas",
+          "unit_name": "BBS_CFG_VOTE",
+          "score": 15.76,
+          "hits": 2,
+          "directives": [],
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_menuedit.pas",
+          "unit_name": "BBS_CFG_MENUEDIT",
+          "name": "ModifyMenu",
+          "signature": "procedure ModifyMenu;",
+          "start_line": 25,
+          "end_line": 304,
+          "score": 651.62,
+          "hits": 35,
+          "sample_literals": [
+            "|15## Hot-Key  Cmd Text                   ## Hot-Key  Cmd Text",
+            "|CR|09(E)dit, (I)nsert, (D)elete, (Q)uit?",
+            "|CR|09([) Previous, (]) Next, (Q)uit:",
+            "|CL|14Menu Command List|CR|03"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/sysop2l.pas",
+          "unit_name": "SYSOP2L",
+          "name": "poarcconfig",
+          "signature": "procedure poarcconfig;",
+          "start_line": 35,
+          "end_line": 195,
+          "score": 35.13,
+          "hits": 2,
+          "sample_literals": [
+            "Insert before which (1-",
+            "Delete which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_events.pas",
+          "unit_name": "BBS_CFG_EVENTS",
+          "name": "Event_Editor",
+          "signature": "procedure Event_Editor;",
+          "start_line": 18,
+          "end_line": 127,
+          "score": 23.3,
+          "hits": 2,
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_cfg_vote.pas",
+          "unit_name": "BBS_CFG_VOTE",
+          "name": "Vote_Editor",
+          "signature": "procedure Vote_Editor;",
+          "start_line": 17,
+          "end_line": 153,
+          "score": 23.3,
+          "hits": 2,
+          "sample_literals": [
+            "Delete which?",
+            "Edit which?"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/sysop5.pas",
+          "unit_name": "SYSOP5",
+          "name": "gfepi",
+          "signature": "procedure gfepi;",
+          "start_line": 228,
+          "end_line": 519,
+          "score": 22.68,
+          "hits": 1,
+          "sample_literals": [
+            "Insert before which (1-"
+          ]
+        },
+        {
+          "donor": "inq26",
+          "rel_path": "INIQUITY__inq26src/src/go/CONFIG4.PAS",
+          "unit_name": "CONFIG4",
+          "name": "cfgAddMenu",
+          "signature": "procedure cfgAddMenu;",
+          "start_line": 26,
+          "end_line": 82,
+          "score": 8.18,
+          "hits": 1,
+          "sample_literals": [
+            "Command:"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL14",
+      "kind": "overlay",
+      "segment": 2015,
+      "overlay_index": 14,
+      "size": 1786,
+      "entries": 1,
+      "literal_count": 2,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_edit_line.pas",
+          "unit_name": "BBS_EDIT_LINE",
+          "score": 5.31,
+          "hits": 1,
+          "directives": [
+            "I-",
+            "I+"
+          ],
+          "sample_literals": [
+            "?ACQRSU"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_edit_line.pas",
+          "unit_name": "BBS_EDIT_LINE",
+          "name": "Commands",
+          "signature": "procedure Commands;",
+          "start_line": 84,
+          "end_line": 117,
+          "score": 7.51,
+          "hits": 1,
+          "sample_literals": [
+            "?ACQRSU"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL15",
+      "kind": "overlay",
+      "segment": 2018,
+      "overlay_index": 15,
+      "size": 6299,
+      "entries": 1,
+      "literal_count": 6,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_edit_line.pas",
+          "unit_name": "BBS_EDIT_LINE",
+          "score": 5.31,
+          "hits": 1,
+          "directives": [
+            "I-",
+            "I+"
+          ],
+          "sample_literals": [
+            "?ACQRSU"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_edit_full.pas",
+          "unit_name": "BBS_EDIT_FULL",
+          "score": 4.25,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "fshelp"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/mail1.pas",
+          "unit_name": "MAIL1",
+          "score": 4.25,
+          "hits": 1,
+          "directives": [
+            "A+,B-,D-,E-,F+,I-,L-,N-,O+,R-,S+,V-"
+          ],
+          "sample_literals": [
+            "fshelp"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_edit_line.pas",
+          "unit_name": "BBS_EDIT_LINE",
+          "name": "Commands",
+          "signature": "procedure Commands;",
+          "start_line": 84,
+          "end_line": 117,
+          "score": 7.51,
+          "hits": 1,
+          "sample_literals": [
+            "?ACQRSU"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_edit_full.pas",
+          "unit_name": "BBS_EDIT_FULL",
+          "name": "Commands",
+          "signature": "procedure Commands;",
+          "start_line": 707,
+          "end_line": 991,
+          "score": 6.13,
+          "hits": 1,
+          "sample_literals": [
+            "fshelp"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/mail1.pas",
+          "unit_name": "MAIL1",
+          "name": "fs_help",
+          "signature": "procedure fs_help;",
+          "start_line": 855,
+          "end_line": 862,
+          "score": 6.13,
+          "hits": 1,
+          "sample_literals": [
+            "fshelp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL16",
+      "kind": "overlay",
+      "segment": 2021,
+      "overlay_index": 16,
+      "size": 14946,
+      "entries": 21,
+      "literal_count": 23,
+      "suggested_name": "BBS_GENE",
+      "file_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_general.pas",
+          "unit_name": "BBS_GENERAL",
+          "score": 29.98,
+          "hits": 6,
+          "directives": [],
+          "sample_literals": [
+            "Chat Page:",
+            ";SEARCH",
+            "SEARCH",
+            "DIALUP",
+            "TELNET"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_filebase.pas",
+          "unit_name": "BBS_FILEBASE",
+          "score": 4.25,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "SEARCH"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_io.pas",
+          "unit_name": "BBS_IO",
+          "score": 3.73,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "TELNET"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_nodeinfo.pas",
+          "unit_name": "BBS_NODEINFO",
+          "score": 3.73,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "TELNET"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_general.pas",
+          "unit_name": "BBS_GENERAL",
+          "name": "View_BBS_List",
+          "signature": "procedure View_BBS_List(Long : Boolean;",
+          "start_line": 295,
+          "end_line": 403,
+          "score": 25.99,
+          "hits": 4,
+          "sample_literals": [
+            ";SEARCH",
+            "DIALUP",
+            "TELNET",
+            "DU/TEL"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_general.pas",
+          "unit_name": "BBS_GENERAL",
+          "name": "PageForSysopChat",
+          "signature": "procedure PageForSysopChat(Forced: Boolean);",
+          "start_line": 1387,
+          "end_line": 1438,
+          "score": 10.73,
+          "hits": 1,
+          "sample_literals": [
+            "Chat Page:"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_filebase.pas",
+          "unit_name": "BBS_FILEBASE",
+          "name": "Ascii_List",
+          "signature": "procedure Ascii_List;",
+          "start_line": 2171,
+          "end_line": 2341,
+          "score": 6.13,
+          "hits": 1,
+          "sample_literals": [
+            "SEARCH"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_general.pas",
+          "unit_name": "BBS_GENERAL",
+          "name": "ShowUserList",
+          "signature": "procedure ShowUserList(Data: String);",
+          "start_line": 404,
+          "end_line": 459,
+          "score": 6.13,
+          "hits": 1,
+          "sample_literals": [
+            "SEARCH"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_io.pas",
+          "unit_name": "BBS_IO",
+          "name": "TBBSIO",
+          "signature": "function TBBSIO.ParseMCI (Display: Boolean;",
+          "start_line": 372,
+          "end_line": 691,
+          "score": 5.61,
+          "hits": 1,
+          "sample_literals": [
+            "TELNET"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_nodeinfo.pas",
+          "unit_name": "BBS_NODEINFO",
+          "name": "Set_Node_Action",
+          "signature": "procedure Set_Node_Action(Action: String);",
+          "start_line": 58,
+          "end_line": 89,
+          "score": 5.61,
+          "hits": 1,
+          "sample_literals": [
+            "TELNET"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/mbbsutil.pas",
+          "unit_name": "MBBSUTIL",
+          "name": "ExportAreasBBS",
+          "signature": "procedure ExportAreasBBS;",
+          "start_line": 861,
+          "end_line": 1078,
+          "score": 5.61,
+          "hits": 1,
+          "sample_literals": [
+            "TELNET"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/mis.pas",
+          "unit_name": "MIS",
+          "name": "SwitchFocus",
+          "signature": "procedure SwitchFocus;",
+          "start_line": 226,
+          "end_line": 262,
+          "score": 5.61,
+          "hits": 1,
+          "sample_literals": [
+            "TELNET"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL17",
+      "kind": "overlay",
+      "segment": 2030,
+      "overlay_index": 17,
+      "size": 21060,
+      "entries": 9,
+      "literal_count": 22,
+      "suggested_name": "BBS_MSGB",
+      "file_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_msgbase.pas",
+          "unit_name": "BBS_MSGBASE",
+          "score": 144.24,
+          "hits": 9,
+          "directives": [],
+          "sample_literals": [
+            "|CL|03From : |14|$R40|&1 |03Msg #    : |14|&5 |03of |14|&6",
+            "|03Subj : |12|$R40|&3 |03See Also : |12|&8",
+            "|03To   : |10|$R40|&2 |03Refer to : |10|&7",
+            "Scan for personal messages",
+            "Scan for new messages"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/offline.pas",
+          "unit_name": "OFFLINE",
+          "score": 21.7,
+          "hits": 3,
+          "directives": [
+            "A+,B-,D-,E-,F+,I-,L-,N-,O+,R-,S-,V-"
+          ],
+          "sample_literals": [
+            "MESSAGES.DAT",
+            "CONTROL.DAT",
+            "* Origin:"
+          ]
+        },
+        {
+          "donor": "inq26",
+          "rel_path": "INIQUITY__inq26src/src/go/QWKMAIL.PAS",
+          "unit_name": "QWKMAIL",
+          "score": 16.28,
+          "hits": 2,
+          "directives": [
+            "F-,A+,O+,G+,R-,S+,I+,Q-,V-,B-,X+,T-,P-,D-,L-,N-,E+"
+          ],
+          "sample_literals": [
+            "MESSAGES.DAT",
+            "CONTROL.DAT"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/mail0.pas",
+          "unit_name": "MAIL0",
+          "score": 5.42,
+          "hits": 1,
+          "directives": [
+            "A+,B-,D-,E-,F+,I-,L-,N-,O+,R-,S+,V-"
+          ],
+          "sample_literals": [
+            "* Origin:"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_msgbase.pas",
+          "unit_name": "BBS_MSGBASE",
+          "name": "Display_Header",
+          "signature": "procedure Display_Header;",
+          "start_line": 2008,
+          "end_line": 2341,
+          "score": 123.35,
+          "hits": 4,
+          "sample_literals": [
+            "|CL|03From : |14|$R40|&1 |03Msg #    : |14|&5 |03of |14|&6",
+            "|03Subj : |12|$R40|&3 |03See Also : |12|&8",
+            "|03To   : |10|$R40|&2 |03Refer to : |10|&7",
+            "|03Base : |14|MB|CR"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_msgbase.pas",
+          "unit_name": "BBS_MSGBASE",
+          "name": "TMsgBase",
+          "signature": "procedure TMsgBase.MessageNewScan (Data : String);",
+          "start_line": 2666,
+          "end_line": 2728,
+          "score": 50.41,
+          "hits": 2,
+          "sample_literals": [
+            "Scan for personal messages",
+            "Scan for new messages"
+          ]
+        },
+        {
+          "donor": "inq26",
+          "rel_path": "INIQUITY__inq26src/src/go/QWKMAIL.PAS",
+          "unit_name": "QWKMAIL",
+          "name": "qdUpdatePtrs",
+          "signature": "procedure qdUpdatePtrs;",
+          "start_line": 180,
+          "end_line": 483,
+          "score": 23.51,
+          "hits": 2,
+          "sample_literals": [
+            "MESSAGES.DAT",
+            "CONTROL.DAT"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/offline.pas",
+          "unit_name": "OFFLINE",
+          "name": "updatepointers",
+          "signature": "procedure updatepointers;",
+          "start_line": 129,
+          "end_line": 611,
+          "score": 23.51,
+          "hits": 2,
+          "sample_literals": [
+            "MESSAGES.DAT",
+            "CONTROL.DAT"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_msgbase.pas",
+          "unit_name": "BBS_MSGBASE",
+          "name": "TMsgBase",
+          "signature": "procedure TMsgBase.ReplyMessage (Email: Boolean;",
+          "start_line": 783,
+          "end_line": 951,
+          "score": 21.46,
+          "hits": 2,
+          "sample_literals": [
+            "Sent Email to",
+            "Posted #"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_msgbase.pas",
+          "unit_name": "BBS_MSGBASE",
+          "name": "TMsgBase",
+          "signature": "procedure TMsgBase.PostMessage (Email: Boolean;",
+          "start_line": 2342,
+          "end_line": 2527,
+          "score": 21.46,
+          "hits": 2,
+          "sample_literals": [
+            "Sent Email to",
+            "Posted #"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_msgbase.pas",
+          "unit_name": "BBS_MSGBASE",
+          "name": "TMsgBase",
+          "signature": "procedure TMsgBase.AppendMessageText (Var Msg: PMsgBaseABS;",
+          "start_line": 204,
+          "end_line": 242,
+          "score": 7.96,
+          "hits": 1,
+          "sample_literals": [
+            "* Origin:"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_msgbase.pas",
+          "unit_name": "BBS_MSGBASE",
+          "name": "TMsgBase",
+          "signature": "procedure TMsgBase.UploadREP;",
+          "start_line": 3194,
+          "end_line": 3308,
+          "score": 7.96,
+          "hits": 1,
+          "sample_literals": [
+            "* Origin:"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL18",
+      "kind": "overlay",
+      "segment": 4039,
+      "overlay_index": 18,
+      "size": 7455,
+      "entries": 22,
+      "literal_count": 23,
+      "suggested_name": "BBS_USER",
+      "file_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_user.pas",
+          "unit_name": "BBS_USER",
+          "score": 88.33,
+          "hits": 7,
+          "directives": [],
+          "sample_literals": [
+            "User has been locked out",
+            "Failed system password",
+            "ASCII login disabled",
+            "ANSI login disabled",
+            "Created Account:"
+          ]
+        },
+        {
+          "donor": "inq26",
+          "rel_path": "INIQUITY__inq26src/src/go/CONSTANT.PAS",
+          "unit_name": "CONSTANT",
+          "score": 6.07,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "PRELOGON"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/mis_client_ftp.pas",
+          "unit_name": "MIS_CLIENT_FTP",
+          "score": 6.05,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "logged in"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/mis_client_pop3.pas",
+          "unit_name": "MIS_CLIENT_POP3",
+          "score": 6.05,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "logged in"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_user.pas",
+          "unit_name": "BBS_USER",
+          "name": "TBBSUser",
+          "signature": "procedure TBBSUser.User_Logon (Var UN, PW, MPE : String);",
+          "start_line": 1170,
+          "end_line": 1297,
+          "score": 74.31,
+          "hits": 4,
+          "sample_literals": [
+            "Failed system password",
+            "ASCII login disabled",
+            "ANSI login disabled",
+            "logged in"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_user.pas",
+          "unit_name": "BBS_USER",
+          "name": "TBBSUser",
+          "signature": "procedure TBBSUser.User_Logon2;",
+          "start_line": 1067,
+          "end_line": 1169,
+          "score": 25.74,
+          "hits": 1,
+          "sample_literals": [
+            "User has been locked out"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_user.pas",
+          "unit_name": "BBS_USER",
+          "name": "TBBSUser",
+          "signature": "procedure TBBSUser.CreateNewUser (DefName: String);",
+          "start_line": 851,
+          "end_line": 988,
+          "score": 25.34,
+          "hits": 2,
+          "sample_literals": [
+            "Created Account:",
+            "NEW USER"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/mis_client_ftp.pas",
+          "unit_name": "MIS_CLIENT_FTP",
+          "name": "TFTPServer",
+          "signature": "procedure TFTPServer.cmdPASS;",
+          "start_line": 369,
+          "end_line": 387,
+          "score": 8.87,
+          "hits": 1,
+          "sample_literals": [
+            "logged in"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/mis_client_pop3.pas",
+          "unit_name": "MIS_CLIENT_POP3",
+          "name": "TPOP3Server",
+          "signature": "procedure TPOP3Server.cmdPASS;",
+          "start_line": 288,
+          "end_line": 306,
+          "score": 8.87,
+          "hits": 1,
+          "sample_literals": [
+            "logged in"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/newusers.pas",
+          "unit_name": "NEWUSERS",
+          "name": "newuserinit",
+          "signature": "procedure newuserinit;",
+          "start_line": 280,
+          "end_line": 294,
+          "score": 8.18,
+          "hits": 1,
+          "sample_literals": [
+            "NEW USER"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_general.pas",
+          "unit_name": "BBS_GENERAL",
+          "name": "View_BBS_List",
+          "signature": "procedure View_BBS_List(Long : Boolean;",
+          "start_line": 295,
+          "end_line": 403,
+          "score": 5.61,
+          "hits": 1,
+          "sample_literals": [
+            "TELNET"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_io.pas",
+          "unit_name": "BBS_IO",
+          "name": "TBBSIO",
+          "signature": "function TBBSIO.ParseMCI (Display: Boolean;",
+          "start_line": 372,
+          "end_line": 691,
+          "score": 5.61,
+          "hits": 1,
+          "sample_literals": [
+            "TELNET"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL19",
+      "kind": "overlay",
+      "segment": 4048,
+      "overlay_index": 19,
+      "size": 26054,
+      "entries": 1,
+      "literal_count": 8,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL20",
+      "kind": "overlay",
+      "segment": 4051,
+      "overlay_index": 20,
+      "size": 36846,
+      "entries": 26,
+      "literal_count": 67,
+      "suggested_name": "BBS_FILE",
+      "file_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_filebase.pas",
+          "unit_name": "BBS_FILEBASE",
+          "score": 278.87,
+          "hits": 25,
+          "directives": [],
+          "sample_literals": [
+            "|CRFlags: F(a)iled, (F)ree, (O)ffline, (U)nvalidated, (Q)uit:",
+            "|CR|12Upload files in all directories? |11",
+            "|CR|09Move to which base (?/List):",
+            "|CR|14Updating FILE_ID.DIZ...",
+            "|CR|12Delete this entry? |11"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/offline.pas",
+          "unit_name": "OFFLINE",
+          "score": 9.1,
+          "hits": 1,
+          "directives": [
+            "A+,B-,D-,E-,F+,I-,L-,N-,O+,R-,S-,V-"
+          ],
+          "sample_literals": [
+            "NEWFILES.DAT"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/execbat.pas",
+          "unit_name": "EXECBAT",
+          "score": 6.83,
+          "hits": 1,
+          "directives": [
+            "A+,B-,D-,E-,F+,I-,L-,N-,O+,R-,S+,V-"
+          ],
+          "sample_literals": [
+            "@echo off"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/mpl_compile.pas",
+          "unit_name": "MPL_COMPILE",
+          "score": 4.55,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "FGROUP"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_filebase.pas",
+          "unit_name": "BBS_FILEBASE",
+          "name": "Get_Next_File",
+          "signature": "function Get_Next_File(Back: Boolean): Boolean;",
+          "start_line": 3072,
+          "end_line": 3381,
+          "score": 219.89,
+          "hits": 12,
+          "sample_literals": [
+            "|CRFlags: F(a)iled, (F)ree, (O)ffline, (U)nvalidated, (Q)uit:",
+            "|CR|09Move to which base (?/List):",
+            "|CR|14Updating FILE_ID.DIZ...",
+            "|CR|12Delete this entry? |11"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_filebase.pas",
+          "unit_name": "BBS_FILEBASE",
+          "name": "Do_Area",
+          "signature": "procedure Do_Area;",
+          "start_line": 3387,
+          "end_line": 3535,
+          "score": 46.12,
+          "hits": 2,
+          "sample_literals": [
+            "|CR|12Upload files in all directories? |11",
+            "Mass upload"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_filebase.pas",
+          "unit_name": "BBS_FILEBASE",
+          "name": "TFileBase",
+          "signature": "procedure TFileBase.DownloadFile;",
+          "start_line": 2725,
+          "end_line": 2812,
+          "score": 29.73,
+          "hits": 3,
+          "sample_literals": [
+            "Downloaded:",
+            "Download of",
+            "FAILED"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_filebase.pas",
+          "unit_name": "BBS_FILEBASE",
+          "name": "TFileBase",
+          "signature": "procedure TFileBase.UploadFile;",
+          "start_line": 2445,
+          "end_line": 2698,
+          "score": 24.67,
+          "hits": 2,
+          "sample_literals": [
+            "Failed Upload:",
+            "Uploaded:"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_filebase.pas",
+          "unit_name": "BBS_FILEBASE",
+          "name": "Scan_Current_Base",
+          "signature": "procedure Scan_Current_Base;",
+          "start_line": 2987,
+          "end_line": 3069,
+          "score": 19.31,
+          "hits": 1,
+          "sample_literals": [
+            "Scan for new files"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_filebase.pas",
+          "unit_name": "BBS_FILEBASE",
+          "name": "TFileBase",
+          "signature": "procedure TFileBase.DownloadBatch;",
+          "start_line": 2813,
+          "end_line": 2908,
+          "score": 15.79,
+          "hits": 2,
+          "sample_literals": [
+            "Download:",
+            "FAILED"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_filebase.pas",
+          "unit_name": "BBS_FILEBASE",
+          "name": "Scan_Base",
+          "signature": "procedure Scan_Base;",
+          "start_line": 2916,
+          "end_line": 2979,
+          "score": 15.02,
+          "hits": 1,
+          "sample_literals": [
+            "File search: \""
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/offline.pas",
+          "unit_name": "OFFLINE",
+          "name": "updatepointers",
+          "signature": "procedure updatepointers;",
+          "start_line": 129,
+          "end_line": 611,
+          "score": 12.87,
+          "hits": 1,
+          "sample_literals": [
+            "NEWFILES.DAT"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL21",
+      "kind": "overlay",
+      "segment": 4062,
+      "overlay_index": 21,
+      "size": 858,
+      "entries": 7,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL22",
+      "kind": "overlay",
+      "segment": 4067,
+      "overlay_index": 22,
+      "size": 469,
+      "entries": 3,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL23",
+      "kind": "overlay",
+      "segment": 4070,
+      "overlay_index": 23,
+      "size": 357,
+      "entries": 3,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL24",
+      "kind": "overlay",
+      "segment": 4073,
+      "overlay_index": 24,
+      "size": 490,
+      "entries": 3,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL25",
+      "kind": "overlay",
+      "segment": 4076,
+      "overlay_index": 25,
+      "size": 579,
+      "entries": 3,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL26",
+      "kind": "overlay",
+      "segment": 4079,
+      "overlay_index": 26,
+      "size": 3890,
+      "entries": 1,
+      "literal_count": 7,
+      "suggested_name": "BBS_DOOR",
+      "file_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_doors.pas",
+          "unit_name": "BBS_DOORS",
+          "score": 48.54,
+          "hits": 7,
+          "directives": [],
+          "sample_literals": [
+            "Executed Door:",
+            "DORINFO1.DEF",
+            "BAUD,N,8,1",
+            "CHAIN.TXT",
+            "00/00/00"
+          ]
+        },
+        {
+          "donor": "inq26",
+          "rel_path": "INIQUITY__inq26src/src/go/DOORS.PAS",
+          "unit_name": "DOORS",
+          "score": 12.03,
+          "hits": 2,
+          "directives": [
+            "F-,A+,O+,G+,R-,S+,I+,Q-,V-,B-,X+,T-,P-,D-,L-,N-,E+"
+          ],
+          "sample_literals": [
+            "CHAIN.TXT",
+            "DOOR.SYS"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/doors.pas",
+          "unit_name": "DOORS",
+          "score": 7.08,
+          "hits": 1,
+          "directives": [
+            "A+,B-,D-,E-,F+,I-,L-,N-,O+,R-,S+,V-"
+          ],
+          "sample_literals": [
+            "BAUD,N,8,1"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/109to110.pas",
+          "unit_name": "109TO110",
+          "score": 5.15,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "00/00/00"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_doors.pas",
+          "unit_name": "BBS_DOORS",
+          "name": "Write_DORINFO",
+          "signature": "procedure Write_DORINFO;",
+          "start_line": 56,
+          "end_line": 100,
+          "score": 23.09,
+          "hits": 2,
+          "sample_literals": [
+            "DORINFO1.DEF",
+            "BAUD,N,8,1"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_doors.pas",
+          "unit_name": "BBS_DOORS",
+          "name": "Write_DOORSYS",
+          "signature": "procedure Write_DOORSYS;",
+          "start_line": 144,
+          "end_line": 210,
+          "score": 15.84,
+          "hits": 2,
+          "sample_literals": [
+            "00/00/00",
+            "DOOR.SYS"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_doors.pas",
+          "unit_name": "BBS_DOORS",
+          "name": "Write_CHAINTXT",
+          "signature": "procedure Write_CHAINTXT;",
+          "start_line": 101,
+          "end_line": 143,
+          "score": 15.63,
+          "hits": 2,
+          "sample_literals": [
+            "CHAIN.TXT",
+            "SYSOP."
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_doors.pas",
+          "unit_name": "BBS_DOORS",
+          "name": "ExecuteDoor",
+          "signature": "procedure ExecuteDoor(Format: Byte;",
+          "start_line": 272,
+          "end_line": 349,
+          "score": 15.02,
+          "hits": 1,
+          "sample_literals": [
+            "Executed Door:"
+          ]
+        },
+        {
+          "donor": "rgy2k",
+          "rel_path": "RENEGADE__rgy2ksrc/doors.pas",
+          "unit_name": "DOORS",
+          "name": "write_dorinfo1_def",
+          "signature": "procedure write_dorinfo1_def(rname:boolean);",
+          "start_line": 93,
+          "end_line": 139,
+          "score": 10.22,
+          "hits": 1,
+          "sample_literals": [
+            "BAUD,N,8,1"
+          ]
+        },
+        {
+          "donor": "inq26",
+          "rel_path": "INIQUITY__inq26src/src/go/DOORS.PAS",
+          "unit_name": "DOORS",
+          "name": "Bo",
+          "signature": "function Bo(B : Boolean) : String;",
+          "start_line": 108,
+          "end_line": 360,
+          "score": 9.2,
+          "hits": 1,
+          "sample_literals": [
+            "CHAIN.TXT"
+          ]
+        },
+        {
+          "donor": "inq26",
+          "rel_path": "INIQUITY__inq26src/src/go/DOORS.PAS",
+          "unit_name": "DOORS",
+          "name": "doorCreateDoorSys",
+          "signature": "procedure doorCreateDoorSys;",
+          "start_line": 64,
+          "end_line": 105,
+          "score": 8.18,
+          "hits": 1,
+          "sample_literals": [
+            "DOOR.SYS"
+          ]
+        },
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/109to110.pas",
+          "unit_name": "109TO110",
+          "name": "ConvertUsers",
+          "signature": "procedure ConvertUsers;",
+          "start_line": 700,
+          "end_line": 813,
+          "score": 7.66,
+          "hits": 1,
+          "sample_literals": [
+            "00/00/00"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL27",
+      "kind": "overlay",
+      "segment": 4090,
+      "overlay_index": 27,
+      "size": 2548,
+      "entries": 2,
+      "literal_count": 4,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_sysopchat.pas",
+          "unit_name": "BBS_SYSOPCHAT",
+          "score": 34.14,
+          "hits": 2,
+          "directives": [],
+          "sample_literals": [
+            "(ESC) to Quit, (Ctrl-R) to Redraw",
+            "Chat recorded"
+          ]
+        },
+        {
+          "donor": "inq26",
+          "rel_path": "INIQUITY__inq26src/src/go/CONSTANT.PAS",
+          "unit_name": "CONSTANT",
+          "score": 6.07,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "CHAT.LOG"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "mystic",
+          "rel_path": "mystic/bbs_sysopchat.pas",
+          "unit_name": "BBS_SYSOPCHAT",
+          "name": "OpenChat",
+          "signature": "procedure OpenChat(Split: Boolean);",
+          "start_line": 255,
+          "end_line": 292,
+          "score": 48.27,
+          "hits": 2,
+          "sample_literals": [
+            "(ESC) to Quit, (Ctrl-R) to Redraw",
+            "Chat recorded"
+          ]
+        }
+      ]
+    }
+  ]
+}
