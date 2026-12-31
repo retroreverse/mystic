@@ -1,3 +1,4 @@
+{ Caller services, voting and node chat. }
 unit BBSGEN;
 
 {$F+,G+,S-,I-,B-,O+}
@@ -37,23 +38,23 @@ uses MCommon, MStrings, BBSMsg, BBSUser, EditFull, EditLine, Crt, SysChat, BBSMe
 
 type
   BBSListRec = packed record
-    cType     : Byte;
-    Phone     : String[15];
-    Telnet    : String[40];
-    BBSName   : String[30];
-    Location  : String[25];
-    SysopName : String[30];
-    BaudRate  : String[6];
-    Software  : String[10];
-    Deleted   : Boolean;
-    AddedBy   : String[30];
-    Verified  : LongInt;
-    Res       : Array[1..6] of Byte;
+    cType     : Byte;  { +0x00 Connection type }
+    Phone     : String[15];  { +0x01 Contact number }
+    Telnet    : String[40];  { +0x11 Telnet address }
+    BBSName   : String[30];  { +0x3A Board name }
+    Location  : String[25];  { +0x59 Caller location }
+    SysopName : String[30];  { +0x73 Operator name }
+    BaudRate  : String[6];  { +0x92 Connection rate }
+    Software  : String[10];  { +0x99 BBS package }
+    Deleted   : Boolean;  { +0xA4 Entry marked for removal }
+    AddedBy   : String[30];  { +0xA5 Contributor name }
+    Verified  : LongInt;  { +0xC4 Verification status }
+    Res       : Array[1..6] of Byte;  { +0xC8 Reserved space }
   End;
 
   OneLineRec = packed record
-    Text : String[79];
-    From : String[30];
+    Text : String[79];  { +0x00 Text to display }
+    From : String[30];  { +0x50 Author name }
   End;
 
 const
@@ -61,6 +62,7 @@ const
   MaxLen: Byte = 75;
   MaxField: Byte = 75;
 
+{ Invoke the selected text editor. }
 function Editor(var Lines: Byte; MaxLen, MaxLines: Byte; TEdit, Forced: Boolean): Boolean;
 begin
   if (Graphics > 0) and
@@ -71,10 +73,11 @@ begin
     Editor := LineEditor(Lines, MaxLen, MaxLines, TEdit, Forced);
 end;
 
+{ Raise the account security level. }
 procedure Upgrade_User_Level(A: Boolean; var U: UserRec; Level: Byte);
 var
-  Flag: Char;
-  NewSecurity: SecurityRec;
+  Flag: Char;  { +0x6F Loop index }
+  NewSecurity: SecurityRec;  { +0x70 Access level settings }
 begin
   Reset(SecurityFile);
   Seek(SecurityFile, Level - 1);
@@ -91,12 +94,13 @@ begin
   if A then Security := NewSecurity;
 end;
 
+{ Edit the automatic signature. }
 procedure AutoSig_Edit;
 const
   MaxAutoSigOffset = $572;
 var
-  SignatureFile: File;
-  Line: Byte;
+  SignatureFile: File;  { Stream for Config.DataPath }
+  Line: Byte;  { Current line }
 begin
   if Config.Data[MaxAutoSigOffset] = 0 then Exit;
   Assign(SignatureFile, Config.DataPath + 'AUTOSIG.DAT');
@@ -128,11 +132,12 @@ begin
 end;
 
 {$I+}
+{ Display the automatic signature. }
 procedure AutoSig_View;
 var
-  SignatureFile: File;
-  Index: Byte;
-  Line: String[80];
+  SignatureFile: File;  { Stream for Config.DataPath }
+  Index: Byte;  { Current entry number }
+  Line: String[80];  { Current line }
 begin
   if CurrentUser.SigLength > 0 then begin
     Assign(SignatureFile, Config.DataPath + 'AUTOSIG.DAT');
@@ -150,6 +155,7 @@ end;
 {$I-}
 
 {$I+}
+{ Create a voting topic. }
 procedure Add_Booth;
 begin
   if not ReadYesNo(GetPrompt(275), True) then Exit;
@@ -188,9 +194,10 @@ begin
   end;
 end;
 
+{ List voting topics. }
 function VotingList: Byte;
 var
-  Total: Byte;
+  Total: Byte;  { Running total }
 begin
   Reset(VoteFile);
   WriteMCI(GetPrompt(241));
@@ -213,9 +220,10 @@ begin
   VotingList := Total;
 end;
 
+{ Show the ballot totals. }
 procedure Voting_Result(N: Integer);
 var
-  Index, Selection: Byte;
+  Index, Selection: Byte;  { Current entry number, Highlighted item }
 begin
   Reset(VoteFile);
   if (N > 0) and (N <= FileSize(VoteFile)) then begin
@@ -260,11 +268,12 @@ begin
   WritePrompt(GetPrompt(251));
 end;
 
+{ Offer voting and results. }
 procedure Voting_Booth(A: Boolean; N: Integer);
 Var
-  VPos  : Byte;
+  VPos  : Byte;  { File position }
   Temp  : Byte;
-  Total : Byte;
+  Total : Byte;  { Running total }
   Str   : String[40];
 Begin
 
@@ -354,12 +363,13 @@ End;
 {$I-}
 
 {$I+}
+{ Display a randomly selected quotation. }
 procedure ShowRandomQuote;
 var
-  QuoteFile: Text;
-  Buffer: array[1..1024] of Char;
-  Total, Selected: Integer;
-  Line: String;
+  QuoteFile: Text;  { Stream for Config.DataPath }
+  Buffer: array[1..1024] of Char;  { I/O buffer }
+  Total, Selected: Integer;  { Running total, Result of Random }
+  Line: String;  { Current line }
 begin
   Assign(QuoteFile, Config.DataPath + 'QUOTES.DAT');
   {$I-}Reset(QuoteFile);{$I+}
@@ -391,6 +401,7 @@ end;
 {$I-}
 
 {$I+}
+{ Search the BBS directory. }
 Function SearchBBS (Str : String; Temp : BBSListRec) : Boolean;
 Begin
   Str := strUpper(Str);
@@ -403,11 +414,12 @@ Begin
                Bool_Search(Str, Temp.Location);
 End;
 
+{ Add a BBS directory entry. }
 procedure Add_BBS_List(S: String);
 Var
-  BBSFile : File of BBSListRec;
-  BBSList : BBSListRec;
-  Temp    : BBSListRec;
+  BBSFile : File of BBSListRec;  { File of bbslist records }
+  BBSList : BBSListRec;  { BBS directory entry }
+  Temp    : BBSListRec;  { BBS directory entry }
 Begin
   If S = '' Then Exit;
 
@@ -479,13 +491,14 @@ End;
 {$I-}
 
 {$I+}
+{ Browse the BBS directory. }
 procedure View_BBS_List(A: Boolean; S: String);
 Var
-  BBSFile : File of BBSListRec;
-  BBSList : BBSListRec;
-  Name    : String[8];
+  BBSFile : File of BBSListRec;  { File of bbslist records }
+  BBSList : BBSListRec;  { BBS directory entry }
+  Name    : String[8];  { Display name }
   Str     : String;
-  Search  : Boolean;
+  Search  : Boolean;  { Search flag }
 Begin
   Search := False;
 
@@ -590,10 +603,11 @@ End;
 {$I-}
 
 {$I+}
+{ Display caller one-liners. }
 procedure ShowOneLiners(S: String);
 Var
-  OneLineFile : File of OneLineRec;
-  OneLine     : OneLineRec;
+  OneLineFile : File of OneLineRec;  { File of one line records }
+  OneLine     : OneLineRec;  { Record for one line }
   Str         : String;
   A           : Byte;
 Begin
@@ -649,6 +663,7 @@ Begin
 End;
 {$I-}
 
+{ Edit account preferences. }
 procedure Edit_User_Settings(N: Byte);
 begin
   case N of
@@ -682,9 +697,10 @@ begin
   end;
 end;
 
+{ Deposit unused session time. }
 procedure Add_TimeBank;
 var
-  Minutes: Integer;
+  Minutes: Integer;  { Result of strS2I }
 begin
   WritePrompt(GetPrompt(172));
   Minutes := strS2I(ReadInput(4, 4, 11, ''));
@@ -701,9 +717,10 @@ begin
       WriteMCI(GetPrompt(210));
 end;
 
+{ Withdraw banked time for this call. }
 procedure Get_TimeBank;
 var
-  Minutes: Integer;
+  Minutes: Integer;  { Result of strS2I }
 begin
   WritePrompt(GetPrompt(173));
   Minutes := strS2I(ReadInput(4, 4, 11, ''));
@@ -714,9 +731,10 @@ begin
 end;
 
 {$I+}
+{ Display the caller directory. }
 procedure ShowUserList(S: String);
 Var
-  Total    : Integer;
+  Total    : Integer;  { Running total }
 Begin
   If S = 'SEARCH' Then Begin
     WritePrompt (GetPrompt(32));
@@ -764,10 +782,11 @@ Begin
 End;
 {$I-}
 
+{ Page the sysop for chat. }
 procedure PageForSysopChat(A: Boolean);
 var
-  Reason: String;
-  Count, Tone: Integer;
+  Reason: String;  { Reason for request }
+  Count, Tone: Integer;  { Number of entries, Loop index }
 begin
   if A or ((TimerMinutes >= Config.ChatStart) and (TimerMinutes <= Config.ChatEnd)) then begin
     WritePrompt(GetPrompt(23));
@@ -805,10 +824,11 @@ begin
 end;
 
 {$I+}
+{ Show active callers by node. }
 procedure Show_Whos_Online;
 var
-  Node: Byte;
-  Chat: ChatRec;
+  Node: Byte;  { Node number }
+  Chat: ChatRec;  { Chat session data }
   UnusedLocals: array[1..752] of Byte;
 begin
   WriteMCI(GetPrompt(138));
@@ -836,6 +856,7 @@ end;
 {$I-}
 
 {$I+}
+{ Show recent connections. }
 procedure ShowLastCallers;
 begin
   WriteMCI(GetPrompt(141));
@@ -858,6 +879,7 @@ end;
 {$I-}
 
 {$I+}
+{ Poll for inter-node messages. }
 procedure CheckNodeMessages;
 var
   Unused: Word;
@@ -891,11 +913,12 @@ begin
   Erase(ChatMessageFile);
 end;
 
+{ Deliver a message to another node. }
 procedure Send_Node_Message(Mode: Byte; S: String; Channel: Byte);
 var
-  Target, Node, First, Last: Byte;
-  Chat: ChatRec;
-  Choice: String[3];
+  Target, Node, First, Last: Byte;  { Requested message number, Node number, Range boundary }
+  Chat: ChatRec;  { Chat session data }
+  Choice: String[3];  { Menu selection }
 begin
   if S = '' then begin
     repeat
@@ -961,12 +984,14 @@ begin
   end;
 end;
 
+{ Run the node chat session. }
 procedure Node_Chat;
 var
-  Spare, Ch: Char;
-  Line: String[79];
-  LastPoll: LongInt;
+  Spare, Ch: Char;  { Input character }
+  Line: String[79];  { Current line }
+  LastPoll: LongInt;  { Previous polling time }
 
+  { Enter the selected chat room. }
   procedure JoinRoom(Channel: Byte);
   begin
     if (Channel < 1) or (Channel > 99) then begin
@@ -988,11 +1013,12 @@ var
     CurrentRoom := Channel;
   end;
 
+  { Send a private chat message. }
   procedure SendPrivate;
   var
-    Node: Byte;
-    Text: String[70];
-    Chat: ChatRec;
+    Node: Byte;  { Node number }
+    Text: String[70];  { Text to display }
+    Chat: ChatRec;  { Chat session data }
   begin
     WritePrompt(GetPrompt(237));
     Text := ReadInput(30, 30, 2, '');
@@ -1014,10 +1040,11 @@ var
     WriteMCI(GetPrompt(156));
   end;
 
+  { List participants in this room. }
   procedure ShowRoomUsers;
   var
-    Node: Byte;
-    Chat: ChatRec;
+    Node: Byte;  { Node number }
+    Chat: ChatRec;  { Chat session data }
   begin
     PromptInfo[1] := strI2S(CurrentRoom);
     PromptInfo[2] := Room.Name;
@@ -1037,11 +1064,12 @@ var
     WriteLine('');
   end;
 
+  { List participants across rooms. }
   procedure ShowAllRoomUsers;
   var
-    Node: Byte;
-    Chat: ChatRec;
-    NodeRoom: RoomRec;
+    Node: Byte;  { Node number }
+    Chat: ChatRec;  { Chat session data }
+    NodeRoom: RoomRec;  { Chat room settings }
   begin
     WriteMCI(GetPrompt(332));
     for Node := 1 to Config.MaxNodes do begin

@@ -1,3 +1,4 @@
+{ Language selection and prompt configuration. }
 unit CFGLANG;
 
 {$A+,F+,G+,S-,I-,B-,R-,O+}
@@ -10,11 +11,12 @@ implementation
 
 uses MCommon, MStrings, Records;
 
+{ Edit language settings. }
 procedure Configuration_LanguageEditor;
 var
-  Pick: Integer;
+  Pick: Integer;  { Menu selection }
   Scratch: Integer; { Reserved local slot in the 1.05 stack frame. }
-  Saved: LanguageRec;
+  Saved: LanguageRec;  { Saved Language }
 begin
   SetEditorStatus('*LANG EDITOR*');
   Saved := Language;

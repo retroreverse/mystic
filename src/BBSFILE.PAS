@@ -1,3 +1,4 @@
+{ File areas, batch queues and transfers. }
 unit BBSFILE;
 
 {$A+,F+,G+,S-,I+,B-,R-,O+}
@@ -52,6 +53,7 @@ uses
 type
   Str100 = String[100];
 
+{ Estimate transfer time from file size and line speed. }
 procedure GetTransferTime(Size: LongInt; var Mins: Integer; var Secs: Byte);
 var
   B: LongInt;
@@ -63,13 +65,14 @@ begin
   Secs := B mod 60;
 end;
 
+{ Receive a file for a message. }
 procedure MessageUpload(var Lines: Byte);
 var
-  FName: String[100];
-  TF: Text;
-  Save1: String[30];
-  Save2: String[60];
-  Res: Boolean;
+  FName: String[100];  { File name }
+  TF: Text;  { Stream for FName }
+  Save1: String[30];  { Saved 1 }
+  Save2: String[60];  { Saved 2 }
+  Res: Boolean;  { Reserved space }
 begin
   Res := False;
   Save1 := PromptInfo[1];
@@ -102,9 +105,10 @@ begin
   PromptInfo[2] := Save2;
 end;
 
+{ Extract the description from FILE_ID.DIZ. }
 function ImportDIZ(FN: Str12): Boolean;
 var
-  tFile: Text;
+  tFile: Text;  { Archive data stream }
 begin
   ImportDIZ := False;
   ExecuteArchive(FBase.Path + FN, '', 'FILE_ID.DIZ', 2);
@@ -125,10 +129,11 @@ begin
   if FileErase(TempPath + 'FILE_ID.DIZ') then ;
 end;
 
+{ Store file scan preferences. }
 procedure SetFileScan;
 var
   A: Integer;
-  Temp: FileScanRec;
+  Temp: FileScanRec;  { Area scan settings }
 begin
   Temp.Active := FBase.DefScan;
   Temp.Date := CurDateDos;
@@ -145,6 +150,7 @@ begin
   Close(FScanFile);
 end;
 
+{ Retrieve file scan preferences. }
 procedure GetFileScan;
 begin
   FScan.Active := FBase.DefScan;
@@ -159,10 +165,11 @@ begin
   Close(FScanFile);
 end;
 
+{ Choose the starting date for new files. }
 procedure SetFileScanDate;
 var
   L: LongInt;
-  Old: FBaseRec;
+  Old: FBaseRec;  { File area settings }
 begin
   WritePrompt(GetPrompt(255));
   if FBase.FileName <> '' then begin
@@ -195,6 +202,7 @@ begin
   WritePrompt(GetPrompt(257));
 end;
 
+{ Transmit the selected file. }
 function SendFile(S: String): Boolean;
 var
   D: DirStr;
@@ -216,10 +224,11 @@ begin
     WriteMCI(GetPrompt(84));
 end;
 
+{ Send a directory listing to the caller. }
 procedure DownloadFileList(S: Str3);
 var
-  NewFiles: Boolean;
-  FileName: String[12];
+  NewFiles: Boolean;  { Limit to recent files }
+  FileName: String[12];  { File name }
 begin
   NewFiles := S = 'NEW';
   if NewFiles then
@@ -236,14 +245,15 @@ begin
   DirClean(TempPath);
 end;
 
+{ Write a file listing for export. }
 procedure ExportFileList(NewFiles, Qwk: Boolean);
 var
-  TF: Text;
-  DF: File;
+  TF: Text;  { Stream for TempPath }
+  DF: File;  { Stream for Config.DataPath }
   A: Byte;
   Temp: String[45];
-  AreaFiles: Integer;
-  AreaSize: LongInt;
+  AreaFiles: Integer;  { Argument to strI2S }
+  AreaSize: LongInt;  { Size of current file area }
 begin
   if NewFiles then begin
     if Qwk then Temp := 'NEWFILES.DAT' else Temp := 'NEWFILES.TXT';
@@ -312,6 +322,7 @@ begin
   WritePrompt(GetPrompt(225));
 end;
 
+{ Check a filename against wildcard rules. }
 function WildcardMatch(Wildcard, FName: Str12): Boolean;
 begin
   WildcardMatch := False;
@@ -342,10 +353,11 @@ begin
   end;
 end;
 
+{ List the members of an archive. }
 function ArchiveList(FName: Str100): Boolean;
 var
-  Arc: PArchive;
-  SR: ArcSearchRec;
+  Arc: PArchive;  { Selected archiver }
+  SR: ArcSearchRec;  { Search result }
   D: DirStr;
   N: NameStr;
   E: ExtStr;
@@ -388,9 +400,10 @@ begin
   WritePrompt(GetPrompt(194));
 end;
 
+{ Browse the contents of an archive. }
 function ArchiveView(FName: Str100): Boolean;
 var
-  Mask: String[12];
+  Mask: String[12];  { Result of ReadInput }
 begin
   ArchiveView := False;
   if not ArchiveList(FName) then Exit;
@@ -419,9 +432,10 @@ begin
   until False;
 end;
 
+{ Look for a transfer in the DSZ log. }
 function dszSearch(FName: String; DeleteLog: Boolean): Boolean;
 var
-  TF: Text;
+  TF: Text;  { Stream for TempPath }
   S: String;
 begin
   dszSearch := False;
@@ -440,6 +454,7 @@ begin
     if FileErase(TempPath + 'XFER.LOG') then ;
 end;
 
+{ Enforce download limits. }
 function CheckFileLimits(DL: Byte; DLK: Integer): Byte;
 var
   A: Byte;
@@ -476,10 +491,12 @@ begin
   CheckFileLimits := 0;
 end;
 
+{ Choose file areas for new-file scans. }
 procedure ToggleFileNewScan;
 var
-  Total: Word;
+  Total: Word;  { Running total }
 
+  { Show areas and their scan settings. }
   procedure List_Bases;
   begin
     PausePosition := 1;
@@ -507,6 +524,7 @@ var
     end;
   end;
 
+  { Change scan participation for one area. }
   procedure ToggleBase(A: Word);
   var
     B: Word;
@@ -529,7 +547,7 @@ var
   end;
 
 var
-  Old: FBaseRec;
+  Old: FBaseRec;  { File area settings }
   Temp: String[11];
   A, N1, N2: Word;
 begin
@@ -562,6 +580,7 @@ begin
   FBase := Old;
 end;
 
+{ Choose an archive format. }
 function SelectArchive: Boolean;
 var
   A: Byte;
@@ -598,10 +617,11 @@ begin
   SelectArchive := True;
 end;
 
+{ Choose a transfer protocol. }
 function SelectProtocol(Batch: Boolean): Boolean;
 var
-  Keys: String;
-  Ch: Char;
+  Keys: String;  { Accepted keystrokes }
+  Ch: Char;  { Input character }
 begin
   SelectProtocol := False;
   Reset(ProtocolFile);
@@ -644,6 +664,7 @@ begin
   SelectProtocol := True;
 end;
 
+{ Run the configured archive command. }
 procedure ExecuteArchive(FName, Temp, Mask: String; Mode: Byte);
 var
   A: Byte;
@@ -685,10 +706,11 @@ begin
   if ShellDOS(Config.ArchivePath + Temp) = 0 then ;
 end;
 
+{ Display the selected file. }
 procedure ViewFile;
 var
-  FName: String[12];
-  Old: FBaseRec;
+  FName: String[12];  { File name }
+  Old: FBaseRec;  { File area settings }
 begin
   WritePrompt(GetPrompt(353));
   FName := ReadInput(12, 12, 12, '');
@@ -720,6 +742,7 @@ begin
   WriteMCI(GetPrompt(51));
 end;
 
+{ Display queued transfers. }
 procedure BatchList;
 var
   A: Byte;
@@ -742,18 +765,20 @@ begin
   end;
 end;
 
+{ Empty the transfer queue. }
 procedure BatchClear;
 begin
   BatchCount := 0;
   WriteMCI(GetPrompt(59));
 end;
 
+{ Add a file to the transfer queue. }
 procedure BatchAdd;
 var
-  FName: String[12];
+  FName: String[12];  { File name }
   A: Byte;
-  Old: FBaseRec;
-  OkSave: Boolean;
+  Old: FBaseRec;  { File area settings }
+  OkSave: Boolean;  { Ready to store changes }
 begin
   if BatchCount = 99 then begin
     WriteMCI(GetPrompt(46));
@@ -808,6 +833,7 @@ begin
   WriteMCI(GetPrompt(51));
 end;
 
+{ Remove a queued file. }
 procedure BatchDelete;
 var
   A, B: Byte;
@@ -829,12 +855,13 @@ begin
   end;
 end;
 
+{ Run the selected transfer protocol. }
 procedure ExecuteProtocol(FName: String; Receive: Boolean);
 var
-  Res: String;
-  Cmd: String[60];
-  Count: Byte;
-  T: Text;
+  Res: String;  { Reserved space }
+  Cmd: String[60];  { Command text }
+  Count: Byte;  { Number of entries }
+  T: Text;  { Stream for TempPath }
 begin
   PromptInfo[1] := Prot.Desc;
   WriteMCI(GetPrompt(65));
@@ -862,14 +889,15 @@ begin
   if FileErase(TempPath + '$TEMP$.BAT') then ;
 end;
 
+{ Switch file area groups. }
 procedure FileGroupChange(Data: Word; FirstBase: Boolean);
 var
   A: Word;
-  Total: Word;
-  tGroup: GroupRec;
-  tFBase: FBaseRec;
-  tLast: Word;
-  Areas: Word;
+  Total: Word;  { Running total }
+  tGroup: GroupRec;  { Area group }
+  tFBase: FBaseRec;  { File area settings }
+  tLast: Word;  { Result of CurrentUser.LastFBase }
+  Areas: Word;  { Argument to strI2S }
 begin
   tGroup := FileGroup;
   Reset(FileGroupFile);
@@ -933,11 +961,12 @@ begin
   Close(FileGroupFile);
 end;
 
+{ Show the available file areas. }
 function ListFileAreas(Compress: Boolean): Integer;
 var
-  Total: Word;
-  Listed: Word;
-  tDirFile: file of FDirRec;
+  Total: Word;  { Running total }
+  Listed: Word;  { Entries displayed }
+  tDirFile: file of FDirRec;  { File of fdir records }
 begin
   Reset(FBaseFile);
   PausePosition := 1;
@@ -976,13 +1005,15 @@ begin
   ListFileAreas := Total;
 end;
 
+{ Select a new file area. }
 procedure ChangeFileArea(Data: Str13);
 var
   A: Word;
-  Total: Word;
-  Old: FBaseRec;
+  Total: Word;  { Running total }
+  Old: FBaseRec;  { File area settings }
   Str: String[5];
 
+  { Validate the area password. }
   function CheckPass: Boolean;
   begin
     CheckPass := True;
@@ -1094,26 +1125,28 @@ begin
   end;
 end;
 
+{ Display matching file directory entries. }
 function ListFiles(Mode: Byte; Data: Str12): Byte;
 var
-  DataFile: File;
-  TopPage: Word;
-  TopDesc: Byte;
-  BotPage: Word;
-  BotDesc: Byte;
-  ListSize: Byte;
-  List: array[1..24] of record
-    FileName: String[12];
-    RecPos: Integer;
-    yPos: Byte;
-    Batch: Boolean;
+  DataFile: File;  { Working binary file }
+  TopPage: Word;  { First and last visible entries }
+  TopDesc: Byte;  { Visible description limits }
+  BotPage: Word;  { First and last visible entries }
+  BotDesc: Byte;  { Visible description limits }
+  ListSize: Byte;  { Number of entries }
+  List: array[1..24] of record  { List table }
+    FileName: String[12];  { File name }
+    RecPos: Integer;  { Record position }
+    yPos: Byte;  { Screen row }
+    Batch: Boolean;  { Batch transfer support }
   end;
-  CurPos: Byte;
-  CurPage: Integer;
-  Found: Boolean;
-  LastPage: Boolean;
-  PageSize: Byte;
+  CurPos: Byte;  { Current position }
+  CurPage: Integer;  { Current page number }
+  Found: Boolean;  { Match located }
+  LastPage: Boolean;  { Final page number }
+  PageSize: Byte;  { Entries per page }
 
+  { Test whether the entry qualifies for display. }
   function OkFile: Boolean;
   var
     T2: Boolean;
@@ -1147,6 +1180,7 @@ var
     OkFile := True;
   end;
 
+  { Highlight matching text. }
   procedure SearchHighlight(var Temp: String);
   begin
     if Bool_Search(Data, Temp) then begin
@@ -1157,10 +1191,11 @@ var
     end;
   end;
 
+  { Load details for the current entry. }
   procedure SetFileInfo;
   var
     A: Byte;
-    Size: LongInt;
+    Size: LongInt;  { File size in bytes }
     D: DirStr;
     N: NameStr;
     E: ExtStr;
@@ -1194,10 +1229,11 @@ var
       end;
   end;
 
+  { Display the preceding page. }
   procedure PrevPage;
   var
-    NewPos: Integer;
-    Count: Integer;
+    NewPos: Integer;  { Result of TopPage }
+    Count: Integer;  { Number of entries }
   begin
     if CurPage = 1 then Exit;
     Dec(CurPage);
@@ -1228,6 +1264,7 @@ var
     CurPos := ListSize;
   end;
 
+  { Display the following page. }
   procedure NextPage;
   begin
     if LastPage then Exit;
@@ -1237,8 +1274,10 @@ var
     CurPos := 1;
   end;
 
+  { Browse files with ANSI navigation. }
   function Ansi_List(Mode: Byte; Data: String): Byte;
 
+    { Clear the listing window. }
     procedure ClearWindow;
     var
       A: Byte;
@@ -1253,12 +1292,14 @@ var
       AnsiGotoXY(1, ScreenInfo[1].Y);
     end;
 
+    { Set the display color. }
     procedure SetCol(Num: Byte);
     begin
       AnsiGotoX(ScreenInfo[Num].X);
       WriteColor(ScreenInfo[Num].Attr);
     end;
 
+    { Refresh the batch selection. }
     procedure UpdateBatch;
     begin
       if ScreenInfo[7].X = 0 then Exit;
@@ -1267,6 +1308,7 @@ var
       Prompt(strZero(BatchCount));
     end;
 
+    { Repaint the current display. }
     procedure FullRedraw;
     begin
       ScreenInfo[7].X := 0;
@@ -1281,10 +1323,11 @@ var
       ClearWindow;
     end;
 
+    { Render a file entry with ANSI formatting. }
     function ShowAnsiFile: Boolean;
     var
       A: Byte;
-      MaxL: Byte;
+      MaxL: Byte;  { Result of FDir.DescLines }
       Temp: String;
     begin
       ShowAnsiFile := False;
@@ -1347,6 +1390,7 @@ var
       if Eof(FDirFile) then LastPage := True;
     end;
 
+    { Render the current page of entries. }
     procedure DrawPage;
     begin
       Seek(FDirFile, TopPage);
@@ -1372,6 +1416,7 @@ var
       until False;
     end;
 
+    { Show a status message. }
     procedure PrintMessage(N: Integer);
     begin
       AnsiGotoXY(1, ScreenInfo[3].Y);
@@ -1385,6 +1430,7 @@ var
         WritePrompt(GetPrompt(323));
     end;
 
+    { Remove the selection highlight. }
     procedure BarOff;
     begin
       AnsiGotoXY(ScreenInfo[5].X, List[CurPos].yPos);
@@ -1393,7 +1439,7 @@ var
     end;
 
   var
-    Ch: Char;
+    Ch: Char;  { Input character }
     B: Integer;
     A: Byte;
     Temp: String[45];
@@ -1565,8 +1611,10 @@ var
     AllowArrow := False;
   end;
 
+  { Print a plain text file listing. }
   function Ascii_List(Mode: Byte; Data: String): Byte;
 
+    { Draw the heading for the listing. }
     procedure DrawHeader;
     begin
       if Found then begin
@@ -1579,10 +1627,11 @@ var
       PageSize := CurrentUser.ScreenLength - PausePosition - 1;
     end;
 
+    { Print a plain text file entry. }
     function ShowAsciiFile: Boolean;
     var
       A: Byte;
-      MaxL: LongInt;
+      MaxL: LongInt;  { Result of FDir.DescLines }
       Temp: String;
     begin
       ShowAsciiFile := False;
@@ -1644,6 +1693,7 @@ var
       if Eof(FDirFile) then LastPage := True;
     end;
 
+    { Render the current page of entries. }
     procedure DrawPage;
     begin
       Seek(FDirFile, TopPage);
@@ -1672,7 +1722,7 @@ var
   var
     A: Byte;
     B: Byte;
-    OkSave: Byte;
+    OkSave: Byte;  { Ready to store changes }
   begin
     NextPage;
     DrawPage;
@@ -1802,12 +1852,13 @@ begin
   Close(DataFile);
 end;
 
+{ Accept an uploaded file. }
 procedure UploadFile;
 var
-  FileName: String;
+  FileName: String;  { File name }
   A: Byte;
-  Old: FBaseRec;
-  TempFile: File;
+  Old: FBaseRec;  { File area settings }
+  TempFile: File;  { Working binary file }
   UnusedFlag: Boolean;
   Temp: String;
   UnusedStr: String;
@@ -1965,9 +2016,10 @@ begin
   FBase := Old;
 end;
 
+{ Check the temporary copy of the file. }
 function CopiedToTemp(FName: String): Boolean;
 var
-  Copied: Boolean;
+  Copied: Boolean;  { Temporary copy created }
   D: DirStr;
   N: NameStr;
   E: ExtStr;
@@ -1989,12 +2041,13 @@ begin
   CopiedToTemp := Copied;
 end;
 
+{ Process the requested download. }
 procedure DownloadFile;
 var
-  FName: String[12];
-  Dir: String[40];
-  Min: Integer;
-  Sec: Byte;
+  FName: String[12];  { File name }
+  Dir: String[40];  { Directory path }
+  Min: Integer;  { Argument to GetTransferTime }
+  Sec: Byte;  { Argument to GetTransferTime }
 begin
   if FBase.FileName = '' then begin
     WriteMCI(GetPrompt(38));
@@ -2054,14 +2107,15 @@ begin
   WriteMCI(GetPrompt(51));
 end;
 
+{ Send the queued downloads. }
 procedure DownloadBatch;
 var
   A: Byte;
   K: LongInt;
   M: Integer;
-  FL: Text;
-  Dir: String[40];
-  Old: FBaseRec;
+  FL: Text;  { Archive file list }
+  Dir: String[40];  { Directory path }
+  Old: FBaseRec;  { File area settings }
 begin
   K := 0;
   for A := 1 to BatchCount do
@@ -2124,13 +2178,15 @@ begin
   DirClean(TempPath);
 end;
 
+{ Search directory entries. }
 procedure FileSearch;
 var
   Str: String[40];
-  Done: Boolean;
-  Found: Boolean;
+  Done: Boolean;  { Loop exit flag }
+  Found: Boolean;  { Match located }
   All: Boolean;
 
+  { Search the selected file area. }
   procedure Scan_Base;
   begin
     PromptInfo[1] := FBase.Name;
@@ -2147,7 +2203,7 @@ var
   end;
 
 var
-  Old: FBaseRec;
+  Old: FBaseRec;  { File area settings }
 begin
   Old := FBase;
   Found := False;
@@ -2182,13 +2238,15 @@ begin
   SkipBaseACS := False;
 end;
 
+{ Scan for files added since the last check. }
 procedure NewFileScan(C: Char);
 var
-  TempFBase: FBaseRec;
-  Found: Boolean;
-  Done: Boolean;
-  NewFiles: Boolean;
+  TempFBase: FBaseRec;  { File area settings }
+  Found: Boolean;  { Match located }
+  Done: Boolean;  { Loop exit flag }
+  NewFiles: Boolean;  { Limit to recent files }
 
+  { Scan the active area for new files. }
   procedure Scan_Current_Base;
   begin
     PromptInfo[1] := FBase.Name;
@@ -2211,7 +2269,7 @@ var
   end;
 
 var
-  Global: Boolean;
+  Global: Boolean;  { Apply across areas }
 begin
   TempFBase := FBase;
   Done := False;
@@ -2256,12 +2314,14 @@ begin
   FBase := TempFBase;
 end;
 
+{ Edit file directory entries. }
 procedure DirectoryEditor(Mask: Str12);
 
+  { Advance to the next directory entry. }
   function Get_Next_File(Back: Boolean): Boolean;
   var
-    Old: FDirRec;
-    Pos: LongInt;
+    Old: FDirRec;  { Saved FDir }
+    Pos: LongInt;  { Byte offset }
   begin
     Old := FDir;
     Pos := FilePos(FDirFile);
@@ -2281,14 +2341,14 @@ procedure DirectoryEditor(Mask: Str12);
   end;
 
 var
-  DataFile: File;
-  DataFile2: File;
+  DataFile: File;  { Stream for Config.DataPath }
+  DataFile2: File;  { Working binary file }
   A: Integer;
   B: Integer;
-  Ch: Char;
+  Ch: Char;  { Input character }
   Temp: String;
-  Old: FBaseRec;
-  TF: Text;
+  Old: FBaseRec;  { File area settings }
+  TF: Text;  { Stream for FBase.Path }
 begin
   if FBase.FileName = '' then begin
     WriteMCI(GetPrompt(38));
@@ -2520,19 +2580,21 @@ begin
   Close(DataFile);
 end;
 
+{ Register files in bulk. }
 procedure MassUpload;
 var
-  Done: Boolean;
-  Found: Boolean;
+  Done: Boolean;  { Loop exit flag }
+  Found: Boolean;  { Match located }
 
+  { Process one file area. }
   procedure Do_Area;
   var
     A: Byte;
-    Skip: Boolean;
-    DataFile: File;
-    DirInfo: SearchRec;
-    Old: FBaseRec;
-    AutoArea: Boolean;
+    Skip: Boolean;  { Skip this entry }
+    DataFile: File;  { Stream for Config.DataPath }
+    DirInfo: SearchRec;  { DOS directory search result }
+    Old: FBaseRec;  { File area settings }
+    AutoArea: Boolean;  { Select area automatically }
   begin
     if FBase.FileName = '' then Exit;
     if Found then WriteLine('');
@@ -2609,8 +2671,8 @@ var
   end;
 
 var
-  Old: FBaseRec;
-  Pos: LongInt;
+  Old: FBaseRec;  { File area settings }
+  Pos: LongInt;  { Byte offset }
 begin
   SetEditorStatus('Mass upload');
   Old := FBase;

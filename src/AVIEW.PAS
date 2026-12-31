@@ -1,3 +1,4 @@
+{ Archive format detection and member enumeration. }
 Unit AView;
 
 {$F+,O+,G+,A+,S-,I+}
@@ -8,16 +9,16 @@ Uses Dos;
 
 Type
   ArcSearchRec = Record
-    Name : String[50];
-    Size : LongInt;
-    Time : LongInt;
-    Attr : Byte;
+    Name : String[50];  { Archive member name }
+    Size : LongInt;  { File size in bytes }
+    Time : LongInt;  { File time stamp }
+    Attr : Byte;  { Member attributes }
   End;
 
 Type
   PGeneralArchive = ^TGeneralArchive;
   TGeneralArchive = Object
-    ArcFile : File;
+    ArcFile : File;  { Open archive stream }
     Constructor Init;
     Destructor  Done; Virtual;
     Procedure   FindFirst (Var SR: ArcSearchRec); Virtual;
@@ -33,8 +34,8 @@ Type
     Procedure   FindFirst (Var SR: ArcSearchRec);
     Procedure   FindNext  (Var SR: ArcSearchRec);
   Private
-    _Name    : String;
-    _Archive : PGeneralArchive;
+    _Name    : String;  { Archive path }
+    _Archive : PGeneralArchive;  { Reader selected for this format }
   End;
 
 Function Get_Arc_Type (Name: String) : Char;
@@ -47,10 +48,11 @@ Uses
   AViewLZH,
   AViewRAR;
 
+{ Identify the archive format. }
 Function Get_Arc_Type (Name: String) : Char;
 Var
-  ArcFile : File;
-  Buf     : Array[1..3] of Char;
+  ArcFile : File;  { Open archive stream }
+  Buf     : Array[1..3] of Char;  { I/O buffer }
 Begin
   Get_Arc_Type := '?';
   If Name = '' Then Exit;
@@ -78,28 +80,34 @@ Begin
     Get_Arc_Type := 'L';
 End;
 
+{ No initialization required. }
 Constructor TGeneralArchive.Init;
 Begin
 End;
 
+{ No cleanup required. }
 Destructor TGeneralArchive.Done;
 Begin
 End;
 
+{ Override to start enumerating archive members. }
 Procedure TGeneralArchive.FindFirst(var sr:ArcSearchRec);
 Begin
 End;
 
+{ Override to advance to the next archive member. }
 Procedure TGeneralArchive.FindNext(var sr:ArcSearchRec);
 Begin
 End;
 
+{ Initialize the archive reader. }
 Constructor TArchive.Init;
 Begin
   _Name    := '';
   _Archive := Nil;
 End;
 
+{ Release resources for the archive reader. }
 Destructor TArchive.Done;
 Begin
   If _Archive <> Nil Then Begin
@@ -108,9 +116,10 @@ Begin
   End;
 End;
 
+{ Select the archive reader for the supplied filename. }
 Function TArchive.Name (N: String): Boolean;
 Var
-  SR : SearchRec;
+  SR : SearchRec;  { Search result }
 Begin
   If _Archive <> Nil Then Begin
     Close   (_Archive^.ArcFile);
@@ -143,6 +152,7 @@ Begin
   Name := True;
 End;
 
+{ Start enumerating archive members. }
 Procedure TArchive.FindFirst (Var SR : ArcSearchRec);
 Begin
   FillChar(SR, SizeOf(SR), 0);
@@ -150,6 +160,7 @@ Begin
   _Archive^.FindFirst(SR);
 End;
 
+{ Advance to the next archive member. }
 Procedure TArchive.FindNext(var sr:ArcSearchRec);
 Begin
   FillChar(SR, SizeOf(SR), 0);

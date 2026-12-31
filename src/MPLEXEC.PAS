@@ -1,3 +1,4 @@
+{ MPL instruction dispatch and expression evaluation. }
 unit MPLEXEC;
 
 {$A+,F+,G+,S-,I+,B-,R-,O+}
@@ -17,83 +18,85 @@ type
   Str80 = String[80];
   PVarRec = ^VarRec;
   VarRec = record
-    ID: Byte;
-    VarType: ShortInt;
-    ArrayIdx: Byte;
+    ID: Byte;  { Variable identifier }
+    VarType: ShortInt;  { MPL value type }
+    ArrayIdx: Byte;  { Array subscript }
     case Byte of
-      0: (B: Boolean);
-      1: (C: Char);
-      2: (S: String);
-      3: (By: Byte);
-      4: (I: Integer);
-      5: (W: Word);
-      6: (L: LongInt);
+      0: (B: Boolean);  { Storage for boolean operands }
+      1: (C: Char);  { Storage for char operands }
+      2: (S: String);  { Storage for string operands }
+      3: (By: Byte);  { Storage for byte operands }
+      4: (I: Integer);  { Storage for integer operands }
+      5: (W: Word);  { Storage for word operands }
+      6: (L: LongInt);  { Storage for longint operands }
   end;
 
   PProcRec = ^ProcRec;
   ProcRec = record
-    Name: String[20];
-    StartPos: LongInt;
-    RetPos: LongInt;
+    Name: String[20];  { Display name }
+    StartPos: LongInt;  { Range in the input stream }
+    RetPos: LongInt;  { Return instruction position }
   end;
 
   PForRec = ^ForRec;
   ForRec = record
-    IsTo: Boolean;
-    VarIdx: Byte;
-    EndVal: LongInt;
-    StartPos: LongInt;
-    EndPos: LongInt;
+    IsTo: Boolean;  { Ascending loop direction }
+    VarIdx: Byte;  { Loop variable slot }
+    EndVal: LongInt;  { Final loop value }
+    StartPos: LongInt;  { Range in the input stream }
+    EndPos: LongInt;  { Range in the input stream }
   end;
 
   PLongInt = ^LongInt;
 
   PMPLFileRec = ^MPLFileRec;
   MPLFileRec = record
-    Open: Boolean;
-    F: File;
-    Mode: Byte;
+    Open: Boolean;  { File open status }
+    F: File;  { Open file handle }
+    Mode: Byte;  { Access mode }
   end;
 
+{ Run the compiled MPL program. }
 procedure ExecuteMPL(S: String);
 var
-  VarCount: Byte;
-  ProcCount: Byte;
-  ForCount: Byte;
-  WhileCount: Byte;
-  RepeatCount: Byte;
-  VarList: array[1..255] of PVarRec;
-  ProcList: array[1..100] of PProcRec;
-  ForList: array[1..20] of PForRec;
-  WhileList: array[1..20] of PLongInt;
-  RepeatList: array[1..20] of PLongInt;
-  FileList: array[1..10] of PMPLFileRec;
-  MPEFileSize: Word;
-  Params: String[100];
-  Done: Boolean;
-  HaveLast: Boolean;
-  LastByte: Byte;
-  FBaseVarPos: Byte;
-  MBaseVarPos: Byte;
-  CfgVarPos: Byte;
-  DirVarPos: Byte;
-  UserVarPos: Byte;
-  FuncStr: String;
-  FuncNum: LongInt;
-  FuncBool: Boolean;
-  MPEFile: File;
-  DirInfo: SearchRec;
+  VarCount: Byte;  { Variables declared }
+  ProcCount: Byte;  { Procedures defined }
+  ForCount: Byte;  { Loop nesting depth }
+  WhileCount: Byte;  { Loop nesting depth }
+  RepeatCount: Byte;  { Loop nesting depth }
+  VarList: array[1..255] of PVarRec;  { Variable slots }
+  ProcList: array[1..100] of PProcRec;  { Procedure entry points }
+  ForList: array[1..20] of PForRec;  { Active loop frames }
+  WhileList: array[1..20] of PLongInt;  { Active loop frames }
+  RepeatList: array[1..20] of PLongInt;  { Active loop frames }
+  FileList: array[1..10] of PMPLFileRec;  { File slots }
+  MPEFileSize: Word;  { Program length in bytes }
+  Params: String[100];  { Actual arguments }
+  Done: Boolean;  { Loop exit flag }
+  HaveLast: Boolean;  { A byte is available for replay }
+  LastByte: Byte;  { Previously read byte }
+  FBaseVarPos: Byte;  { Variable table offset }
+  MBaseVarPos: Byte;  { Variable table offset }
+  CfgVarPos: Byte;  { Variable table offset }
+  DirVarPos: Byte;  { Variable table offset }
+  UserVarPos: Byte;  { Variable table offset }
+  FuncStr: String;  { Function result }
+  FuncNum: LongInt;  { Function result }
+  FuncBool: Boolean;  { Function result }
+  MPEFile: File;  { Working binary file }
+  DirInfo: SearchRec;  { DOS directory search result }
   A: Word;
-  CurByte: Byte;
+  CurByte: Byte;  { Current instruction byte }
   Ver: String[3];
   Unused9D6: Word;
-  HeapPos: Pointer;
+  HeapPos: Pointer;  { Pointer to heap pos }
 
   function EvalFunction(Op: Byte): Byte; forward;
 
+  { Extract a word by position. }
   function WordGet(Str: String; Num: Byte): String;
   var
-    Count: Byte;
+    Count: Byte;  { Number of entries }
   begin
     Count := 0;
     while (Pos(' ', Str) > 0) and (Count < Num) do begin
@@ -105,9 +108,10 @@ var
     WordGet := Str;
   end;
 
+  { Count words in the string. }
   function WordCount(Str: String): Byte;
   var
-    Count: Byte;
+    Count: Byte;  { Number of entries }
   begin
     Count := 0;
     while Pos(' ', Str) > 0 do begin
@@ -117,6 +121,7 @@ var
     WordCount := Count;
   end;
 
+  { Report an interpreter error. }
   procedure Error(Msg: Str80);
   begin
     if Done then Exit;
@@ -125,10 +130,11 @@ var
   end;
 
   {$I-}
+  { Read the next byte from the input stream. }
   function GetByte: Byte;
   var
     B: Byte;
-    Pad: Word;
+    Pad: Word;  { Reserved storage }
   begin
     if HaveLast then begin
       GetByte := LastByte;
@@ -139,6 +145,7 @@ var
     end;
   end;
 
+  { Read an encoded string. }
   function ReadString: String;
   var
     Str: String;
@@ -151,6 +158,7 @@ var
     ReadString := Str;
   end;
 
+  { Reposition the instruction stream. }
   procedure SeekPos(Pos: LongInt);
   begin
     Seek(MPEFile, Pos);
@@ -158,12 +166,14 @@ var
     Done := False;
   end;
 
+  { Back up in the instruction stream. }
   procedure PutBack(B: Byte);
   begin
     LastByte := B;
     HaveLast := True;
   end;
 
+  { Inspect the next instruction byte. }
   function NextByte: Byte;
   var
     B: Byte;
@@ -181,9 +191,10 @@ var
     end;
   end;
 
+  { Advance past a block of instructions. }
   procedure SkipBlock(EndOp, IncOp, StopOp1, StopOp2: Byte);
   var
-    Level: Byte;
+    Level: Byte;  { Nesting depth }
     B: Byte;
   begin
     Level := 1;
@@ -216,6 +227,7 @@ var
   end;
   {$I+}
 
+  { Register a variable. }
   procedure AddVar(VType, VID, VArr: Byte);
   begin
     Inc(VarCount);
@@ -234,6 +246,7 @@ var
     end;
   end;
 
+  { Fetch a string variable. }
   function GetVarString(Idx: Byte): String;
   begin
     case VarList[Idx]^.VarType of
@@ -242,6 +255,7 @@ var
     end;
   end;
 
+  { Fetch a numeric variable. }
   function GetVarNumber(Idx: Byte): LongInt;
   begin
     case VarList[Idx]^.VarType of
@@ -252,10 +266,11 @@ var
     end;
   end;
 
+  { Resolve a variable index. }
   function GetVarIndex: Byte;
   var
-    VID: Byte;
-    ArrIdx: Byte;
+    VID: Byte;  { Result of GetByte }
+    ArrIdx: Byte;  { Result of GetByte }
     I: Byte;
   begin
     VID := GetByte;
@@ -274,10 +289,11 @@ var
     Error('Array out of range');
   end;
 
+  { Evaluate a string expression. }
   function EvalString: String;
   var
-    Op: Byte;
-    Res: String;
+    Op: Byte;  { Operation code }
+    Res: String;  { Reserved space }
   begin
     Res := '';
     repeat
@@ -298,9 +314,10 @@ var
     EvalString := Res;
   end;
 
+  { Evaluate a character expression. }
   function EvalChar: Char;
   var
-    Op: Byte;
+    Op: Byte;  { Operation code }
     Temp: String;
   begin
     Op := NextByte;
@@ -316,12 +333,13 @@ var
     end;
   end;
 
+  { Evaluate a numeric expression. }
   function EvalNumber: LongInt;
   var
-    Op: Byte;
-    MathOp: Byte;
-    Total: LongInt;
-    Val: LongInt;
+    Op: Byte;  { Operation code }
+    MathOp: Byte;  { Arithmetic operator }
+    Total: LongInt;  { Running total }
+    Val: LongInt;  { Result of strS2I }
   begin
     MathOp := 0;
     Total := 0;
@@ -355,10 +373,11 @@ var
     EvalNumber := Total;
   end;
 
+  { Fetch a file area record. }
   function GetFBaseRecord: Boolean;
   var
-    FB: FBaseRec;
-    Num: Integer;
+    FB: FBaseRec;  { File area settings }
+    Num: Integer;  { Entry number }
   begin
     GetFBaseRecord := False;
     Num := EvalNumber;
@@ -393,10 +412,11 @@ var
     GetFBaseRecord := True;
   end;
 
+  { Fetch a message area record. }
   function GetMBaseRecord: Boolean;
   var
-    MB: MBaseRec;
-    Num: Integer;
+    MB: MBaseRec;  { Message area settings }
+    Num: Integer;  { Entry number }
   begin
     GetMBaseRecord := False;
     Num := EvalNumber;
@@ -440,10 +460,11 @@ var
     GetMBaseRecord := True;
   end;
 
+  { Fetch a caller record. }
   function GetUserRecord(ThisUser: Boolean): Boolean;
   var
     Dummy1120: Byte;
-    Num: Integer;
+    Num: Integer;  { Entry number }
   begin
     GetUserRecord := False;
     if ThisUser then
@@ -483,9 +504,10 @@ var
     GetUserRecord := True;
   end;
 
+  { Evaluate a function call. }
   function EvalFunction(Op: Byte): Byte;
   var
-    Pad: array[1..$20E] of Byte;
+    Pad: array[1..$20E] of Byte;  { Reserved storage }
   begin
     case Op of
       $12: begin
@@ -671,16 +693,17 @@ var
     end;
   end;
 
+  { Store the result of an assignment. }
   procedure AssignVar;
   var
     TempStr: String;
-    VarIdx: Byte;
-    SrcIdx: Byte;
-    Op: Byte;
-    MathOp: Byte;
-    ValStr: String;
-    ValNum: LongInt;
-    ValBool: Boolean;
+    VarIdx: Byte;  { Loop variable slot }
+    SrcIdx: Byte;  { Result of GetVarIndex }
+    Op: Byte;  { Operation code }
+    MathOp: Byte;  { Arithmetic operator }
+    ValStr: String;  { Result of TempStr }
+    ValNum: LongInt;  { Result of strS2I }
+    ValBool: Boolean;  { Boolean operand }
   begin
     VarIdx := GetByte;
     VarIdx := GetVarIndex;
@@ -776,10 +799,11 @@ var
     end;
   end;
 
+  { Execute an output statement. }
   procedure DoWrite(DoLn: Boolean);
   var
-    Idx: Byte;
-    Op: Byte;
+    Idx: Byte;  { Current entry number }
+    Op: Byte;  { Operation code }
   begin
     repeat
       Op := NextByte;
@@ -812,6 +836,7 @@ var
     if DoLn then WriteLine('');
   end;
 
+  { Record a procedure definition. }
   procedure DefineProc;
   var
     B: Byte;
@@ -825,12 +850,13 @@ var
     B := GetByte;
   end;
 
+  { Execute a counted loop. }
   procedure DoFor;
   var
-    IsTo: Boolean;
-    VarIdx: Byte;
-    StartVal: LongInt;
-    EndVal: LongInt;
+    IsTo: Boolean;  { Ascending loop direction }
+    VarIdx: Byte;  { Loop variable slot }
+    StartVal: LongInt;  { Result of EvalNumber }
+    EndVal: LongInt;  { Final loop value }
   begin
     VarIdx := GetByte;
     VarIdx := GetVarIndex;
@@ -854,24 +880,25 @@ var
     SeekPos(ForList[ForCount]^.StartPos);
   end;
 
+  { Evaluate a condition. }
   function EvalBoolean: Boolean;
   var
-    IsNot: Boolean;
-    CurRes: Boolean;
-    PrevRes: Boolean;
-    SingleBool: Boolean;
-    Op: Byte;
-    Idx: Byte;
-    Num1: LongInt;
-    Num2: LongInt;
-    Bool1: Boolean;
-    Bool2: Boolean;
+    IsNot: Boolean;  { Negate the test }
+    CurRes: Boolean;  { Intermediate expression result }
+    PrevRes: Boolean;  { Intermediate expression result }
+    SingleBool: Boolean;  { Single Boolean operand }
+    Op: Byte;  { Operation code }
+    Idx: Byte;  { Current entry number }
+    Num1: LongInt;  { Result of strS2I }
+    Num2: LongInt;  { Second numeric operand }
+    Bool1: Boolean;  { Boolean operands }
+    Bool2: Boolean;  { Boolean operands }
     Str1: String;
     Str2: String;
-    CurType: Byte;
-    LogicOp: Byte;
-    CmpOp: Byte;
-    MathOp: Byte;
+    CurType: Byte;  { Operand type }
+    LogicOp: Byte;  { Logical operator }
+    CmpOp: Byte;  { Comparison operator }
+    MathOp: Byte;  { Arithmetic operator }
   begin
     CurRes := False;
     LogicOp := 0;
@@ -1108,9 +1135,10 @@ var
     EvalBoolean := CurRes;
   end;
 
+  { Execute a conditional loop. }
   procedure DoWhile(IsNew: Boolean);
   var
-    StartPos: LongInt;
+    StartPos: LongInt;  { Range in the input stream }
     Dummy3613: LongInt;
   begin
     StartPos := FilePos(MPEFile);
@@ -1129,11 +1157,12 @@ var
     end;
   end;
 
+  { Write a typed record. }
   procedure DoFileWriteRec;
   var
-    FNum: Byte;
-    Idx: Byte;
-    Len: Byte;
+    FNum: Byte;  { Result of EvalNumber }
+    Idx: Byte;  { Current entry number }
+    Len: Byte;  { Data length }
   begin
     FNum := EvalNumber;
     Idx := GetByte;
@@ -1158,11 +1187,12 @@ var
     if IOResult <> 0 then Error('Unable to write to file');
   end;
 
+  { Write a raw data block. }
   procedure DoFileWriteRaw;
   var
-    FNum: Byte;
-    Idx: Byte;
-    Len: Byte;
+    FNum: Byte;  { Result of EvalNumber }
+    Idx: Byte;  { Current entry number }
+    Len: Byte;  { Data length }
   begin
     FNum := EvalNumber;
     Idx := GetByte;
@@ -1182,11 +1212,12 @@ var
     if IOResult <> 0 then Error('Unable to write to file');
   end;
 
+  { Read a typed record. }
   procedure DoFileReadRec;
   var
-    FNum: Byte;
-    Idx: Byte;
-    Len: Byte;
+    FNum: Byte;  { Result of EvalNumber }
+    Idx: Byte;  { Current entry number }
+    Len: Byte;  { Data length }
   begin
     FNum := EvalNumber;
     Idx := GetByte;
@@ -1210,11 +1241,12 @@ var
     if IOResult <> 0 then Error('Unable to read file');
   end;
 
+  { Read a raw data block. }
   procedure DoFileReadRaw;
   var
-    FNum: Byte;
-    Idx: Byte;
-    Len: Byte;
+    FNum: Byte;  { Result of EvalNumber }
+    Idx: Byte;  { Current entry number }
+    Len: Byte;  { Data length }
   begin
     FNum := EvalNumber;
     Idx := GetByte;
@@ -1237,11 +1269,12 @@ var
     if IOResult <> 0 then Error('Unable to read file');
   end;
 
+  { Write a line to a file. }
   procedure DoFileWriteLn;
   var
-    FNum: Byte;
+    FNum: Byte;  { Result of EvalNumber }
     Str: String;
-    Op: Byte;
+    Op: Byte;  { Operation code }
   begin
     FNum := EvalNumber;
     repeat
@@ -1260,13 +1293,14 @@ var
     BlockWrite(FileList[FNum]^.F, Str[1], 2);
   end;
 
+  { Read a line from a file. }
   procedure DoFileReadLn;
   var
-    Idx: Byte;
-    FNum: Byte;
-    Ch: Char;
+    Idx: Byte;  { Current entry number }
+    FNum: Byte;  { Result of EvalNumber }
+    Ch: Char;  { Input character }
     Str: String;
-    NumRead: Word;
+    NumRead: Word;  { Bytes or records read }
   begin
     FNum := EvalNumber;
     Idx := GetByte;
@@ -1292,12 +1326,13 @@ var
     end;
   end;
 
+  { Open a script file handle. }
   procedure DoFileOpen;
   var
-    FName: String;
-    FNum: Byte;
-    OpenMode: Byte;
-    ShareMode: Byte;
+    FName: String;  { File name }
+    FNum: Byte;  { Result of EvalNumber }
+    OpenMode: Byte;  { Result of GetByte }
+    ShareMode: Byte;  { Result of GetByte }
   begin
     FNum := EvalNumber;
     ShareMode := GetByte;
@@ -1326,10 +1361,11 @@ var
     FileList[FNum]^.Mode := ShareMode;
   end;
 
+  { Store a file area record. }
   procedure PutFBaseRecord;
   var
-    Num: Integer;
-    FB: FBaseRec;
+    Num: Integer;  { Entry number }
+    FB: FBaseRec;  { File area settings }
   begin
     FB.Name := VarList[FBaseVarPos]^.S;
     FB.FileName := VarList[FBaseVarPos + 1]^.S;
@@ -1354,10 +1390,11 @@ var
     Close(FBaseFile);
   end;
 
+  { Store a message area record. }
   procedure PutMBaseRecord;
   var
-    Num: Integer;
-    MB: MBaseRec;
+    Num: Integer;  { Entry number }
+    MB: MBaseRec;  { Message area settings }
   begin
     MB.Name := VarList[MBaseVarPos]^.S;
     MB.QWKName := VarList[MBaseVarPos + 1]^.S;
@@ -1391,9 +1428,10 @@ var
     Close(MBaseFile);
   end;
 
+  { Store a caller record. }
   procedure PutUserRecord(ThisUser: Boolean);
   var
-    Num: Integer;
+    Num: Integer;  { Entry number }
   begin
     if ThisUser then
       TempUser := CurrentUser
@@ -1443,14 +1481,15 @@ var
     end;
   end;
 
+  { Process a variable declaration. }
   procedure DefineVar;
   var
-    VType: Byte;
-    VID: Byte;
-    StartIdx: Byte;
-    EndIdx: Byte;
+    VType: Byte;  { Result of GetByte }
+    VID: Byte;  { Result of GetByte }
+    StartIdx: Byte;  { Result of GetByte }
+    EndIdx: Byte;  { Result of GetByte }
     I: Byte;
-    Op: Byte;
+    Op: Byte;  { Operation code }
   begin
     VType := GetByte;
     VID := GetByte;
@@ -1469,10 +1508,11 @@ var
       AddVar(VType, VID, I);
   end;
 
+  { Dispatch the next MPL instruction. }
   procedure ExecuteOp(Op: Byte);
   var
     Dummy50E1: array[1..8] of Byte;
-    Num: LongInt;
+    Num: LongInt;  { Entry number }
     TempStr: String;
   begin
     case Op of

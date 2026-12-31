@@ -1,3 +1,4 @@
+{ RAR headers and member enumeration. }
 Unit AViewRAR;
 
 {$F+,O+,G+,A-,S-,I-}
@@ -34,15 +35,15 @@ Uses
 
 Type
   RarHeaderRec = Record
-    PackSize : LongInt;
-    Size     : LongInt;
-    HostOS   : Byte;
-    FileCRC  : LongInt;
-    Time     : LongInt;
-    Version  : Byte;
-    Method   : Byte;
-    FNSize   : Integer;
-    Attr     : Longint;
+    PackSize : LongInt;  { Compressed byte count }
+    Size     : LongInt;  { File size in bytes }
+    HostOS   : Byte;  { Originating operating system }
+    FileCRC  : LongInt;  { Uncompressed data checksum }
+    Time     : LongInt;  { File time stamp }
+    Version  : Byte;  { Format version }
+    Method   : Byte;  { Compression method }
+    FNSize   : Integer;  { Length of stored name }
+    Attr     : Longint;  { Member attributes }
   End;
 
   PRarArchive = ^TRarArchive;
@@ -51,17 +52,19 @@ Type
     Procedure   FindFirst (Var SR : ArcSearchRec); Virtual;
     Procedure   FindNext  (Var SR : ArcSearchRec); Virtual;
   Private
-    RAR    : RarHeaderRec;
-    Buf    : Array[1..12] of Byte;
-    Offset : Word;
+    RAR    : RarHeaderRec;  { Record for rar }
+    Buf    : Array[1..12] of Byte;  { I/O buffer }
+    Offset : Word;  { Byte offset }
   End;
 
 Implementation
 
+{ No initialization required. }
 Constructor TRarArchive.Init;
 Begin
 End;
 
+{ Start enumerating archive members. }
 Procedure TRarArchive.FindFirst (Var SR : ArcSearchRec);
 Begin
   If Eof(ArcFile) Then Exit;
@@ -77,6 +80,7 @@ Begin
   FindNext (SR);
 End;
 
+{ Advance to the next archive member. }
 Procedure TRarArchive.FindNext (Var SR: ArcSearchRec);
 Begin
   If Eof(ArcFile) Then Exit;

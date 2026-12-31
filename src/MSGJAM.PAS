@@ -1,3 +1,4 @@
+{ JAM message storage, indexing and last-read pointers. }
 Unit MSGJAM;
 
 {$A+,F+,G+,S-,I-,B-,R-}
@@ -47,48 +48,48 @@ Const
 
 Type
   JamHdrType = Record
-    Signature  : Array[1..4] of Char;
-    Created    : LongInt;
-    ModCounter : LongInt;
-    ActiveMsgs : LongInt;
-    PwdCRC     : LongInt;
-    BaseMsgNum : LongInt;
-    Extra      : Array[1..1000] of Char;
+    Signature  : Array[1..4] of Char;  { +0x00 Identification signature }
+    Created    : LongInt;  { +0x04 Base creation timestamp }
+    ModCounter : LongInt;  { +0x08 Base modification count }
+    ActiveMsgs : LongInt;  { +0x0C Live message count }
+    PwdCRC     : LongInt;  { +0x10 Password checksum }
+    BaseMsgNum : LongInt;  { +0x14 First message number }
+    Extra      : Array[1..1000] of Char;  { +0x18 Reserved extension bytes }
   End;
 
   JamMsgHdrType = Record
-    Signature   : Array[1..4] of Char;
-    Rev         : Word;
-    Resvd       : Word;
-    SubFieldLen : LongInt;
-    TimesRead   : LongInt;
-    MsgIdCrc    : LongInt;
-    ReplyCrc    : LongInt;
-    ReplyTo     : LongInt;
-    ReplyFirst  : LongInt;
-    ReplyNext   : LongInt;
-    DateWritten : LongInt;
-    DateRcvd    : LongInt;
-    DateArrived : LongInt;
-    MsgNum      : LongInt;
-    Attr1       : LongInt;
-    Attr2       : LongInt;
-    TextOfs     : LongInt;
-    TextLen     : LongInt;
-    PwdCrc      : LongInt;
-    Cost        : LongInt;
+    Signature   : Array[1..4] of Char;  { +0x00 Identification signature }
+    Rev         : Word;  { +0x04 Header revision }
+    Resvd       : Word;  { +0x06 Reserved space }
+    SubFieldLen : LongInt;  { +0x08 Subfield bytes following the header }
+    TimesRead   : LongInt;  { +0x0C Read count }
+    MsgIdCrc    : LongInt;  { +0x10 Message ID checksum }
+    ReplyCrc    : LongInt;  { +0x14 Parent ID checksum }
+    ReplyTo     : LongInt;  { +0x18 Parent message number }
+    ReplyFirst  : LongInt;  { +0x1C First reply in thread }
+    ReplyNext   : LongInt;  { +0x20 Next reply in thread }
+    DateWritten : LongInt;  { +0x24 Creation timestamp }
+    DateRcvd    : LongInt;  { +0x28 Receipt timestamp }
+    DateArrived : LongInt;  { +0x2C Arrival timestamp }
+    MsgNum      : LongInt;  { +0x30 Message number }
+    Attr1       : LongInt;  { +0x34 Message attribute bits }
+    Attr2       : LongInt;  { +0x38 Message attribute bits }
+    TextOfs     : LongInt;  { +0x3C Offset in message text file }
+    TextLen     : LongInt;  { +0x40 Message body length }
+    PwdCrc      : LongInt;  { +0x44 Password checksum }
+    Cost        : LongInt;  { +0x48 Delivery charge }
   End;
 
   JamIdxType = Record
-    MsgToCrc : LongInt;
-    HdrLoc   : LongInt;
+    MsgToCrc : LongInt;  { +0x00 Recipient checksum }
+    HdrLoc   : LongInt;  { +0x04 Message header offset }
   End;
 
   JamLastType = Record
-    NameCrc  : LongInt;
-    UserNum  : LongInt;
-    LastRead : LongInt;
-    HighRead : LongInt;
+    NameCrc  : LongInt;  { +0x00 Caller name checksum }
+    UserNum  : LongInt;  { +0x04 Account number }
+    LastRead : LongInt;  { +0x08 Last message read }
+    HighRead : LongInt;  { +0x0C Highest message read }
   End;
 
   JamIdxArrayType = Array[0..JamIdxBufSize] of JamIdxType;
@@ -96,48 +97,48 @@ Type
   JamTxtBufType   = Array[0..JamTxtBufSize] Of Char;
 
   HdrType = Record
-    JamHdr : JamMsgHdrType;
-    SubBuf : JamSubBuffer;
+    JamHdr : JamMsgHdrType;  { Fixed JAM message header }
+    SubBuf : JamSubBuffer;  { Variable header subfields }
   End;
 
   JamMsgType = Record
-    HdrFile     : File;
-    TxtFile     : File;
-    IdxFile     : File;
-    MsgPath     : String[128];
-    BaseHdr     : JamHdrType;
-    Dest        : EchoAddrRec;
-    Orig        : EchoAddrRec;
-    MsgFrom     : String[65];
-    MsgTo       : String[65];
-    MsgSubj     : String[100];
-    MsgDate     : String[8];
-    MsgTime     : String[5];
-    CurrMsgNum  : LongInt;
-    YourName    : String[35];
-    YourHdl     : String[35];
-    NameCrc     : LongInt;
-    HdlCrc      : LongInt;
-    TxtPos      : LongInt;
-    TxtEnd      : LongInt;
-    TxtBufStart : LongInt;
-    TxtRead     : Word;
-    IdxRead     : Word;
-    MailType    : MsgMailType;
-    BufFile     : File;
-    LockCount   : LongInt;
-    IdxStart    : LongInt;
-    TxtSubBuf   : Array[0..TxtSubBufSize] of Char;
-    TxtSubChars : Integer;
+    HdrFile     : File;  { Message headers }
+    TxtFile     : File;  { Message bodies }
+    IdxFile     : File;  { Message index }
+    MsgPath     : String[128];  { Msg directory }
+    BaseHdr     : JamHdrType;  { Cached base header }
+    Dest        : EchoAddrRec;  { Destination address }
+    Orig        : EchoAddrRec;  { Origin address }
+    MsgFrom     : String[65];  { Author name }
+    MsgTo       : String[65];  { Recipient name }
+    MsgSubj     : String[100];  { Message subject }
+    MsgDate     : String[8];  { Message timestamp }
+    MsgTime     : String[5];  { Message timestamp }
+    CurrMsgNum  : LongInt;  { Selected message number }
+    YourName    : String[35];  { Recipient search keys }
+    YourHdl     : String[35];  { Recipient search keys }
+    NameCrc     : LongInt;  { Caller name checksum }
+    HdlCrc      : LongInt;  { Alias checksum }
+    TxtPos      : LongInt;  { Text read position }
+    TxtEnd      : LongInt;  { End of message text }
+    TxtBufStart : LongInt;  { File position of buffered text }
+    TxtRead     : Word;  { Text bytes read }
+    IdxRead     : Word;  { Index entries read }
+    MailType    : MsgMailType;  { Local, echo or netmail }
+    BufFile     : File;  { Working binary file }
+    LockCount   : LongInt;  { Nested locks held }
+    IdxStart    : LongInt;  { First buffered index position }
+    TxtSubBuf   : Array[0..TxtSubBufSize] of Char;  { Text fragment buffer }
+    TxtSubChars : Integer;  { Buffered fragment length }
   End;
 
   PMsgBaseJAM = ^TMsgBaseJAM;
   TMsgBaseJAM = Object(TMsgBaseABS)
-    JM     : ^JamMsgType;
-    MsgHdr : ^HdrType;
-    JamIdx : ^JamIdxArrayType;
-    TxtBuf : ^JamTxtBufType;
-    Error  : Word;
+    JM     : ^JamMsgType;  { Pointer to jm }
+    MsgHdr : ^HdrType;  { Message header }
+    JamIdx : ^JamIdxArrayType;  { Pointer to jam idx }
+    TxtBuf : ^JamTxtBufType;  { Pointer to txt buf }
+    Error  : Word;  { I/O or processing error }
 
     Procedure   EditMsgInit; Virtual;
     Procedure   EditMsgSave; Virtual;
@@ -247,12 +248,13 @@ Uses DOS, MFileIO, m_CRC, M_Date;
 Type
   SubFieldPTR  = ^SubFieldType;
   SubFieldType = Record
-    LoId    : Word;
-    HiId    : Word;
-    DataLen : LongInt;
-    Data    : Array[1..1000] of Char;
+    LoId    : Word;  { Subfield identifier }
+    HiId    : Word;  { Subfield identifier }
+    DataLen : LongInt;  { Data length }
+    Data    : Array[1..1000] of Char;  { Payload bytes }
   End;
 
+{ Initialize the JAM message base. }
 Constructor TMsgBaseJAM.Init;
 Begin
   New (JM);
@@ -277,6 +279,7 @@ Begin
   End;
 End;
 
+{ Release resources for the JAM message base. }
 Destructor TMsgBaseJAM.Done;
 Begin
   If JM     <> Nil Then Dispose(JM);
@@ -285,10 +288,11 @@ Begin
   If TxtBuf <> Nil Then Dispose(TxtBuf);
 End;
 
+{ Compute the JAM string checksum. }
 Function JamStrCrc(St: String): LongInt;
 Var
   i: Word;
-  crc: LongInt;
+  crc: LongInt;  { Result of Crc32 }
 Begin
   Crc := -1;
 
@@ -298,66 +302,79 @@ Begin
   JamStrCrc := Crc;
 End;
 
+{ Set the message base path. }
 Procedure TMsgBaseJAM.SetMsgPath(St: String);
 Begin
   JM^.MsgPath := Copy(St, 1, 124);
 End;
 
+{ Return the highest message number. }
 Function TMsgBaseJAM.GetHighMsgNum: LongInt;
 Begin
   GetHighMsgNum := JM^.BaseHdr.BaseMsgNum + FileSize(JM^.IdxFile) - 1;
 End;
 
+{ Set the destination address. }
 Procedure TMsgBaseJAM.SetDest(Var Addr: EchoAddrRec);
 Begin
   JM^.Dest := Addr;
 End;
 
+{ Set the origin address. }
 Procedure TMsgBaseJAM.SetOrig(Var Addr: EchoAddrRec);
   Begin
   JM^.Orig := Addr;
   End;
 
+{ Set the sender name. }
 Procedure TMsgBaseJAM.SetFrom(Name: String);
   Begin
   JM^.MsgFrom := Name;
   End;
 
+{ Set the recipient name. }
 Procedure TMsgBaseJAM.SetTo(Name: String);
   Begin
   JM^.MsgTo := Name;
   End;
 
+{ Set the subject line. }
 Procedure TMsgBaseJAM.SetSubj(Str: String);
   Begin
   JM^.MsgSubj := Str;
   End;
 
+{ Set the delivery cost. }
 Procedure TMsgBaseJAM.SetCost(SCost: Word);
   Begin
   MsgHdr^.JamHdr.Cost := SCost;
   End;
 
+{ Set the parent message number. }
 Procedure TMsgBaseJAM.SetRefer(SRefer: LongInt);
   Begin
   MsgHdr^.JamHdr.ReplyTo := SRefer;
   End;
 
+{ Set the related message number. }
 Procedure TMsgBaseJAM.SetSeeAlso(SAlso: LongInt);
   Begin
   MsgHdr^.JamHdr.ReplyFirst := SAlso;
   End;
 
+{ Set the message date. }
 Procedure TMsgBaseJAM.SetDate(SDate: String);
   Begin
   JM^.MsgDate := SDate;
   End;
 
+{ Set the message time. }
 Procedure TMsgBaseJAM.SetTime(STime: String);
   Begin
   JM^.MsgTime := STime;
   End;
 
+{ Update a JAM attribute bit. }
 Procedure TMsgBaseJAM.SetAttr1(Mask: LongInt; St: Boolean);
   Begin
   If St Then
@@ -366,65 +383,78 @@ Procedure TMsgBaseJAM.SetAttr1(Mask: LongInt; St: Boolean);
     MsgHdr^.JamHdr.Attr1 := MsgHdr^.JamHdr.Attr1 And (Not Mask);
   End;
 
+{ Set the local message flag. }
 Procedure TMsgBaseJAM.SetLocal(LS: Boolean);
 Begin
   SetAttr1(Jam_Local, LS);
 End;
 
+{ Set the received flag. }
 Procedure TMsgBaseJAM.SetRcvd(RS: Boolean);
 Begin
   SetAttr1(Jam_Rcvd, RS);
 End;
 
+{ Set the private message flag. }
 Procedure TMsgBaseJAM.SetPriv(PS: Boolean);
 Begin
   SetAttr1(Jam_Priv, PS);
 End;
 
+{ Set the hold flag. }
 Procedure TMsgBaseJAM.SetHold(SS: Boolean);
 Begin
   SetAttr1 (Jam_Hold, SS);
 End;
 
+{ Set the crash mail flag. }
 Procedure TMsgBaseJAM.SetCrash(SS: Boolean);
 Begin
   SetAttr1(Jam_Crash, SS);
 End;
 
+{ Set the delete-after-send flag. }
 Procedure TMsgBaseJAM.SetKillSent(SS: Boolean);
 Begin
   SetAttr1(Jam_KillSent, SS);
 End;
 
+{ Set the sent flag. }
 Procedure TMsgBaseJAM.SetSent(SS: Boolean);
 Begin
   SetAttr1(Jam_Sent, SS);
 End;
 
+{ Set the file attachment flag. }
 Procedure TMsgBaseJAM.SetFAttach(SS: Boolean);
 Begin
   SetAttr1(Jam_FAttch, SS);
 End;
 
+{ Set the receipt request flag. }
 Procedure TMsgBaseJAM.SetReqRct(SS: Boolean);
 Begin
   SetAttr1(Jam_RcptReq, SS);
 End;
 
+{ Set the audit request flag. }
 Procedure TMsgBaseJAM.SetReqAud(SS: Boolean);
 Begin
   SetAttr1(Jam_ConfmReq, SS);
 End;
 
+{ No action required for this format. }
 Procedure TMsgBaseJAM.SetRetRct(SS: Boolean);
 Begin
 End;
 
+{ Set the file request flag. }
 Procedure TMsgBaseJAM.SetFileReq(SS: Boolean);
 Begin
   SetAttr1(Jam_Freq, SS);
 End;
 
+{ Append text to the message. }
 Procedure TMsgBaseJAM.DoString(Str: String);
 Var
   i: Word;
@@ -436,11 +466,12 @@ Begin
   End;
 End;
 
+{ Append one character to the message. }
 Procedure TMsgBaseJAM.DoChar(Ch: Char);
 Var
 
-  TempName: String;
-  NumWrite: Word;
+  TempName: String;  { Saved TempFileName }
+  NumWrite: Word;  { Block transfer data }
 Begin
   Case ch of
     #13: LastSoft := False;
@@ -466,12 +497,14 @@ Begin
   Inc(JM^.TxtPos);
 End;
 
+{ Append a line to the message. }
 Procedure TMsgBaseJAM.DoStringLn(Str: String);
 Begin
   DoString(Str);
   DoChar(#13);
 End;
 
+{ Write a message control line. }
 Procedure TMsgBaseJAM.DoKludgeLn(Str: String);
 Var
   TmpStr: String;
@@ -512,18 +545,19 @@ Begin
   End;
 End;
 
+{ Append a JAM header subfield. }
 Procedure TMsgBaseJAM.AddSubField(id: Word; Data: String);
 Type
   SubFieldPTR  = ^SubFieldType;
   SubFieldType = Record
-    LoID    : Word;
-    HiID    : Word;
-    DataLen : LongInt;
-    Data    : Array[1..256] of Char;
+    LoID    : Word;  { Subfield identifier }
+    HiID    : Word;  { Subfield identifier }
+    DataLen : LongInt;  { Data length }
+    Data    : Array[1..256] of Char;  { Payload bytes }
   End;
 
   Var
-    SubField: SubFieldPTR;
+    SubField: SubFieldPTR;  { Result of SubFieldPTR }
 
   Begin
   SubField := SubFieldPTR(@MsgHdr^.SubBuf[MsgHdr^.JamHdr.SubFieldLen + 1]);
@@ -537,6 +571,7 @@ Type
     End;
   End;
 
+{ Prepare the message for editing. }
 Procedure TMsgBaseJAM.EditMsgInit;
 Begin
   JM^.TxtBufStart := 0;
@@ -546,11 +581,12 @@ Begin
   FillChar(MsgHdr^.SubBuf, SizeOf(MsgHdr^.SubBuf), #0);
 End;
 
+{ Store the edited message. }
 Procedure TMsgBaseJAM.EditMsgSave;
 Var
-  iPos: Word;
+  iPos: Word;  { Block transfer data }
   TmpIdx : JamIdxType; { Original stack slot. }
-  IdxLoc : LongInt;
+  IdxLoc : LongInt;  { Index lookup data }
 Begin
   MsgHdr^.JamHdr.TextOfs := FileSize(JM^.TxtFile);
   MsgHdr^.JamHdr.TextLen := JM^.TxtPos;
@@ -608,10 +644,11 @@ Begin
   If UnLockMsgBase Then;
 End;
 
+{ Store the message in the base. }
 Function  TMsgBaseJAM.WriteMsg: Word;
   Var
-    DT: DateTime;
-    WriteError: Word;
+    DT: DateTime;  { Date and time stamp }
+    WriteError: Word;  { I/O status }
     i: Word;
     TmpIdx: JamIdxType;
 
@@ -744,6 +781,7 @@ Begin
   WriteMsg := WriteError;
   End;
 
+{ Read the next character. }
 Function TMsgBaseJAM.GetChar: Char;
 Begin
   If JM^.TxtPos < 0 Then Begin
@@ -768,13 +806,14 @@ Begin
   End;
 End;
 
+{ Initialize the message reader. }
 Procedure TMsgBaseJAM.MsgStartUp;
   Var
-    SubCtr: LongInt;
-    SubPtr: SubFieldPTR;
-    NumRead: Word;
-    DT: DateTime;
-    IdxLoc: LongInt;
+    SubCtr: LongInt;  { Argument to SubFieldPTR }
+    SubPtr: SubFieldPTR;  { Result of SubFieldPTR }
+    NumRead: Word;  { Bytes or records read }
+    DT: DateTime;  { Date and time stamp }
+    IdxLoc: LongInt;  { Index lookup data }
     TmpStr: String;
 {    TmpAddr: AddrType;}
 
@@ -866,6 +905,7 @@ Procedure TMsgBaseJAM.MsgStartUp;
     End;
   End;
 
+{ Position the reader at the start of the text. }
 Procedure TMsgBaseJAM.MsgTxtStartUp;
 Begin
   LastSoft   := False;
@@ -877,16 +917,17 @@ Begin
     JM^.TxtPos := MsgHdr^.JamHdr.TextOfs;
 End;
 
+{ Read a line of message text. }
 Function TMsgBaseJAM.GetString(MaxLen: Word): String;
   Var
-    WPos: LongInt;
-    WLen: Byte;
-    StrDone: Boolean;
+    WPos: LongInt;  { Write position }
+    WLen: Byte;  { Result of CurrLen }
+    StrDone: Boolean;  { Line complete }
 
-    ReservedWrap: Boolean;
-    StartSoft: Boolean;
-    CurrLen: Word;
-    StartPos: LongInt;
+    ReservedWrap: Boolean;  { Space held for wrapping }
+    StartSoft: Boolean;  { Result of LastSoft }
+    CurrLen: Word;  { Current line length }
+    StartPos: LongInt;  { Range in the input stream }
 
     TmpCh: Char;
 
@@ -953,137 +994,164 @@ Function TMsgBaseJAM.GetString(MaxLen: Word): String;
       End;
   End;
 
+{ Test whether the message text is exhausted. }
 Function TMsgBaseJAM.EOM: Boolean;
   Begin
   EOM := (((JM^.TxtPos < MsgHdr^.JamHdr.TextOfs) Or
     (JM^.TxtPos > JM^.TxtEnd)) And (JM^.TxtPos >= 0));
   End;
 
+{ Return the sender name. }
 Function TMsgBaseJAM.GetFrom: String;
   Begin
   GetFrom := JM^.MsgFrom;
   End;
 
+{ Return the recipient name. }
 Function TMsgBaseJAM.GetTo: String;
   Begin
   GetTo := JM^.MsgTo;
   End;
 
+{ Return the subject line. }
 Function TMsgBaseJAM.GetSubj: String;
   Begin
   GetSubj := JM^.MsgSubj;
   End;
 
+{ Return the delivery cost. }
 Function TMsgBaseJAM.GetCost: Word;
   Begin
   GetCost := MsgHdr^.JamHdr.Cost;
   End;
 
+{ Return the message date. }
 Function TMsgBaseJAM.GetDate: String;
   Begin
   GetDate := JM^.MsgDate;
   End;
 
+{ Return the message time. }
 Function TMsgBaseJAM.GetTime: String;
   Begin
   GetTime := JM^.MsgTime;
   End;
 
+{ Return the parent message number. }
 Function TMsgBaseJAM.GetRefer: LongInt;
   Begin
   GetRefer := MsgHdr^.JamHdr.ReplyTo;
   End;
 
+{ Return the related message number. }
 Function TMsgBaseJAM.GetSeeAlso: LongInt;
   Begin
   GetSeeAlso := MsgHdr^.JamHdr.ReplyFirst;
   End;
 
+{ Return the message number. }
 Function TMsgBaseJAM.GetMsgNum: LongInt;
   Begin
   GetMsgNum := MsgHdr^.JamHdr.MsgNum;
   End;
 
+{ Return the origin address. }
 Procedure TMsgBaseJAM.GetOrig(Var Addr: EchoAddrRec);
   Begin
   Addr := JM^.Orig;
   End;
 
+{ Return the destination address. }
 Procedure TMsgBaseJAM.GetDest(Var Addr: EchoAddrRec);
   Begin
   Addr := JM^.Dest;
   End;
 
+{ Return the message length. }
 Function TMsgBaseJAM.GetTextLen : LongInt;
 Begin
   GetTextLen := MsgHdr^.JamHdr.TextLen;
 End;
 
+{ Test the local message flag. }
 Function TMsgBaseJAM.IsLocal: Boolean;
   Begin
   IsLocal := (MsgHdr^.JamHdr.Attr1 and Jam_Local) <> 0;
   End;
 
+{ Test the crash mail flag. }
 Function TMsgBaseJAM.IsCrash: Boolean;
   Begin
   IsCrash := (MsgHdr^.JamHdr.Attr1 and Jam_Crash) <> 0;
   End;
 
+{ Test the delete-after-send flag. }
 Function TMsgBaseJAM.IsKillSent: Boolean;
   Begin
   IsKillSent := (MsgHdr^.JamHdr.Attr1 and Jam_KillSent) <> 0;
   End;
 
+{ Test the sent flag. }
 Function TMsgBaseJAM.IsSent: Boolean;
   Begin
   IsSent := (MsgHdr^.JamHdr.Attr1 and Jam_Sent) <> 0;
   End;
 
+{ Test the file attachment flag. }
 Function TMsgBaseJAM.IsFAttach: Boolean;
   Begin
   IsFAttach := (MsgHdr^.JamHdr.Attr1 and Jam_FAttch) <> 0;
   End;
 
+{ Test the receipt request flag. }
 Function TMsgBaseJAM.IsReqRct: Boolean;
   Begin
   IsReqRct := (MsgHdr^.JamHdr.Attr1 and Jam_RcptReq) <> 0;
   End;
 
+{ Test the audit request flag. }
 Function TMsgBaseJAM.IsReqAud: Boolean;
   Begin
   IsReqAud := (MsgHdr^.JamHdr.Attr1 and Jam_ConfmReq) <> 0;
   End;
 
+{ Test the return receipt flag. }
 Function TMsgBaseJAM.IsRetRct: Boolean;
   Begin
   IsRetRct := False;
   End;
 
+{ Test the file request flag. }
 Function TMsgBaseJAM.IsFileReq: Boolean;
   Begin
   IsFileReq := (MsgHdr^.JamHdr.Attr1 and Jam_Freq) <> 0;
   End;
 
+{ Test the received flag. }
 Function TMsgBaseJAM.IsRcvd: Boolean;
   Begin
   IsRcvd := (MsgHdr^.JamHdr.Attr1 and Jam_Rcvd) <> 0;
   End;
 
+{ Test the private message flag. }
 Function TMsgBaseJAM.IsPriv: Boolean;
   Begin
   IsPriv := (MsgHdr^.JamHdr.Attr1 and Jam_Priv) <> 0;
   End;
 
+{ Test the deletion flag. }
 Function TMsgBaseJAM.IsDeleted: Boolean;
   Begin
   IsDeleted := (MsgHdr^.JamHdr.Attr1 and Jam_Deleted) <> 0;
   End;
 
+{ Test the echo status. }
 Function TMsgBaseJAM.IsEchoed: Boolean;
   Begin
   IsEchoed := True;
   End;
 
+{ Position at the first matching message. }
 Procedure TMsgBaseJAM.SeekFirst(MsgNum: LongInt);
   Begin
   JM^.CurrMsgNum := MsgNum - 1;
@@ -1092,9 +1160,10 @@ Procedure TMsgBaseJAM.SeekFirst(MsgNum: LongInt);
   SeekNext;
   End;
 
+{ Advance to the next matching message. }
 Procedure TMsgBaseJAM.SeekNext;
 Var
-  IdxLoc: LongInt;
+  IdxLoc: LongInt;  { Index lookup data }
 Begin
   If JM^.CurrMsgNum <= GetHighMsgNum Then
     Inc(JM^.CurrMsgNum);
@@ -1108,9 +1177,10 @@ Begin
   End;
 End;
 
+{ Move to the preceding message. }
 Procedure TMsgBaseJAM.SeekPrior;
 Var
-  IdxLoc: LongInt;
+  IdxLoc: LongInt;  { Index lookup data }
 Begin
   If JM^.CurrMsgNum >= JM^.BaseHdr.BaseMsgNum Then
     Dec(JM^.CurrMsgNum);
@@ -1125,21 +1195,25 @@ Begin
     End;
 End;
 
+{ Report whether the message search succeeded. }
 Function TMsgBaseJAM.SeekFound: Boolean;
 Begin
   SeekFound := ((JM^.CurrMsgNum >= JM^.BaseHdr.BaseMsgNum) and (JM^.CurrMsgNum <= GetHighMsgNum));
 End;
 
+{ Return the message location. }
 Function TMsgBaseJAM.GetMsgLoc: LongInt;
 Begin
   GetMsgLoc := GetMsgNum;
 End;
 
+{ Set the message location. }
 Procedure TMsgBaseJAM.SetMsgLoc(ML: LongInt);
   Begin
   JM^.CurrMsgNum := ML;
   End;
 
+{ Find the first message addressed to the reader. }
 Procedure TMsgBaseJAM.YoursFirst(Name: String; Handle: String);
 Begin
   JM^.YourName   := Name;
@@ -1150,13 +1224,14 @@ Begin
   YoursNext;
 End;
 
+{ Find the next message addressed to the reader. }
 Procedure TMsgBaseJAM.YoursNext;
 Var
-  Found   : Boolean;
-  IdxLoc  : LongInt;
-  NumRead: Word;
-  SubCtr  : LongInt;
-  SubPtr  : SubFieldPTR;
+  Found   : Boolean;  { Match located }
+  IdxLoc  : LongInt;  { Index lookup data }
+  NumRead: Word;  { Bytes or records read }
+  SubCtr  : LongInt;  { Argument to SubFieldPTR }
+  SubPtr  : SubFieldPTR;  { Result of SubFieldPTR }
 Begin
   Error := 0;
   Found := False;
@@ -1200,12 +1275,14 @@ Begin
     End;
   End;
 
+{ Report whether a personal message was found. }
 Function TMsgBaseJAM.YoursFound: Boolean;
   Begin
   YoursFound := ((JM^.CurrMsgNum >= JM^.BaseHdr.BaseMsgNum) and
     (JM^.CurrMsgNum <= GetHighMsgNum));
   End;
 
+{ Prepare a fresh message buffer. }
 Procedure TMsgBaseJAM.StartNewMsg;
   Begin
   JM^.TxtBufStart := 0;
@@ -1225,11 +1302,13 @@ Procedure TMsgBaseJAM.StartNewMsg;
 
   End;
 
+{ Check for an existing message base. }
 Function TMsgBaseJAM.MsgBaseExists: Boolean;
   Begin
   MsgBaseExists := (FileExist(JM^.MsgPath + '.JHR'));
   End;
 
+{ Read an index entry. }
 Function TMsgBaseJAM.ReadIdx: Word;
   Begin
   If JM^.IdxStart < 0 Then JM^.IdxStart := 0;
@@ -1238,6 +1317,7 @@ Function TMsgBaseJAM.ReadIdx: Word;
   ReadIdx := IoResult;
   End;
 
+{ Store an index entry. }
 Function TMsgBaseJAM.WriteIdx: Word;
   Begin
   Seek(JM^.IdxFile, JM^.IdxStart);
@@ -1245,9 +1325,10 @@ Function TMsgBaseJAM.WriteIdx: Word;
   WriteIdx := IoResult;
   End;
 
+{ Open the message base files. }
 Function TMsgBaseJAM.OpenMsgBase: Boolean;
 Var
-  OpenError : Word;
+  OpenError : Word;  { I/O status }
 Begin
   OpenError     := 0;
   JM^.LockCount := 0;
@@ -1287,6 +1368,7 @@ Begin
   OpenMsgBase     := (OpenError = 0);
 End;
 
+{ Close the message base files. }
 Procedure TMsgBaseJAM.CloseMsgBase;
 Begin
   Close(JM^.HdrFile);
@@ -1294,10 +1376,11 @@ Begin
   Close(JM^.IdxFile);
 End;
 
+{ Create an empty message base. }
 Function TMsgBaseJAM.CreateMsgBase(MaxMsg: Word; MaxDays: Word): Boolean;
 Var
   TmpHdr: ^JamHdrType;
-  CreateError: Word;
+  CreateError: Word;  { Result of WriteFile }
   ReservedWord: Word; { Original stack slot. }
 
 Begin
@@ -1327,19 +1410,22 @@ Begin
   CreateMsgBase := CreateError = 0;
 End;
 
+{ Set the mail category. }
 Procedure TMsgBaseJAM.SetMailType(MT: MsgMailType);
   Begin
   JM^.MailType := MT;
   End;
 
+{ Return the subarea number. }
 Function TMsgBaseJAM.GetSubArea: Word;
   Begin
   GetSubArea := 0;
   End;
 
+{ Update the stored message header. }
 Procedure TMsgBaseJAM.ReWriteHdr;
 Var
-  IdxLoc: LongInt;
+  IdxLoc: LongInt;  { Index lookup data }
 
 Begin
   If LockMsgBase Then
@@ -1358,10 +1444,11 @@ Begin
   If UnLockMsgBase Then;
 End;
 
+{ Mark the message for deletion. }
 Procedure TMsgBaseJAM.DeleteMsg;
 Var
-  DelError : Word;
-  IdxLoc   : LongInt;
+  DelError : Word;  { Result of ReReadIdx }
+  IdxLoc   : LongInt;  { Index lookup data }
 Begin
   If Not IsDeleted Then Begin
     If LockMsgBase Then
@@ -1385,11 +1472,13 @@ Begin
   End;
 End;
 
+{ Return the message count. }
 Function TMsgBaseJAM.NumberOfMsgs: LongInt;
 Begin
   NumberOfMsgs := JM^.BaseHdr.ActiveMsgs;
 End;
 
+{ Find the reader position record. }
 Function TMsgBaseJAM.FindLastRead(Var LastFile: File; UNum: LongInt): LongInt;
   Const
     LastSize = 100;
@@ -1397,12 +1486,12 @@ Function TMsgBaseJAM.FindLastRead(Var LastFile: File; UNum: LongInt): LongInt;
   Type LastArray = Array[1..LastSize] of JamLastType;
 
   Var
-    LastBuf: ^LastArray;
-    LastError: Word;
-    NumRead: Word;
-    Found: Boolean;
+    LastBuf: ^LastArray;  { Block transfer data }
+    LastError: Word;  { I/O status }
+    NumRead: Word;  { Bytes or records read }
+    Found: Boolean;  { Match located }
     i: Word;
-    LastStart: LongInt;
+    LastStart: LongInt;  { File position }
 
   Begin
   FindLastRead := -1;
@@ -1426,10 +1515,11 @@ Function TMsgBaseJAM.FindLastRead(Var LastFile: File; UNum: LongInt): LongInt;
   Dispose(LastBuf);
   End;
 
+{ Return the last-read message number. }
 Function TMsgBaseJAM.GetLastRead(UNum: LongInt): LongInt;
 Var
-  RecNum: LongInt;
-  LastFile: File;
+  RecNum: LongInt;  { Result of FindLastRead }
+  LastFile: File;  { Input binary file }
   TmpLast: JamLastType;
 Begin
   Assign(LastFile, JM^.MsgPath + '.JLR');
@@ -1451,10 +1541,11 @@ Begin
   Error := IoResult;
 End;
 
+{ Set the last-read message number. }
 Procedure TMsgBaseJAM.SetLastRead(UNum: LongInt; LR: LongInt);
   Var
-    RecNum: LongInt;
-    LastFile: File;
+    RecNum: LongInt;  { Result of FindLastRead }
+    LastFile: File;  { Working binary file }
     TmpLast: JamLastType;
 
   Begin
@@ -1495,19 +1586,22 @@ Procedure TMsgBaseJAM.SetLastRead(UNum: LongInt; LR: LongInt);
   Error := IoResult;
 End;
 
+{ Return the message text position. }
 Function TMsgBaseJAM.GetTxtPos: LongInt;
 Begin
   GetTxtPos := JM^.TxtPos;
 End;
 
+{ Set the position in the message text. }
 Procedure TMsgBaseJAM.SetTxtPos(TP: LongInt);
 Begin
   JM^.TxtPos := TP;
 End;
 
+{ Lock the base for updates. }
 Function TMsgBaseJAM.LockMsgBase: Boolean;
 Var
-  LockError: Word;
+  LockError: Word;  { Result of LockFileRegion }
 Begin
   LockError := 0;
   If JM^.LockCount = 0 Then Begin
@@ -1526,9 +1620,10 @@ Begin
   LockMsgBase := (LockError = 0);
 End;
 
+{ Release the message base lock. }
 Function TMsgBaseJAM.UnLockMsgBase: Boolean;
 Var
-  LockError: Word;
+  LockError: Word;  { Result of UnlockFileRegion }
 Begin
   LockError := 0;
   If JM^.LockCount > 0 Then Dec(JM^.LockCount);
@@ -1549,16 +1644,19 @@ End;
 
 {SetSeeAlso/GetSeeAlso provided by 2:201/623@FidoNet Jonas@iis.bbs.bad.se}
 
+{ Set the next reply reference. }
 Procedure TMsgBaseJAM.SetNextSeeAlso(SAlso: LongInt);
 Begin
   MsgHdr^.JamHdr.ReplyNext := SAlso;
 End;
 
+{ Return the next reply reference. }
 Function TMsgBaseJAM.GetNextSeeAlso: LongInt;
 Begin
   GetNextSeeAlso := MsgHdr^.JamHdr.ReplyNext;
 End;
 
+{ Refresh the cached index entry. }
 Function TMsgBaseJAM.ReReadIdx(Var IdxLoc : LongInt) : Word;
 Begin
   ReReadIdx := 0;

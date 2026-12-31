@@ -1,3 +1,4 @@
+{ ZIP headers and member enumeration. }
 Unit AViewZip;
 
 {$F+,O+,G+,A-,S-,I-}
@@ -10,37 +11,37 @@ Uses
 
 Type
   ZFLocalHeader = Record
-    Signature  : LongInt;
+    Signature  : LongInt;  { Identification signature }
     Version,
     GPBFlag,
     Compress,
     Date,
-    Time       : Word;
+    Time       : Word;  { File time stamp }
     CRC32,
     CSize,
-    USize      : LongInt;
+    USize      : LongInt;  { Uncompressed byte count }
     FNameLen,
-    ExtraField : Word;
+    ExtraField : Word;  { Extra header bytes }
   End;
 
   ZFCentralHeader = Record
-    Signature  : LongInt;
-    Version    : Word;
-    Needed     : Word;
-    Flags      : Word;
-    Compress   : Word;
-    Date       : Word;
-    Time       : Word;
-    Crc32      : LongInt;
-    CSize      : LongInt;
-    USize      : LongInt;
-    FNameLen   : Word;
-    ExtraField : Word;
-    CommentLen : Word;
-    DiskStart  : Word;
-    iFileAttr  : Word;
-    eFileAttr  : LongInt;
-    Offset     : LongInt;
+    Signature  : LongInt;  { Identification signature }
+    Version    : Word;  { Format version }
+    Needed     : Word;  { Minimum reader version }
+    Flags      : Word;  { Attribute flags }
+    Compress   : Word;  { Compression method }
+    Date       : Word;  { Calendar date }
+    Time       : Word;  { File time stamp }
+    Crc32      : LongInt;  { Uncompressed data checksum }
+    CSize      : LongInt;  { Compressed byte count }
+    USize      : LongInt;  { Uncompressed byte count }
+    FNameLen   : Word;  { Length of stored name }
+    ExtraField : Word;  { Extra header bytes }
+    CommentLen : Word;  { Archive comment length }
+    DiskStart  : Word;  { First disk containing this entry }
+    iFileAttr  : Word;  { Internal member attributes }
+    eFileAttr  : LongInt;  { External member attributes }
+    Offset     : LongInt;  { Byte offset }
   End;
 
 Type
@@ -52,10 +53,10 @@ Type
     Procedure   FindNext  (Var SR : ArcSearchRec); Virtual;
 
     Private
-                Hdr     : ZFLocalHeader;
-                cHdr    : ZFCentralHeader;
-                cFile : Word;
-                tFile : Word;
+                Hdr     : ZFLocalHeader;  { Local file header }
+                cHdr    : ZFCentralHeader;  { Central directory header }
+                cFile : Word;  { Archive data stream }
+                tFile : Word;  { Archive data stream }
                 Procedure GetHeader (Var SR : ArcSearchRec);
   End;
 
@@ -65,12 +66,14 @@ Const
   LocalSig   = $04034B50;
   CentralSig = $02014b50;
 
+{ Initialize the archive reader. }
 Constructor TZipArchive.Init;
 Begin
   tFile  := 0;
   cFile  := 0;
 End;
 
+{ Read the next archive member header. }
 Procedure TZipArchive.GetHeader (Var SR : ArcSearchRec);
 Var
   S : String;
@@ -98,10 +101,11 @@ Begin
   Seek (ArcFile, FilePos(ArcFile) + cHdr.ExtraField + cHdr.CommentLen);
 End;
 
+{ Start enumerating archive members. }
 Procedure TZipArchive.FindFirst (Var SR : ArcSearchRec);
 Var
-  CurPos : LongInt;
-  bRead  : Word;
+  CurPos : LongInt;  { Current position }
+  bRead  : Word;  { Bytes read }
 Begin
   BlockRead (ArcFile, Hdr, SizeOf(Hdr));
 
@@ -118,6 +122,7 @@ Begin
   GetHeader(SR);
 End;
 
+{ Advance to the next archive member. }
 Procedure TZipArchive.FindNext (Var SR : ArcSearchRec);
 Begin
   GetHeader(SR);

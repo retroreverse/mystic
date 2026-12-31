@@ -1,3 +1,4 @@
+{ Shared session services, prompts and terminal I/O. }
 unit MCommon;
 
 { Shared BBS state and resident support routines. }
@@ -148,72 +149,72 @@ function LightbarYesNo(S: String; Initial: Boolean): Boolean;
 function ReadSessionKey: Char;
 
 var
-  WFCBlanked: Boolean;
-  WFCTopNode: Integer;
-  Com: PFossil;
-  SessionTimeout: LongInt;
-  CurrentRoom: Byte;
-  ChatMessageFile: file of ChatMessageRec;
-  ChatMessage: ChatMessageRec;
-  PromptInfo: array[1..10] of MessageLine;
-  ScreenInfo: array[0..9] of ScreenMarker;
-  BatchQueue: array[1..99] of BatchRec;
-  PromptFile: file of String;
-  PromptBuffer: String;
-  ConfigFile: file of ConfigRec;
-  EventFile: file of EventRec;
-  ModemFile: file of ModemRec;
-  FBaseFile: file of FBaseRec;
-  FDirFile: file of FDirRec;
-  MBaseFile: file of MBaseRec;
-  MScanFile: file of MessageScanRec;
-  FScanFile: file of FileScanRec;
-  MessageGroupFile: file of GroupRec;
-  FileGroupFile: file of GroupRec;
-  UserFile: file of UserRec;
-  SecurityFile: file of SecurityRec;
-  ProtocolFile: file of RecProtocol;
-  ArchiveFile: file of RecArchive;
-  LastCallerFile: file of LastCallerRec;
-  ChatNodeFile: file of ChatRec;
-  RoomFile: file of RoomRec;
-  LanguageFile: file of LanguageRec;
-  VoteFile: file of VoteRec;
-  Vote: VoteRec;
-  ChatNode: ChatRec;
-  LocalChat: ChatRec absolute ChatNode;
-  Room: RoomRec;
-  Language: LanguageRec;
-  LastCaller: LastCallerRec;
-  Prot: RecProtocol;
-  Arc: RecArchive;
-  Security: SecurityRec;
-  Event: EventRec;
-  NextEvent: EventRec;
-  Config: ConfigRec;
-  Modem: ModemRec;
-  FBase: FBaseRec;
-  FDir: FDirRec;
-  MBase: MBaseRec;
-  MScan: MessageScanRec;
-  FScan: FileScanRec;
-  MessageGroup: GroupRec;
-  FileGroup: GroupRec;
-  CurrentUser: UserRec;
-  MessageState: MessageStateRec;
-  TempUser: UserRec absolute MessageState;
-  Menu: MenuRec;
-  MenuCmd: array[1..50] of MenuCmdRec;
-  CmdCount: Byte;
-  PrevMenu: String[8];
-  MenuName: String[8];
-  MenuStack: array[1..8] of String[8];
-  OSType: Byte;
-  SessionStartMinute: Integer;
-  SessionEndMinute: Integer;
-  DisplayedTimeLeft: Integer;
-  TempPath: String[50];
-  MenuFile: Text;
+  WFCBlanked: Boolean;  { Waiting screen blanked }
+  WFCTopNode: Integer;  { First visible node }
+  Com: PFossil;  { Serial driver instance }
+  SessionTimeout: LongInt;  { Inactivity deadline }
+  CurrentRoom: Byte;  { Active chat room }
+  ChatMessageFile: file of ChatMessageRec;  { File of chat message records }
+  ChatMessage: ChatMessageRec;  { Record for chat message }
+  PromptInfo: array[1..10] of MessageLine;  { Prompt expansion data }
+  ScreenInfo: array[0..9] of ScreenMarker;  { Saved screen markers }
+  BatchQueue: array[1..99] of BatchRec;  { Pending file transfers }
+  PromptFile: file of String;  { File of prompt strings }
+  PromptBuffer: String;  { Loaded prompt text }
+  ConfigFile: file of ConfigRec;  { File of config records }
+  EventFile: file of EventRec;  { File of event records }
+  ModemFile: file of ModemRec;  { File of modem records }
+  FBaseFile: file of FBaseRec;  { File of fbase records }
+  FDirFile: file of FDirRec;  { File of fdir records }
+  MBaseFile: file of MBaseRec;  { File of mbase records }
+  MScanFile: file of MessageScanRec;  { File of message scan records }
+  FScanFile: file of FileScanRec;  { File of file scan records }
+  MessageGroupFile: file of GroupRec;  { File of group records }
+  FileGroupFile: file of GroupRec;  { File of group records }
+  UserFile: file of UserRec;  { File of caller accounts }
+  SecurityFile: file of SecurityRec;  { File of security records }
+  ProtocolFile: file of RecProtocol;  { File of rec protocol records }
+  ArchiveFile: file of RecArchive;  { File of rec archive records }
+  LastCallerFile: file of LastCallerRec;  { File of last caller records }
+  ChatNodeFile: file of ChatRec;  { File of chat records }
+  RoomFile: file of RoomRec;  { File of room records }
+  LanguageFile: file of LanguageRec;  { File of language records }
+  VoteFile: file of VoteRec;  { File of vote records }
+  Vote: VoteRec;  { Voting selection }
+  ChatNode: ChatRec;  { Chat session data }
+  LocalChat: ChatRec absolute ChatNode;  { Local chat status }
+  Room: RoomRec;  { Chat room settings }
+  Language: LanguageRec;  { Prompt language }
+  LastCaller: LastCallerRec;  { Most recent caller data }
+  Prot: RecProtocol;  { Selected transfer protocol }
+  Arc: RecArchive;  { Selected archiver }
+  Security: SecurityRec;  { Access level settings }
+  Event: EventRec;  { Record for event }
+  NextEvent: EventRec;  { Next scheduled event }
+  Config: ConfigRec;  { Record for config }
+  Modem: ModemRec;  { Record for modem }
+  FBase: FBaseRec;  { File area settings }
+  FDir: FDirRec;  { Record for fdir }
+  MBase: MBaseRec;  { Message area settings }
+  MScan: MessageScanRec;  { Message scan preferences }
+  FScan: FileScanRec;  { Area scan settings }
+  MessageGroup: GroupRec;  { Area group }
+  FileGroup: GroupRec;  { Area group }
+  CurrentUser: UserRec;  { Caller account }
+  MessageState: MessageStateRec;  { Record for message state }
+  TempUser: UserRec absolute MessageState;  { Alternate account view of shared storage }
+  Menu: MenuRec;  { Record for menu }
+  MenuCmd: array[1..50] of MenuCmdRec;  { Menu command entry }
+  CmdCount: Byte;  { Number of menu commands }
+  PrevMenu: String[8];  { Previous menu name }
+  MenuName: String[8];  { Active menu name }
+  MenuStack: array[1..8] of String[8];  { Return path through menus }
+  OSType: Byte;  { Detected operating environment }
+  SessionStartMinute: Integer;  { Session time boundary in minutes }
+  SessionEndMinute: Integer;  { Session time boundary in minutes }
+  DisplayedTimeLeft: Integer;  { Last time shown on the status line }
+  TempPath: String[50];  { Temporary working directory }
+  MenuFile: Text;  { Menu filename }
 
 implementation
 
@@ -221,9 +222,10 @@ implementation
   the same unit interfaces directly. }
 uses Crt, Dos, MAnsi, Spawno, MStrings, SysChat, Screens{$I MCOMOVL.INC};
 
+{ Select a display attribute. }
 function EditColor(Attr: Byte): Byte;
 var
-  FG, BG: Byte;
+  FG, BG: Byte;  { Result of strS2I }
 begin
   WritePrompt('|CRFG Color: ');
   FG := strS2I(ReadInput(2, 2, 12, strI2S(Attr and 15)));
@@ -233,10 +235,11 @@ begin
 end;
 
 {$I-}
+{ Make room for a new file record. }
 procedure RecordInsert(var F; Index: LongInt; RecordSize: Word);
 var
   I: LongInt;
-  Buffer: Pointer;
+  Buffer: Pointer;  { I/O buffer }
 begin
   if (Index < 1) or (Index > FileSize(File(F)) + 1) then Exit;
   GetMem(Buffer, RecordSize);
@@ -250,10 +253,11 @@ begin
   FreeMem(Buffer, RecordSize);
 end;
 
+{ Remove a record and close the gap. }
 procedure RecordDelete(var F; Index: LongInt; RecordSize: Word);
 var
   I: LongInt;
-  Buffer: Pointer;
+  Buffer: Pointer;  { I/O buffer }
 begin
   if (Index < 1) or (Index > FileSize(File(F))) then Exit;
   GetMem(Buffer, RecordSize);
@@ -270,6 +274,7 @@ begin
 end;
 
 {$I+}
+{ Write text at screen coordinates. }
 procedure WriteXY(X, Y: Byte; S: String; Attr: Byte);
 assembler;
 asm
@@ -301,6 +306,7 @@ asm
   pop ds
 end;
 
+{ Evaluate a Boolean search expression. }
 function Bool_Search(Mask, Value: String): Boolean;
 begin
   Bool_Search := True;
@@ -308,6 +314,7 @@ begin
   Bool_Search := Pos(Mask, strUpper(Value)) > 0;
 end;
 
+{ Load the requested language prompts. }
 function LoadLanguage(Name: LanguageName): Boolean;
 begin
   LoadLanguage := False;
@@ -329,9 +336,10 @@ begin
   Close(LanguageFile);
 end;
 
+{ Determine the upcoming events. }
 procedure ScheduleEvents;
 var
-  Best: Integer;
+  Best: Integer;  { Result of MinutesUntil }
 begin
   NextEvent.Active := False;
   Best := -1;
@@ -356,6 +364,7 @@ begin
   Close(EventFile);
 end;
 
+{ Publish the current node activity. }
 procedure SetNodeAction(S: String);
 begin
   Assign(ChatNodeFile, Config.DataPath + 'CHAT' + strI2S(NodeNumber) + '.DAT');
@@ -380,6 +389,7 @@ begin
   Close(ChatNodeFile);
 end;
 
+{ Fetch a language prompt by number. }
 function GetPrompt(Number: Word): String;
 begin
   if Number >= FileSize(PromptFile) then begin
@@ -399,18 +409,20 @@ begin
   GetPrompt := PromptBuffer;
 end;
 
+{ Compute age from the birth date. }
 function UserAge: Byte;
 var
-  Days: LongInt;
+  Days: LongInt;  { Result of DateStr2Julian }
 begin
   Days := DateStr2Julian(DateDos2Str(CurDateDos, 1)) -
           DateStr2Julian(DateJulian2Str(CurrentUser.Birthday, 1));
   UserAge := Days div 365;
 end;
 
+{ Update the editor status display. }
 procedure SetEditorStatus(S: String);
 var
-  Log: Text;
+  Log: Text;  { Stream for Config.LogsPath }
 begin
   Assign(Log, Config.LogsPath + 'SYSOP.' + strI2S(NodeNumber));
   {$I-}
@@ -423,9 +435,10 @@ begin
   Close(Log);
 end;
 
+{ Move the ANSI cursor to a row. }
 procedure AnsiGotoY(Y: Byte);
 var
-  Current: Byte;
+  Current: Byte;  { Saved cursor row }
 begin
   if Graphics = 0 then Exit;
   Current := WhereY;
@@ -433,9 +446,10 @@ begin
   else if Y < Current then Prompt(#27'[' + strI2S(Current - Y) + 'A');
 end;
 
+{ Move the ANSI cursor to a column. }
 procedure AnsiGotoX(X: Byte);
 var
-  Current: Byte;
+  Current: Byte;  { Saved cursor column }
 begin
   if Graphics = 0 then Exit;
   Current := WhereX;
@@ -443,9 +457,10 @@ begin
   else if X < Current then Prompt(#27'[' + strI2S(Current - X) + 'D');
 end;
 
+{ Pause output until the caller responds. }
 procedure PauseForKey;
 var
-  Attr: Byte;
+  Attr: Byte;  { Text attribute }
 begin
   if not LocalMode then Com^.PurgeInput;
   Attr := TextAttr;
@@ -455,9 +470,10 @@ begin
   WriteLine('');
 end;
 
+{ Ask whether output should continue. }
 function MorePrompt: Char;
 var
-  Attr: Byte;
+  Attr: Byte;  { Text attribute }
 begin
   Attr := TextAttr;
   WritePrompt(GetPrompt(132));
@@ -467,10 +483,11 @@ begin
   PausePosition := 1;
 end;
 
+{ Refresh the local status line. }
 procedure UpdateStatusLine(Mode: Byte; S: String);
 var
-  Ch: Char;
-  Flags: String[26];
+  Ch: Char;  { Input character }
+  Flags: String[26];  { Attribute flags }
   X, Y: Byte;
 begin
   X := WhereX;
@@ -563,6 +580,7 @@ begin
   GotoXY(X, Y);
 end;
 
+{ Identify the operating environment. }
 procedure DetectOS;
 assembler;
 asm
@@ -594,6 +612,7 @@ asm
 @@done:
 end;
 
+{ Yield processor time to the multitasker. }
 procedure GiveTimeSlice;
 assembler;
 asm
@@ -619,6 +638,7 @@ asm
 @@done:
 end;
 
+{ Check for DOS file sharing support. }
 function ShareInstalled: Boolean;
 assembler;
 asm
@@ -627,6 +647,7 @@ asm
 end;
 
 {$F-}
+{ Wait for the requested clock ticks. }
 procedure WaitTicks;
 assembler;
 asm
@@ -640,6 +661,7 @@ asm
 end;
 {$F+}
 
+{ Delay for a millisecond interval. }
 procedure WaitMS(MS: Word);
 assembler;
 asm
@@ -733,25 +755,28 @@ asm
 @@done:
 end;
 
+{ Erase the preceding character. }
 procedure Backspace(Count: Byte; Erase: Boolean);
 var
   I: Byte;
-  Sequence: String[3];
+  Sequence: String[3];  { Terminal escape bytes }
 begin
   if Erase then Sequence := #8' '#8 else Sequence := #8;
   for I := 1 to Count do Prompt(Sequence);
 end;
 
+{ Emit one character. }
 procedure PutChar(Value: Char);
 begin
   if not LocalMode then Com^.SendChar(Value);
   AnsiWriteChar(Value);
 end;
 
+{ Display a prompt with color attributes. }
 procedure WriteColorPrompt(S: String);
 var
   I: Byte;
-  Code: String[2];
+  Code: String[2];  { Result code }
 begin
   if PadNextPrompt then begin
     PadNextPrompt := False;
@@ -794,6 +819,7 @@ begin
       PutChar(S[I]);
 end;
 
+{ Write a prompt without advancing the line. }
 procedure Prompt(S: String);
 var
   I: Byte;
@@ -809,15 +835,17 @@ begin
   for I := 1 to Length(S) do PutChar(S[I]);
 end;
 
+{ Write a line to the terminal. }
 procedure WriteLine(S: String);
 begin
   Prompt(S + #13#10);
   Inc(PausePosition);
 end;
 
+{ Interpret a prompt control code. }
 function WritePromptCode(Code: PromptCode): Boolean;
 var
-  Index: Byte;
+  Index: Byte;  { Current entry number }
 begin
   WritePromptCode := True;
   if not (AllowMCI and
@@ -993,13 +1021,14 @@ begin
     WritePromptCode := False;
 end;
 
+{ Output a translated prompt. }
 procedure WritePrompt(S: String);
 label NextChar;
 var
   I: Byte;
-  Dir: DirStr;
-  Name: NameStr;
-  Ext: ExtStr;
+  Dir: DirStr;  { Directory path }
+  Name: NameStr;  { Display name }
+  Ext: ExtStr;  { File extension }
 begin
   for I := 1 to Length(S) do begin
     if (S[I] = '|') and (I < Length(S) - 1) then begin
@@ -1060,20 +1089,23 @@ begin
   end;
 end;
 
+{ Expand MCI codes during output. }
 procedure WriteMCI(S: String);
 begin
   WritePrompt(S + #13#10);
   Inc(PausePosition);
 end;
 
+{ Erase to the end of the ANSI line. }
 procedure AnsiClrEOL;
 begin
   Prompt(#27'[K');
 end;
 
+{ Select an ANSI text attribute. }
 function AnsiColor(Code: Byte): AnsiSequence;
 var
-  Sequence: String;
+  Sequence: String;  { Terminal escape bytes }
 begin
   Sequence := '';
   AnsiColor := '';
@@ -1121,6 +1153,7 @@ begin
   AnsiColor := Sequence;
 end;
 
+{ Apply a terminal color. }
 procedure WriteColor(Attr: Byte);
 begin
   if Graphics = 0 then Exit;
@@ -1129,6 +1162,7 @@ begin
     Prompt(AnsiColor(((Attr shr 4) and 7) + 16));
 end;
 
+{ Move the ANSI cursor to a screen position. }
 procedure AnsiGotoXY(X, Y: Byte);
 begin
   if Graphics = 0 then Exit;
@@ -1137,16 +1171,18 @@ begin
   Prompt(#27'[' + strI2S(Y) + ';' + strI2S(X) + 'H');
 end;
 
+{ Clear the display. }
 procedure ClearScreen;
 begin
   PutChar(#12);
   PausePosition := 1;
 end;
 
+{ Parse a FidoNet address. }
 function strStr2Addr(S: String; var Addr: EchoAddrRec): Boolean;
 var
   A, B, C: Byte;
-  Point: Boolean;
+  Point: Boolean;  { FidoNet point number }
 begin
   strStr2Addr := False;
   Point := True;
@@ -1166,6 +1202,7 @@ begin
   strStr2Addr := True;
 end;
 
+{ Format a FidoNet address. }
 function strAddr2Str(Addr: EchoAddrRec): String;
 var
   Temp: String[20];
@@ -1176,30 +1213,34 @@ begin
   strAddr2Str := Temp;
 end;
 
+{ Format a Boolean as yes or no. }
 function YesNo(Value: Boolean): String;
 begin
   if Value then YesNo := 'Yes' else YesNo := 'No';
 end;
 
+{ Format a switch as on or off. }
 function OnOff(Value: Boolean): String;
 begin
   if Value then OnOff := 'On' else OnOff := 'Off';
 end;
 
+{ Display a screen file. }
 procedure ShowScreen(Name: String);
 label Finished, NextChar, IncludeScreen;
 var
-  Buffer: array[1..1024] of Char;
-  ScreenFile: File;
-  Ext: String[4];
-  Code: String[2];
-  BufSize: Word;
-  SavedPause: Boolean;
-  IncludeName: String;
-  BufPos: Word;
-  Ch: Char;
-  Done: Boolean;
+  Buffer: array[1..1024] of Char;  { I/O buffer }
+  ScreenFile: File;  { Working binary file }
+  Ext: String[4];  { File extension }
+  Code: String[2];  { Result code }
+  BufSize: Word;  { Buffer capacity }
+  SavedPause: Boolean;  { Saved pause }
+  IncludeName: String;  { Include the caller name }
+  BufPos: Word;  { Offset within buffer }
+  Ch: Char;  { Input character }
+  Done: Boolean;  { Loop exit flag }
 
+  { Read the next character. }
   function GetChar: Char;
   begin
     if BufPos = BufSize then begin
@@ -1309,16 +1350,17 @@ Finished:
   Close(ScreenFile);
 end;
 
+{ Handle a local operator command. }
 procedure ProcessSysopCommand(Ch: Char);
 type
   ConfigMacroView = packed record
-    BeforeMacros: array[1..$42C] of Byte;
-    Macros: array[1..4] of String[80];
-    AfterMacros: array[1..$4B] of Byte;
+    BeforeMacros: array[1..$42C] of Byte;  { +0x00 Text surrounding macro expansion }
+    Macros: array[1..4] of String[80];  { Embedded macro codes }
+    AfterMacros: array[1..$4B] of Byte;  { Text surrounding macro expansion }
   end;
 var
-  Level: Integer;
-  SavedLocal: Boolean;
+  Level: Integer;  { Nesting depth }
+  SavedLocal: Boolean;  { Saved LocalMode }
   X, Y: Byte;
 begin
   case Ch of
@@ -1392,10 +1434,11 @@ begin
   end;
 end;
 
+{ Read a key during a call. }
 function ReadSessionKey: Char;
 var
-  Ch: Char;
-  Remaining: Integer;
+  Ch: Char;  { Input character }
+  Remaining: Integer;  { Result of TimeLeft }
 begin
   if MacroPending then
     if MacroPosition <= Length(MacroText) then begin
@@ -1490,9 +1533,10 @@ begin
   ReadSessionKey := Ch;
 end;
 
+{ Read a local or remote key. }
 function BBSReadKey: Char;
 var
-  Ch: Char;
+  Ch: Char;  { Input character }
 begin
   SessionTimeout := TimerSeconds;
   repeat
@@ -1507,11 +1551,12 @@ begin
   BBSReadKey := Ch;
 end;
 
+{ Choose yes or no with the highlight bar. }
 function LightbarYesNo(S: String; Initial: Boolean): Boolean;
 var
-  Ch: Char;
+  Ch: Char;  { Input character }
   X: Byte;
-  SavedArrow: Boolean;
+  SavedArrow: Boolean;  { Saved AllowArrow }
 begin
   WritePrompt(S);
   SavedArrow := AllowArrow;
@@ -1543,6 +1588,7 @@ begin
   LightbarYesNo := Initial;
 end;
 
+{ Read a confirmation response. }
 function ReadYesNo(S: String; Initial: Boolean): Boolean;
 begin
   if Language.LightbarYN and (Graphics = 1) then
@@ -1558,10 +1604,11 @@ begin
   end;
 end;
 
+{ Request password input. }
 function AskPassword(S: String; Tries: Byte; Password: PasswordText): Boolean;
 var
-  Attempts: Byte;
-  Entered: String[15];
+  Attempts: Byte;  { Attempts so far }
+  Entered: String[15];  { Result of ReadInput }
 begin
   AskPassword := True;
   if Password = '' then Exit;
@@ -1583,9 +1630,10 @@ begin
   AskPassword := False;
 end;
 
+{ Read an allowed selection. }
 function ReadChoice(S: String; Echo: Boolean): Char;
 var
-  Ch: Char;
+  Ch: Char;  { Input character }
 begin
   repeat
     Ch := UpCase(BBSReadKey);
@@ -1594,21 +1642,24 @@ begin
   ReadChoice := Ch;
 end;
 
+{ Collect input with editing and echo. }
 function ReadInput(Field, MaxLen, Mode: Byte; S: String): String;
 label EnterPressed;
 var
-  FillChar, Ch: Char;
-  Value: String;
-  TextPos: Integer;
-  StartX: Byte;
-  ScrollPos, CursorPos: Integer;
+  FillChar, Ch: Char;  { Fill char character, Input character }
+  Value: String;  { Stored setting }
+  TextPos: Integer;  { Offset into displayed text }
+  StartX: Byte;  { Initial column }
+  ScrollPos, CursorPos: Integer;  { First visible character, Insertion point }
 
+  { Echo input to the display. }
   procedure Echo(S: String);
   begin
     if Mode = 6 then Prompt(strRep(Language.EchoChar, Length(S)))
     else Prompt(S);
   end;
 
+  { Repaint the current display. }
   procedure Redraw;
   begin
     AnsiGotoX(StartX);
@@ -1616,6 +1667,7 @@ var
     AnsiGotoX(StartX + CursorPos - 1);
   end;
 
+  { Refresh text after the cursor. }
   procedure RedrawTail;
   begin
     Echo(strPadR(Copy(Value, TextPos, Field - CursorPos + 1),
@@ -1623,6 +1675,7 @@ var
     AnsiGotoX(StartX + CursorPos - 1);
   end;
 
+  { Shift the visible field right. }
   procedure ScrollRight;
   begin
     Inc(ScrollPos, Field div 2);
@@ -1632,6 +1685,7 @@ var
     Redraw;
   end;
 
+  { Shift the visible field left. }
   procedure ScrollLeft;
   begin
     Dec(ScrollPos, Field div 2);
@@ -1640,6 +1694,7 @@ var
     Redraw;
   end;
 
+  { Insert a typed character. }
   procedure AddChar(Ch: Char);
   begin
     if CursorPos > Field then ScrollRight;
@@ -1790,12 +1845,14 @@ EnterPressed:
   ReadInput := Value;
 end;
 
+{ Edit the input buffer. }
 function EditInput(X, Y, MaxLen, Width, Mode: Byte; S: String): String;
 begin
   if Graphics = 0 then WritePrompt('|CR: ') else AnsiGotoXY(X, Y);
   EditInput := ReadInput(MaxLen, Width, Mode, S);
 end;
 
+{ Check whether the file exists. }
 function FileExist(const Name: String): Boolean;
 assembler;
 asm
@@ -1815,11 +1872,12 @@ asm
   pop ds
 end;
 
+{ Copy a file to a new path. }
 function FileCopy(SourceName, DestName: String): Boolean;
 var
-  SourceFile, DestFile: File;
-  BytesRead, BytesWritten: Word;
-  Buffer: array[1..4096] of Byte;
+  SourceFile, DestFile: File;  { Stream for SourceName, Stream for DestName }
+  BytesRead, BytesWritten: Word;  { Input byte count, Block transfer data }
+  Buffer: array[1..4096] of Byte;  { I/O buffer }
 begin
   FileCopy := False;
   Assign(SourceFile, SourceName);
@@ -1841,9 +1899,10 @@ begin
   if BytesRead = BytesWritten then FileCopy := True;
 end;
 
+{ Remove a file from disk. }
 function FileErase(Name: String): Boolean;
 var
-  F: File;
+  F: File;  { Stream for Name }
 begin
   Assign(F, Name);
   SetFAttr(F, Archive);
@@ -1853,9 +1912,10 @@ begin
   FileErase := IOResult = 0;
 end;
 
+{ Clean the working directory. }
 procedure DirClean(Path: DirectoryPath);
 var
-  Entry: SearchRec;
+  Entry: SearchRec;  { DOS directory search result }
 begin
   FindFirst(Path + '*.*', Archive, Entry);
   while DosError = 0 do begin
@@ -1864,10 +1924,11 @@ begin
   end;
 end;
 
+{ Check that the directory exists. }
 function DirExists(Dir: DirectoryPath): Boolean;
 var
-  F: File;
-  Attr: Word;
+  F: File;  { Stream for Dir }
+  Attr: Word;  { Display or file attributes }
 begin
   while Dir[Length(Dir)] = '\' do Dec(Dir[0]);
   Dir := Dir + '\.';
@@ -1876,6 +1937,7 @@ begin
   DirExists := (Attr and Directory) = Directory;
 end;
 
+{ Normalize the trailing path separator. }
 function DirSlash(S: String): String;
 begin
   while S[Length(S)] = '\' do Dec(S[0]);
@@ -1888,6 +1950,7 @@ begin
   DirSlash := S + '\';
 end;
 
+{ Wrap text at the line width. }
 procedure WrapLine(var Current, Next);
 var
   I: Byte;
@@ -1902,11 +1965,12 @@ begin
     end;
 end;
 
+{ Read the current DOS date. }
 function CurDateDos: LongInt;
 var
-  DT: DateTime;
+  DT: DateTime;  { Date and time stamp }
   Unused: Word;
-  Stamp: LongInt;
+  Stamp: LongInt;  { Argument to PackTime }
 begin
   GetTime(DT.Hour, DT.Min, DT.Sec, Unused);
   GetDate(DT.Year, DT.Month, DT.Day, Unused);
@@ -1914,11 +1978,12 @@ begin
   CurDateDos := Stamp;
 end;
 
+{ Run a command through the DOS shell. }
 function ShellDOS(Cmd: String): Integer;
 var
-  ExitCode: Integer;
-  Args: String;
-  Image: ^ScreenImage;
+  ExitCode: Integer;  { Result of Spawn }
+  Args: String;  { Argument to Spawn }
+  Image: ^ScreenImage;  { Argument to SaveScreen }
 begin
   if UserNumber <> -1 then begin
     Reset(UserFile);
@@ -1959,22 +2024,24 @@ begin
   ShellDOS := ExitCode;
 end;
 
+{ Evaluate the access condition for this caller. }
 function CheckACS(S: PasswordText): Boolean;
 var
   Test: Char;
-  Argument: String[20];
-  Pending: Boolean;
-  Expr: String[22];
-  NewTest: Boolean;
-  I, OpenPos, ClosePos: Byte;
-  LeftValue, RightValue: Char;
-  Group: String[22];
+  Argument: String[20];  { Expression operand }
+  Pending: Boolean;  { Unprocessed input }
+  Expr: String[22];  { Access expression }
+  NewTest: Boolean;  { New test flag }
+  I, OpenPos, ClosePos: Byte;  { Parenthesis positions }
+  LeftValue, RightValue: Char;  { Comparison operands }
+  Group: String[22];  { Group text }
   Scratch: String[22]; { Reserved slot in the original stack frame. }
 
+  { Test one access condition. }
   procedure EvaluateTest;
   label Done;
   var
-    Passed: Boolean;
+    Passed: Boolean;  { Condition satisfied }
   begin
     Passed := False;
     case Test of
@@ -2069,14 +2136,16 @@ begin
   CheckACS := Pos('%', Expr) = 0;
 end;
 
+{ Read the timer in seconds. }
 function TimerSeconds: LongInt;
 var
-  Hour, Minute, Second, Hundredth: Word;
+  Hour, Minute, Second, Hundredth: Word;  { Clock fields }
 begin
   GetTime(Hour, Minute, Second, Hundredth);
   TimerSeconds := Hour * 3600 + Minute * 60 + Second;
 end;
 
+{ Read the timer in minutes. }
 function TimerMinutes: Integer;
 assembler;
 asm
@@ -2090,6 +2159,7 @@ asm
   add ax, cx
 end;
 
+{ Adjust the session time allowance. }
 procedure SetTimeLeft(Mins: Integer);
 begin
   SessionStartMinute := TimerMinutes;
@@ -2097,6 +2167,7 @@ begin
   TimeLimitActive := True;
 end;
 
+{ Compute elapsed call minutes. }
 function SessionMinutes: Integer;
 begin
   if TimerMinutes < SessionStartMinute then begin
@@ -2105,6 +2176,7 @@ begin
   end;
   SessionMinutes := TimerMinutes - SessionStartMinute;
 end;
+{ Return the caller's remaining time. }
 function TimeLeft: Integer;
 begin
   if not TimeLimitActive then TimeLeft := 0
@@ -2117,6 +2189,7 @@ begin
   end;
 end;
 
+{ Compute minutes until a target time. }
 function MinutesUntil(Time: Integer): Integer;
 begin
   if TimerMinutes < Time then

@@ -1,3 +1,4 @@
+{ Random file access and DOS record locking. }
 unit MFileIO;
 
 {$F+,G+,S-,I+,B-,R-}
@@ -9,7 +10,7 @@ const
   ioLockWait: Word = 100;
 
 var
-  ioCode: Word;
+  ioCode: Word;  { Last file operation status }
 
 function ioReset(var F: File; RecSize: Word): Boolean;
 function ioBlockRead(var F: File; var Rec; Count: Word; var ReadCount: Word): Boolean;
@@ -31,9 +32,10 @@ implementation
 
 uses Dos, Crt, MCommon;
 
+{ Open an existing file with I/O checking. }
 function ioReset(var F: File; RecSize: Word): Boolean;
 var
-  Retries, Code: Word;
+  Retries, Code: Word;  { Attempt count, Result code }
 begin
   Retries := ioRetries;
   Code := 5;
@@ -46,9 +48,10 @@ begin
   ioReset := Code = 0;
 end;
 
+{ Read a block and track the transfer count. }
 function ioBlockRead(var F: File; var Rec; Count: Word; var ReadCount: Word): Boolean;
 var
-  Retries, Code: Word;
+  Retries, Code: Word;  { Attempt count, Result code }
 begin
   Retries := ioRetries;
   Code := 5;
@@ -61,9 +64,10 @@ begin
   ioBlockRead := Code = 0;
 end;
 
+{ Write a block and track the transfer count. }
 function ioBlockWrite(var F: File; var Rec; Count: Word): Boolean;
 var
-  Retries, Code: Word;
+  Retries, Code: Word;  { Attempt count, Result code }
 begin
   Retries := ioRetries;
   Code := 5;
@@ -76,9 +80,10 @@ begin
   ioBlockWrite := Code = 0;
 end;
 
+{ Lock a byte range for exclusive access. }
 function LockFileRegion(var F: File; Start, Count: LongInt): Word;
 var
-  Retries, Code: Word;
+  Retries, Code: Word;  { Attempt count, Result code }
 begin
   Retries := ioRetries;
   Code := 33;
@@ -91,10 +96,11 @@ begin
   LockFileRegion := Code;
 end;
 
+{ Issue the DOS region locking request. }
 function DosLockRegion(var F: File; Start, Count: LongInt): Word;
 var
-  Handle, StartHigh, StartLow, CountHigh, CountLow: Word;
-  Regs: Registers;
+  Handle, StartHigh, StartLow, CountHigh, CountLow: Word;  { Caller alias, Result of HighWord, Result of LowWord }
+  Regs: Registers;  { Interrupt register values }
 begin
   Handle := FileRec(F).Handle;
   StartHigh := HighWord(Start);
@@ -115,10 +121,11 @@ begin
   DosLockRegion := Handle;
 end;
 
+{ Release a locked byte range. }
 function UnlockFileRegion(var F: File; Start, Count: LongInt): Word;
 var
-  Handle, StartHigh, StartLow, CountHigh, CountLow: Word;
-  Regs: Registers;
+  Handle, StartHigh, StartLow, CountHigh, CountLow: Word;  { Caller alias, Result of HighWord, Result of LowWord }
+  Regs: Registers;  { Interrupt register values }
 begin
   Handle := FileRec(F).Handle;
   StartHigh := HighWord(Start);
@@ -139,33 +146,38 @@ begin
   UnlockFileRegion := Handle;
 end;
 
+{ Extract the lower 16 bits. }
 function LowWord(Value: LongInt): Word;
 begin
   LowWord := Value and $FFFF;
 end;
 
+{ Extract the upper 16 bits. }
 function HighWord(Value: LongInt): Word;
 begin
   HighWord := Value shr 16;
 end;
 
+{ Determine the file size. }
 function FileLength(Name: String): LongInt;
 var
-  Info: SearchRec;
+  Info: SearchRec;  { Entry details }
 begin
   FindFirst(Name, AnyFile, Info);
   if DosError = 0 then FileLength := Info.Size else FileLength := -1;
 end;
 
+{ Read from the current position. }
 function ReadFile(Name: String; var Rec; Count: Word): Word;
 begin
   ReadFile := ReadFileAt(Name, Rec, Count, 0);
 end;
 
+{ Read at a specified offset. }
 function ReadFileAt(Name: String; var Rec; Count: Word; Position: LongInt): Word;
 var
-  F: File;
-  Code, ReadCount: Word;
+  F: File;  { Stream for Name }
+  Code, ReadCount: Word;  { Result code, Argument to ioBlockRead }
 begin
   Code := 0;
   if not FileExist(Name) then Code := 8888;
@@ -186,15 +198,17 @@ begin
   ReadFileAt := Code;
 end;
 
+{ Write at the current position. }
 function WriteFile(Name: String; var Rec; Count: Word): Word;
 begin
   WriteFile := WriteFileAt(Name, Rec, Count, 0);
 end;
 
+{ Write at a specified offset. }
 function WriteFileAt(Name: String; var Rec; Count: Word; Position: LongInt): Word;
 var
-  F: File;
-  Code: Word;
+  F: File;  { Stream for Name }
+  Code: Word;  { Result code }
 begin
   Code := 0;
 
@@ -221,13 +235,14 @@ begin
   WriteFileAt := Code;
 end;
 
+{ Grow the file to the requested length. }
 function ExtendFile(Name: String; NewSize: LongInt): Word;
 const
   BufferSize = 8000;
 var
-  F: File;
-  Code: Word;
-  Buffer: Pointer;
+  F: File;  { Stream for Name }
+  Code: Word;  { Result code }
+  Buffer: Pointer;  { I/O buffer }
 begin
   Code := 0;
   GetMem(Buffer, BufferSize);
@@ -263,10 +278,11 @@ begin
   ExtendFile := Code;
 end;
 
+{ Choose a temporary file name. }
 function TempFileName(Path: String): String;
 var
-  PathOfs, PathSeg, Handle, Status: Word;
-  Work: String;
+  PathOfs, PathSeg, Handle, Status: Word;  { Address of DOS path string, Caller alias, Account state }
+  Work: String;  { Result of Path }
 begin
   PathSeg := Seg(Work[1]);
   PathOfs := Ofs(Work[1]);

@@ -1,3 +1,4 @@
+{ File area configuration. }
 unit CFGFILE;
 
 {$A+,F+,G+,S-,I-,B-,R-,O+}
@@ -10,9 +11,10 @@ implementation
 
 uses MCommon, MStrings;
 
+{ Edit file areas. }
 procedure Configuration_FileBaseEditor;
 var
-  Pick, Dest: Integer;
+  Pick, Dest: Integer;  { Menu selection, Destination address }
 begin
   SetEditorStatus('*FBASE EDITOR*');
   Reset(FBaseFile);

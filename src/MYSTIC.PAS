@@ -1,3 +1,4 @@
+{ BBS startup and session control. }
 program Mystic;
 
 { Mystic BBS v1.05 main program: start-up checks, command line and the
@@ -43,12 +44,13 @@ uses
 {$O CFGVOTE}
 
 var
-  ExitSave: Pointer;
-  ParamIdx: Byte;
-  Param: String;
-  ParamPad: Word;
+  ExitSave: Pointer;  { Previous exit handler }
+  ParamIdx: Byte;  { Command line argument index }
+  Param: String;  { Command line option }
+  ParamPad: Word;  { Argument padding }
 
 {$I-}
+{ Release resources on exit. }
 procedure ExitHandle;
 begin
   ExitProc := ExitSave;
@@ -99,6 +101,7 @@ begin
   Halt(ExitCode);
 end;
 
+{ Check the startup directory. }
 procedure CheckDIR(Dir: String);
 begin
   if not DirExists(Dir) then begin
@@ -110,9 +113,10 @@ begin
 end;
 {$I+}
 
+{ Initialize BBS services. }
 procedure InitSystem;
 var
-  Count: Byte;
+  Count: Byte;  { Number of entries }
   Str: String;
 begin
   {$I-}

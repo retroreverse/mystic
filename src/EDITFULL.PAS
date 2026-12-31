@@ -1,3 +1,4 @@
+{ Full-screen message editing and quotation. }
 unit EditFull;
 
 {$A+,F+,G+,S-,I+,B-,R-,O+}
@@ -11,6 +12,7 @@ implementation
 uses MStrings, MCommon, BBSGen, BBSFile;
 
 {$I-}
+{ Output a line of text. }
 procedure Print(S: String);
 var
   A: Byte;
@@ -22,23 +24,26 @@ begin
 end;
 {$I+}
 
+{ Output a line of text. }
 procedure PrintLn(S: String);
 begin
   Print(S + #13#10);
 end;
 
+{ Edit message text in full-screen mode. }
 function AnsiEditor(var Lines: Byte; WrapPos, MaxLines: Byte; TEdit, Forced: Boolean): Boolean;
 var
-  Done: Boolean;
-  Save: Boolean;
-  Ch: Char;
-  WinText: Byte;
-  CurX: Byte;
-  CurY: Byte;
-  CurLine: Byte;
-  TotalLine: Byte;
+  Done: Boolean;  { Loop exit flag }
+  Save: Boolean;  { Keep changes }
+  Ch: Char;  { Input character }
+  WinText: Byte;  { Text window height }
+  CurX: Byte;  { Cursor position }
+  CurY: Byte;  { Cursor position }
+  CurLine: Byte;  { Active line number }
+  TotalLine: Byte;  { Line count }
   A: Byte;
 
+  { Synchronize cursor and text position. }
   procedure UpdatePosition;
   begin
     if CurLine > TotalLine then TotalLine := CurLine;
@@ -46,6 +51,7 @@ var
     AnsiGotoXY(CurX, CurY);
   end;
 
+  { Redraw the changed text region. }
   procedure TextRefreshPart;
   var
     A, B: Byte;
@@ -63,6 +69,7 @@ var
     UpdatePosition;
   end;
 
+  { Redraw the entire text buffer. }
   procedure TextRefreshFull;
   var
     A, B: Integer;
@@ -83,6 +90,7 @@ var
     UpdatePosition;
   end;
 
+  { Insert a blank line. }
   procedure InsertLine(Num: Byte);
   var
     A: Byte;
@@ -93,14 +101,15 @@ var
     MessageState.Lines[Num] := '';
   end;
 
+  { Reflow text to the editor width. }
   procedure TextReformat;
   var
-    OldStr: String;
-    NewStr: String;
-    Line: Byte;
+    OldStr: String;  { Saved NewStr }
+    NewStr: String;  { Replacement text }
+    Line: Byte;  { Current line }
     A: Byte;
-    NewY: Byte;
-    NewLine: Byte;
+    NewY: Byte;  { Result of CurY }
+    NewLine: Byte;  { Result of CurLine }
   begin
     if TotalLine = MaxLines then Exit;
     Line := CurLine;
@@ -162,6 +171,7 @@ var
     if CurY > WinEnd then TextRefreshFull else UpdatePosition;
   end;
 
+  { Start a new line at the cursor. }
   procedure KeyEnter;
   begin
     if TotalLine = MaxLines then Exit;
@@ -178,6 +188,7 @@ var
     UpdatePosition;
   end;
 
+  { Move to the next line. }
   procedure KeyDownArrow;
   begin
     if CurLine = TotalLine then Exit;
@@ -190,6 +201,7 @@ var
     end;
   end;
 
+  { Move to the preceding line. }
   procedure KeyUpArrow(MoveToEOL: Boolean);
   begin
     if CurLine > 1 then begin
@@ -207,9 +219,10 @@ var
     end;
   end;
 
+  { Remove the current line. }
   procedure DeleteLine(Num: Byte);
   var
-    Count: Byte;
+    Count: Byte;  { Number of entries }
   begin
     for Count := Num to TotalLine - 1 do
       MessageState.Lines[Count] := MessageState.Lines[Count + 1];
@@ -217,9 +230,10 @@ var
     Dec(TotalLine);
   end;
 
+  { Erase to the left of the cursor. }
   procedure KeyBackspace;
   var
-    Count: Byte;
+    Count: Byte;  { Number of entries }
   begin
     if CurX > 1 then begin
       Backspace(1, True);
@@ -257,6 +271,7 @@ var
     end;
   end;
 
+  { Move one column left. }
   procedure KeyLeftArrow;
   begin
     if CurX > 1 then begin
@@ -266,6 +281,7 @@ var
       KeyUpArrow(True);
   end;
 
+  { Move one column right. }
   procedure KeyRightArrow;
   begin
     if CurX < Length(MessageState.Lines[CurLine]) + 1 then begin
@@ -275,6 +291,7 @@ var
       KeyDownArrow;
   end;
 
+  { Insert a typed character. }
   procedure AddChar(Ch: Char);
   begin
     if InsertMode then begin
@@ -289,6 +306,7 @@ var
     UpdatePosition;
   end;
 
+  { Switch between insert and overwrite. }
   procedure ToggleInsert(Toggle: Boolean);
   begin
     if Toggle then InsertMode := not InsertMode;
@@ -299,6 +317,7 @@ var
     WriteColor(WinText);
   end;
 
+  { Repaint the current display. }
   procedure FullReDraw;
   begin
     if TEdit then ShowScreen('ANSITEXT') else ShowScreen('ANSIEDIT');
@@ -309,15 +328,17 @@ var
     TextRefreshFull;
   end;
 
+  { Show text available for quotation. }
   procedure QuoteWindow;
   var
-    QText: array[1..200] of String[80];
-    InFile: Text;
-    QuoteLines: Byte;
-    QuoteCurLine: Byte;
-    QuoteTopPage: Byte;
-    NoMore: Boolean;
+    QText: array[1..200] of String[80];  { Text selected for quotation }
+    InFile: Text;  { Working text stream }
+    QuoteLines: Byte;  { Number of quoted lines }
+    QuoteCurLine: Byte;  { Current quote line }
+    QuoteTopPage: Byte;  { First visible quote line }
+    NoMore: Boolean;  { End of available entries }
 
+    { Refresh the editor status bar. }
     procedure UpdateBar(On: Boolean);
     begin
       AnsiGotoXY(1, QuoteCurLine + ScreenInfo[2].Y);
@@ -328,9 +349,10 @@ var
       Print(strPadR(QText[QuoteTopPage + QuoteCurLine], 79, ' '));
     end;
 
+    { Refresh the editing window. }
     procedure UpdateWindow;
     var
-      Count: Byte;
+      Count: Byte;  { Number of entries }
     begin
       AnsiGotoXY(1, ScreenInfo[2].Y);
       WriteColor(ScreenInfo[2].Attr);
@@ -343,9 +365,9 @@ var
     end;
 
   var
-    Scroll: Byte;
+    Scroll: Byte;  { Result of CurLine }
     Temp1: Byte;
-    Ch: Char;
+    Ch: Char;  { Input character }
   begin
     Assign(InFile, TempPath + 'MSGTMP');
     {$I-} Reset(InFile); {$I+}
@@ -455,9 +477,10 @@ var
     if CurLine < 200 then Inc(CurLine);
   end;
 
+  { Handle editor commands. }
   procedure Commands;
   var
-    Ch: Char;
+    Ch: Char;  { Input character }
     Str1: String;
     Str2: String;
   begin
@@ -494,6 +517,7 @@ var
     until Done;
   end;
 
+  { Scroll back one page. }
   procedure KeyPageUp;
   begin
     if CurLine > 1 then begin
@@ -505,6 +529,7 @@ var
     end;
   end;
 
+  { Scroll forward one page. }
   procedure KeyPageDown;
   begin
     if CurLine < TotalLine then begin

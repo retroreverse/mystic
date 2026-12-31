@@ -1,3 +1,4 @@
+{ Menu command configuration. }
 unit CFGMENU;
 
 {$A+,F+,G+,S-,I-,B-,R-,O+}
@@ -10,13 +11,15 @@ implementation
 
 uses Dos, MCommon, MStrings, Records, BBSMenu, BBSUser;
 
+{ Edit menu commands. }
 procedure Menu_Editor;
 var
-  OldMenu: String[8];
-  OldLang: LanguageRec;
-  Dir: SearchRec;
-  Count: Byte;
+  OldMenu: String[8];  { Saved menu }
+  OldLang: LanguageRec;  { Saved lang }
+  Dir: SearchRec;  { Directory path }
+  Count: Byte;  { Number of entries }
 
+  { Edit menu commands. }
   procedure EditMenu;
   var
     A, B: Byte;

@@ -1,3 +1,4 @@
+{ Scheduled event configuration. }
 unit CFGEVENT;
 
 {$A+,F+,G+,S-,I-,B-,R-,O+}
@@ -10,9 +11,10 @@ implementation
 
 uses MCommon, MStrings;
 
+{ Edit scheduled events. }
 procedure Configuration_EventEditor;
 var
-  Pick, Minute: Integer;
+  Pick, Minute: Integer;  { Menu selection, Clock fields }
 begin
   SetEditorStatus('*EVENT EDITOR*');
   Assign(EventFile, Config.DataPath + 'EVENTS.DAT');

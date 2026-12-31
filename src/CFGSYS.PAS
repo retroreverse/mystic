@@ -1,3 +1,4 @@
+{ System configuration menu. }
 unit CFGSYS;
 
 {$F+,G+,S-,I-,B-,O+}
@@ -10,10 +11,11 @@ implementation
 
 uses Records, MCommon, MStrings, CFGLang;
 
+{ Edit system settings. }
 procedure Configuration_MainMenu;
 var
-  Unused, Index, Minutes: Integer;
-  Choice: String[2];
+  Unused, Index, Minutes: Integer;  { Current entry number, Result of Config.ChatStart }
+  Choice: String[2];  { Menu selection }
 begin
   SetEditorStatus('*SYSTEM CONFIG*');
   repeat

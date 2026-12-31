@@ -1,3 +1,4 @@
+{ Transfer protocol configuration. }
 unit CFGPROT;
 
 {$A+,F+,G+,S-,I-,B-,R-,O+}
@@ -10,9 +11,10 @@ implementation
 
 uses MCommon, MStrings;
 
+{ Edit transfer protocols. }
 procedure Configuration_ProtocolEditor;
 var
-  Pick: Integer;
+  Pick: Integer;  { Menu selection }
   Scratch: Integer; { Reserved local slot in the 1.05 stack frame. }
 begin
   SetEditorStatus('*PROT EDITOR*');

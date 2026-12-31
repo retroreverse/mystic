@@ -1,3 +1,4 @@
+{ Door drop files and external program launch. }
 unit BBSDOORS;
 
 {$A+,F+,G+,S-,I-,B-,R-,O+}
@@ -10,9 +11,10 @@ implementation
 
 uses MCommon, MStrings, Records;
 
+{ Write the DORINFO drop file. }
 procedure Write_DORINFO;
 var
-  tFile: Text;
+  tFile: Text;  { Archive data stream }
   A: Byte;
 begin
   Assign(tFile, TempPath + 'DORINFO1.DEF');
@@ -58,9 +60,10 @@ begin
   Close(tFile);
 end;
 
+{ Write the CHAIN.TXT drop file. }
 procedure Write_CHAINTXT;
 var
-  tFile: Text;
+  tFile: Text;  { Archive data stream }
 begin
   Assign(tFile, TempPath + 'CHAIN.TXT');
   Rewrite(tFile);
@@ -103,9 +106,10 @@ begin
   Close(tFile);
 end;
 
+{ Write the DOOR.SYS drop file. }
 procedure Write_DOORSYS;
 var
-  tFile: Text;
+  tFile: Text;  { Archive data stream }
 begin
   Assign(tFile, TempPath + 'DOOR.SYS');
   Rewrite(tFile);
@@ -172,6 +176,7 @@ begin
   Close(tFile);
 end;
 
+{ Prepare the caller's session and run a door. }
 procedure ExecuteDoor(Format: Byte; Cmd: String);
 { Format: 1 = DORINFO1.DEF, 2 = DOOR.SYS, 3 = CHAIN.TXT }
 var

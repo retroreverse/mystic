@@ -1,3 +1,4 @@
+{ Modem control and the waiting-for-call screen. }
 unit BBS_WFC;
 
 {$A+,F+,G+,S-,I+,B-,R-,O+}
@@ -16,12 +17,13 @@ uses Crt, MStrings, MCommon, Records, Fossil, CfgArc, CfgEvent, CfgFile, CfgGrou
 type
   String80 = String[80];
 
+{ Paint node activity on the console. }
 procedure DrawNodes;
 var
-  Count: Byte;
-  Chat: ChatRec;
-  Active: Boolean;
-  EventStr: String[10];
+  Count: Byte;  { Number of entries }
+  Chat: ChatRec;  { Chat session data }
+  Active: Boolean;  { Enabled flag }
+  EventStr: String[10];  { Result of strI2S }
 begin
   if NextEvent.Active then
     EventStr := strI2S(MinutesUntil(NextEvent.ExecTime)) + 'm'
@@ -53,9 +55,10 @@ end;
 
 procedure SendModem(S: String); forward;
 
+{ Disconnect the modem. }
 procedure HangUp;
 var
-  Count: Byte;
+  Count: Byte;  { Number of entries }
 begin
   if LocalMode or not Com^.Carrier then Exit;
   WriteLn('Hanging up modem...');
@@ -72,9 +75,10 @@ begin
   Com^.SetDTR(True);
 end;
 
+{ Send a command string to the modem. }
 procedure SendModem(S: String);
 var
-  Count: Byte;
+  Count: Byte;  { Number of entries }
 begin
   for Count := 1 to Length(S) do
     case S[Count] of
@@ -85,14 +89,16 @@ begin
     end;
 end;
 
+{ Refresh waiting-for-call status. }
 procedure WFCStatus(S: String80);
 begin
   WriteXY(1, 13, strPadC(' ' + S + ' ', 80, #176), 8);
 end;
 
+{ Send the modem initialization sequence. }
 procedure InitModem;
 var
-  Count: Byte;
+  Count: Byte;  { Number of entries }
   Str: String;
 begin
   for Count := 1 to 5 do begin
@@ -111,9 +117,10 @@ begin
   Halt(1);
 end;
 
+{ Take the modem off hook. }
 procedure ModemOffHook;
 var
-  Count: Byte;
+  Count: Byte;  { Number of entries }
   Str: String;
 begin
   for Count := 1 to 5 do begin
@@ -127,9 +134,10 @@ begin
   end;
 end;
 
+{ Draw the waiting-for-call display. }
 procedure DrawWFC;
 var
-  SavedLocal: Boolean;
+  SavedLocal: Boolean;  { Saved LocalMode }
 begin
   if WFCBlanked then Exit;
   Window(1, 1, 80, 25);
@@ -163,15 +171,16 @@ begin
     WFCStatus('Local Mode');
 end;
 
+{ Service the console while waiting for a call. }
 procedure WaitForCaller;
 var
-  Count: Byte;
+  Count: Byte;  { Number of entries }
   Str: String;
-  SavedLocal: Boolean;
-  Ch: Char;
-  LastMin: Integer;
-  IdleStart: Integer;
-  CurMin: Integer;
+  SavedLocal: Boolean;  { Saved LocalMode }
+  Ch: Char;  { Input character }
+  LastMin: Integer;  { Result of TimerMinutes }
+  IdleStart: Integer;  { Result of LastMin }
+  CurMin: Integer;  { Result of TimerMinutes }
 begin
   Str := '';
   WFCTopNode := 1;

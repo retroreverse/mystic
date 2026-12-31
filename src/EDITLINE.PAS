@@ -1,3 +1,4 @@
+{ Line-oriented message editing. }
 unit EditLine;
 
 {$A+,F+,G+,S-,I+,B-,R-,O+}
@@ -5,8 +6,8 @@ unit EditLine;
 interface
 
 var
-  CurLine: Byte;
-  Done, Save: Boolean;
+  CurLine: Byte;  { Active line number }
+  Done, Save: Boolean;  { Loop exit flag, Keep changes }
 
 procedure Quote;
 function LineEditor(var Lines: Byte; MaxLen, MaxLine: Byte; TEdit, Forced: Boolean): Boolean;
@@ -15,12 +16,13 @@ implementation
 
 uses MStrings, MCommon, EditFull, BBSFile;
 
+{ Select text to quote from the original message. }
 procedure Quote;
 var
-  InFile: Text;
-  Start, Finish, Lines: Byte;
+  InFile: Text;  { Input text stream }
+  Start, Finish, Lines: Byte;  { Result of strS2I, Display line count }
   Scratch: String; { Reserved local slot in the 1.05 stack frame. }
-  Quoted: array[1..200] of String[80];
+  Quoted: array[1..200] of String[80];  { Quotation inserted }
 begin
   Assign(InFile, 'TEMP' + strI2S(NodeNumber) + '\MSGTMP');
   {$I-}Reset(InFile);{$I+}
@@ -57,10 +59,12 @@ begin
   Close(InFile);
 end;
 
+{ Collect message text one line at a time. }
 function LineEditor(var Lines: Byte; MaxLen, MaxLine: Byte; TEdit, Forced: Boolean): Boolean;
+  { Handle editor commands. }
   procedure Commands;
   var
-    Ch: Char;
+    Ch: Char;  { Input character }
   begin
     Done := False;
     Save := False;
@@ -92,6 +96,7 @@ function LineEditor(var Lines: Byte; MaxLen, MaxLine: Byte; TEdit, Forced: Boole
     until Done;
   end;
 
+  { Repaint the current display. }
   procedure FullRedraw;
   var
     I: Byte;
@@ -107,9 +112,10 @@ function LineEditor(var Lines: Byte; MaxLen, MaxLine: Byte; TEdit, Forced: Boole
     end;
   end;
 
+  { Read the text to edit. }
   procedure GetText;
   var
-    Ch: Char;
+    Ch: Char;  { Input character }
     Scratch: Byte; { Reserved local slot in the 1.05 stack frame. }
   begin
     repeat

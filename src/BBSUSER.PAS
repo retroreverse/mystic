@@ -1,3 +1,4 @@
+{ Account creation and caller logon. }
 unit BBSUSER;
 
 { Logon, new-user application and the user-record field editors (overlay 18). }
@@ -38,9 +39,10 @@ uses MStrings, MCommon, Records, BBSGen, BBSMsg, BBSFile, BBSMenu, MPLExec;
 
 { Search the user file for a partial handle match and offer each hit. }
 {$I-}
+{ Look up a caller in the user file. }
 function SearchUser(var Str: String30; RealName: Boolean): Boolean;
 var
-  Found, First: Boolean;
+  Found, First: Boolean;  { Match located, Range boundary }
 begin
   Str := strUpper(Str);
   if Str = 'SYSOP' then Str := strUpper(Config.SysopName);
@@ -68,6 +70,7 @@ begin
 end;
 
 { Find a user by real name or handle; optionally make it the current record. }
+{ Look up a caller in the user file. }
 function FindUser(Str: String30; SetNum: Boolean): Boolean;
 begin
   FindUser := False;
@@ -88,9 +91,10 @@ end;
 {$I+}
 
 { Matrix login: ask for a handle and password when nobody is logged on. }
+{ Identify the caller at the login matrix. }
 function GetMatrixUser: Boolean;
 var
-  SaveNum: LongInt;
+  SaveNum: LongInt;  { Saved UserNumber }
 begin
   GetMatrixUser := False;
   if UserNumber <> -1 then begin
@@ -107,9 +111,10 @@ begin
   GetMatrixUser := True;
 end;
 
+{ Probe the terminal for ANSI support. }
 procedure DetectANSI;
 var
-  A, Wait: Byte;
+  A, Wait: Byte;  { Response timeout counter }
 begin
   WritePrompt(GetPrompt(258));
   if LocalMode then
@@ -131,12 +136,14 @@ begin
   WriteMCI(GetPrompt(259));
 end;
 
+{ Prompt for the graphics field. }
 procedure GetGraphics;
 begin
   WritePrompt(GetPrompt(154));
   Graphics := strS2I(ReadChoice('01', True));
 end;
 
+{ Prompt for the editor field. }
 procedure GetEditor(Edit: Boolean);
 begin
   if Edit then
@@ -146,9 +153,10 @@ begin
   CurrentUser.EditType := strS2I(ReadChoice('012', True));
 end;
 
+{ Check input against the prohibited names list. }
 function CheckTrashcan(S: String): Boolean;
 var
-  TF: Text;
+  TF: Text;  { Stream for Config.DataPath }
   Str: String[30];
 begin
   CheckTrashcan := False;
@@ -167,6 +175,7 @@ begin
   Close(TF);
 end;
 
+{ Prompt for the real name field. }
 procedure GetRealName(Edit: Boolean);
 var
   Str: String[30];
@@ -190,6 +199,7 @@ begin
   CurrentUser.RealName := Str;
 end;
 
+{ Prompt for the alias field. }
 procedure GetAlias(Edit: Boolean);
 var
   Str: String[30];
@@ -209,6 +219,7 @@ begin
   CurrentUser.Handle := Str;
 end;
 
+{ Prompt for the address field. }
 procedure GetAddress(Edit: Boolean);
 var
   Str: String[30];
@@ -224,6 +235,7 @@ begin
   CurrentUser.Address := Str;
 end;
 
+{ Prompt for the city state field. }
 procedure GetCityState(Edit: Boolean);
 var
   Str: String[25];
@@ -239,6 +251,7 @@ begin
   CurrentUser.City := Str;
 end;
 
+{ Prompt for the zip code field. }
 procedure GetZipCode(Edit: Boolean);
 var
   Str: String[9];
@@ -254,6 +267,7 @@ begin
   CurrentUser.ZipCode := Str;
 end;
 
+{ Prompt for the home phone field. }
 procedure GetHomePhone(Edit: Boolean);
 var
   Str: String[15];
@@ -272,6 +286,7 @@ begin
   CurrentUser.HomePhone := Str;
 end;
 
+{ Prompt for the data phone field. }
 procedure GetDataPhone(Edit: Boolean);
 var
   Str: String[15];
@@ -290,6 +305,7 @@ begin
   CurrentUser.DataPhone := Str;
 end;
 
+{ Prompt for the birth date field. }
 procedure GetBirthDate(Edit: Boolean);
 var
   Str: String[8];
@@ -305,6 +321,7 @@ begin
   CurrentUser.Birthday := DateStr2Julian(Str);
 end;
 
+{ Prompt for the gender field. }
 procedure GetGender(Edit: Boolean);
 begin
   if Edit then
@@ -314,6 +331,7 @@ begin
   CurrentUser.Gender := ReadChoice('MF', True);
 end;
 
+{ Prompt for the date format field. }
 procedure GetDateFormat(Edit: Boolean);
 begin
   if Edit then
@@ -323,6 +341,7 @@ begin
   CurrentUser.DateOrder := strS2I(ReadChoice('123', True));
 end;
 
+{ Prompt for the file list field. }
 procedure GetFileList(Edit: Boolean);
 begin
   if Edit then
@@ -332,6 +351,7 @@ begin
   CurrentUser.FileList := strS2I(ReadChoice('01', True));
 end;
 
+{ Prompt for the screen length field. }
 procedure GetScreenLength(Edit: Boolean);
 var
   A: Byte;
@@ -345,6 +365,7 @@ begin
   CurrentUser.ScreenLength := A;
 end;
 
+{ Prompt for the password field. }
 procedure GetPassword(Edit: Boolean);
 var
   Str1, Str2: String[15];
@@ -371,10 +392,11 @@ begin
 end;
 
 { List the languages usable in the current graphics mode and pick one. }
+{ Prompt for the language field. }
 procedure GetLanguage;
 var
-  Old: LanguageRec;
-  Total, Choice: Byte;
+  Old: LanguageRec;  { Saved Language }
+  Total, Choice: Byte;  { Running total, Menu selection }
 begin
   Total := 0;
   Old := Language;
@@ -408,9 +430,10 @@ begin
 end;
 
 { New user application. }
+{ Set up a new caller account. }
 procedure CreateNewUser;
 var
-  Ch: Char;
+  Ch: Char;  { Input character }
 begin
   if not Config.AllowNewUsers then begin
     ShowScreen('NONEWUSR');
@@ -474,10 +497,11 @@ begin
 end;
 
 { Record the caller, show the logon screens and any mandatory votes. }
+{ Display the sign-on screens. }
 procedure LogonScreens;
 var
   A: Byte;
-  Ch: Char;
+  Ch: Char;  { Input character }
 begin
   if not LocalMode then begin
     Reset(LastCallerFile);
@@ -526,6 +550,7 @@ begin
 end;
 
 { Per-call statistics, limits and the user's last message/file areas. }
+{ Start the caller session. }
 procedure User_Logon2;
 var
   Temp1, Temp2: String;
@@ -577,9 +602,10 @@ begin
 end;
 
 { Main logon sequence. }
+{ Start the caller session. }
 procedure User_Logon;
 var
-  SaveNum: Integer;
+  SaveNum: Integer;  { Saved UserNumber }
 begin
   SetNodeAction(GetPrompt(345));
   Graphics := 0;

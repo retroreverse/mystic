@@ -1,3 +1,4 @@
+{ Voting booth editor. }
 unit CFGVOTE;
 
 {$A+,F+,G+,S-,I-,B-,R-,O+}
@@ -13,6 +14,7 @@ uses MStrings, MCommon, Records;
 const
   MaxVoteQuestion = 20;
 
+{ Edit voting topics. }
 Procedure Vote_Editor;
 var
   A,

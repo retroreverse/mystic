@@ -1,3 +1,4 @@
+{ Message reading, posting and offline mail. }
 unit BBSMSG;
 
 {$F+,G+,S-,O+}
@@ -34,19 +35,20 @@ implementation
 uses MCommon, MStrings, Records, BBSUser, BBSFile, MsgAbs, MsgSqu, MsgJam, BBSGen, Crt;
 
 var
-  MsgBase: PMsgBaseABS;
-  QwkMessageCount, QwkAreaCount: Integer;
+  MsgBase: PMsgBaseABS;  { Active message base }
+  QwkMessageCount, QwkAreaCount: Integer;  { Messages exported to QWK, Areas exported to QWK }
 
 procedure AppendMessageText(var Msg: PMsgBaseABS; Lines: Byte); forward;
 procedure AssignMessageData(var Msg: PMsgBaseABS); forward;
 
 
 {$I-}
+{ Append text to the outgoing message. }
 procedure AppendMessageText(var Msg: PMsgBaseABS; Lines: Byte);
 var
-  SignatureFile: File;
-  Text: String;
-  Line: Byte;
+  SignatureFile: File;  { Stream for Config.DataPath }
+  Text: String;  { Text to display }
+  Line: Byte;  { Current line }
 begin
   for Line := 1 to Lines do
     Msg^.DoStringLn(MessageState.Lines[Line]);
@@ -70,6 +72,7 @@ begin
 end;
 {$I+}
 
+{ Populate the outgoing message header. }
 procedure AssignMessageData(var Msg: PMsgBaseABS);
 begin
   Msg^.StartNewMsg;
@@ -90,10 +93,11 @@ begin
   Msg^.SetTime(TimeDos2Str(CurDateDos, False));
 end;
 
+{ Save message scan settings. }
 procedure SetMessageScan;
 var
-  Count: Integer;
-  Defaults: MessageScanRec;
+  Count: Integer;  { Number of entries }
+  Defaults: MessageScanRec;  { Message scan preferences }
 begin
   Defaults.NewScan := MBase.DefNScan;
   Defaults.QwkScan := MBase.DefQScan;
@@ -112,6 +116,7 @@ begin
   Close(MScanFile);
 end;
 
+{ Load message scan settings. }
 procedure GetMessageScan;
 begin
   MScan.NewScan := MBase.DefNScan;
@@ -128,13 +133,15 @@ begin
   Close(MScanFile);
 end;
 
+{ Select areas for new-message scans. }
 procedure ToggleNewScan(QWK: Boolean);
 var
-  Total: Integer;
-  Old: MBaseRec;
+  Total: Integer;  { Running total }
+  Old: MBaseRec;  { Message area settings }
   Temp: String[11];
-  Index, First, Last: Word;
+  Index, First, Last: Word;  { Current entry number, Range boundary }
 
+  { Show areas and their scan settings. }
   procedure ListBases;
   begin
     PausePosition := 1;
@@ -166,9 +173,10 @@ var
     end;
   end;
 
+  { Change scan participation for one area. }
   procedure ToggleBase(Target: Word);
   var
-    Accessible: Word;
+    Accessible: Word;  { Caller has access }
   begin
     Accessible := 0;
     Reset(MBaseFile);
@@ -218,12 +226,13 @@ begin
   MBase := Old;
 end;
 
+{ Change the active message group. }
 procedure MessageGroupChange(N: Word; SelectFirst: Boolean);
 var
-  Selected, Total: Word;
-  SavedGroup: GroupRec;
-  Area: MBaseRec;
-  SavedIndex, AreaCount: Word;
+  Selected, Total: Word;  { Result of strS2I, Running total }
+  SavedGroup: GroupRec;  { Area group }
+  Area: MBaseRec;  { Message area settings }
+  SavedIndex, AreaCount: Word;  { Saved CurrentUser.LastMBase, Argument to strI2S }
 begin
   SavedGroup := MessageGroup;
   Reset(MessageGroupFile);
@@ -287,9 +296,10 @@ begin
   end;
 end;
 
+{ List accessible message areas. }
 function ListMessageAreas(Compress: Boolean): Word;
 var
-  Total, Listed: Word;
+  Total, Listed: Word;  { Running total, Entries displayed }
 begin
   Reset(MBaseFile);
   PausePosition := 1;
@@ -329,12 +339,14 @@ begin
   ListMessageAreas := Total;
 end;
 
+{ Switch message areas. }
 procedure ChangeArea(S: String);
 var
-  Count, Total: Word;
-  Old: MBaseRec;
-  Pick: String[5];
+  Count, Total: Word;  { Number of entries, Running total }
+  Old: MBaseRec;  { Message area settings }
+  Pick: String[5];  { Menu selection }
 
+  { Verify the area password. }
   function CheckPassword: Boolean;
   begin
     CheckPassword := True;
@@ -450,15 +462,16 @@ begin
   MBase := Old;
 end;
 
+{ Compose a reply to the current message. }
 procedure ReplyToMessage(Email: Boolean);
 var
-  Recipient: String[30];
-  Subject: String[60];
-  Address: EchoAddrRec;
-  OutMsg: PMsgBaseABS;
-  Initials: String[2];
-  Quote: String[80];
-  QuoteFile: Text;
+  Recipient: String[30];  { Intended caller }
+  Subject: String[60];  { Message subject }
+  Address: EchoAddrRec;  { Street address }
+  OutMsg: PMsgBaseABS;  { Argument to AssignMessageData }
+  Initials: String[2];  { Author initials for quotes }
+  Quote: String[80];  { Result of ReadInput }
+  QuoteFile: Text;  { Stream for TempPath }
   Reserved, Lines: Byte; { original stack slot before Lines }
 begin
   if not CheckACS(MBase.PostACS) then begin
@@ -536,14 +549,16 @@ begin
   if FileErase(TempPath + 'MSGTMP') then begin end;
 end;
 
+{ Edit a stored message. }
 procedure EditMessage;
 var
-  Index, Lines: Byte;
-  Recipient: String;
-  Reserved: String;
-  UserName: String30 absolute Recipient;
-  Address: EchoAddrRec;
+  Index, Lines: Byte;  { Current entry number, Display line count }
+  Recipient: String;  { Intended caller }
+  Reserved: String;  { Reserved space }
+  UserName: String30 absolute Recipient;  { Account name }
+  Address: EchoAddrRec;  { Street address }
 
+  { Read the message body. }
   procedure ReadText;
   begin
     MsgBase^.MsgTxtStartUp;
@@ -598,19 +613,21 @@ begin
   until False;
 end;
 
+{ Display messages and handle reader commands. }
 function ReadMessages(C: Char): Boolean;
 var
-  Personal: Boolean;
-  Reserved: Word;
-  Line: String;
-  QuotePos: Byte;
-  LastRead: LongInt;
-  HelpFile: String[8];
-  Finished: Boolean;
-  Target: LongInt;
-  Address: EchoAddrRec;
-  ExportFile: Text;
+  Personal: Boolean;  { Addressed to the caller }
+  Reserved: Word;  { Reserved space }
+  Line: String;  { Current line }
+  QuotePos: Byte;  { Quote buffer position }
+  LastRead: LongInt;  { Last message read }
+  HelpFile: String[8];  { Help file text }
+  Finished: Boolean;  { Processing complete }
+  Target: LongInt;  { Requested message number }
+  Address: EchoAddrRec;  { Street address }
+  ExportFile: Text;  { Working text stream }
 
+  { Match a name against the signed-in caller. }
   function IsCurrentUser(Name: String): Boolean;
   begin
     Name := strUpper(Name);
@@ -618,6 +635,7 @@ var
                      (strUpper(CurrentUser.Handle) = Name);
   end;
 
+  { Locate the requested message. }
   function FindMessage(Here, Reverse: Boolean): Boolean;
   begin
     FindMessage := False;
@@ -645,6 +663,7 @@ var
     end;
   end;
 
+  { Display the message header. }
   procedure ShowHeader;
   begin
     PausePosition := 1;
@@ -878,15 +897,16 @@ begin
   ReadMessages := True;
 end;
 
+{ Post a message to the current area. }
 procedure PostMessage(A: Boolean; S: String);
 var
-  Recipient: String30;
-  Subject: String[60];
-  Address: String[20];
-  Dest: EchoAddrRec;
+  Recipient: String30;  { Intended caller }
+  Subject: String[60];  { Message subject }
+  Address: String[20];  { Street address }
+  Dest: EchoAddrRec;  { Destination address }
   Reserved, Lines: Byte; { original stack slot before Lines }
-  Forced: Boolean;
-  Old: MBaseRec;
+  Forced: Boolean;  { Force event during a call }
+  Old: MBaseRec;  { Message area settings }
 begin
   Old := MBase;
   Forced := False;
@@ -998,10 +1018,11 @@ begin
   MBase := Old;
 end;
 
+{ Check for personal mail. }
 procedure CheckEMail;
 var
-  Old: MBaseRec;
-  Total: Integer;
+  Old: MBaseRec;  { Message area settings }
+  Total: Integer;  { Running total }
 begin
   WritePrompt(GetPrompt(123));
   Old := MBase;
@@ -1048,10 +1069,11 @@ begin
   MBase := Old;
 end;
 
+{ Scan areas for unread messages. }
 procedure MessageNewScan(S: String);
 var
-  Old: MBaseRec;
-  Mode: Char;
+  Old: MBaseRec;  { Message area settings }
+  Mode: Char;  { Access mode }
 begin
   Old := MBase;
   Reset(MBaseFile);
@@ -1088,9 +1110,10 @@ begin
   MBase := Old;
 end;
 
+{ Write the QWK control file. }
 procedure WriteQwkControl;
 var
-  Control: Text;
+  Control: Text;  { Stream for TempPath }
 begin
   Assign(Control, TempPath + 'CONTROL.DAT');
   Rewrite(Control);
@@ -1123,31 +1146,33 @@ begin
   Close(Control);
 end;
 
+{ Build a QWK index entry. }
 procedure QwkIndex(Value: Real; var Entry: QwkIndexRec);
 var
-  Bytes: array[0..5] of Byte absolute Value;
+  Bytes: array[0..5] of Byte absolute Value;  { Data to copy }
 begin
   Entry[3] := Bytes[0];
   Move(Bytes[3], Entry, 3);
 end;
 
+{ Export one area to the packet. }
 function WriteQwkArea: LongInt;
 label NextMessage;
 var
-  Packet: File;
-  IndexFile: file of QwkIndexRec;
-  IndexEntry: QwkIndexRec;
-  Header: packed record
+  Packet: File;  { Stream for TempPath }
+  IndexFile: file of QwkIndexRec;  { File of qwk index records }
+  IndexEntry: QwkIndexRec;  { Record for index entry }
+  Header: packed record  { Header data }
     case Boolean of
-      False: (Data: packed array[0..127] of Char);
-      True: (Prefix: packed array[0..122] of Char; Conference: Integer);
+      False: (Data: packed array[0..127] of Char);  { False value, Payload bytes }
+      True: (Prefix: packed array[0..122] of Char; Conference: Integer);  { Argument to Backspace, Leading packet bytes, Offline conference number }
   end;
-  Buffer: String;
-  Total: Integer;
-  Column: Byte;
+  Buffer: String;  { I/O buffer }
+  Total: Integer;  { Running total }
+  Column: Byte;  { Screen column }
   C: Char;
-  Reserved: Word;
-  LastMsg: LongInt;
+  Reserved: Word;  { Reserved space }
+  LastMsg: LongInt;  { Argument to SeekFirst }
 begin
   Inc(QwkAreaCount);
   Total := 0;
@@ -1233,13 +1258,14 @@ begin
   WriteQwkArea := LastMsg;
 end;
 
+{ Import offline replies. }
 procedure UploadREP;
 var
-  Packet: File;
-  Old: MBaseRec;
-  Header: array[0..127] of Char;
-  Buffer: String[128];
-  Block, Index, Blocks, Reserved: Byte;
+  Packet: File;  { Stream for TempPath }
+  Old: MBaseRec;  { Message area settings }
+  Header: array[0..127] of Char;  { Header data }
+  Buffer: String[128];  { I/O buffer }
+  Block, Index, Blocks, Reserved: Byte;  { Loop index, Current entry number, Size in blocks, Reserved space }
 begin
   if LocalMode then
     ExecuteArchive(Config.QWKPath + Config.QWKBBSID + '.REP', CurrentUser.Archive, '*.*', 2)
@@ -1324,18 +1350,19 @@ begin
   MBase := Old;
 end;
 
+{ Build an offline mail packet. }
 procedure DownloadQWK;
 type
   LastReadRec = packed record
-    Area: Word;
-    MsgNum: LongInt;
+    Area: Word;  { +0x00 Area number }
+    MsgNum: LongInt;  { +0x02 Message number }
   end;
 var
-  Old: MBaseRec;
-  Packet: File;
-  FileName: String;
-  LastRead: LastReadRec;
-  Pointers: file of LastReadRec;
+  Old: MBaseRec;  { +0x06 Message area settings }
+  Packet: File;  { Stream for TempPath }
+  FileName: String;  { File name }
+  LastRead: LastReadRec;  { Last message read }
+  Pointers: file of LastReadRec;  { File of last read records }
 begin
   if CurrentUser.Unknown250 <> 0 then ExportFileList(True, True);
   Old := MBase;

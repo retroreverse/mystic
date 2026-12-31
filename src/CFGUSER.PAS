@@ -1,3 +1,4 @@
+{ User account editor. }
 unit CFGUSER;
 
 {$A+,F+,G+,S-,I-,B-,R-,O+}
@@ -10,13 +11,14 @@ implementation
 
 uses MCommon, MStrings, Records, Screens, BBSMenu, BBSGen;
 
+{ Edit user accounts. }
 procedure Configuration_UserEditor(LocalEdit, OneUser: Boolean);
 var
-  SavedLocal: Boolean;
-  Ch: Char;
-  Image: ^ScreenImage;
-  Num: LongInt;
-  Search: String[30];
+  SavedLocal: Boolean;  { Saved LocalMode }
+  Ch: Char;  { Input character }
+  Image: ^ScreenImage;  { Argument to SaveScreen }
+  Num: LongInt;  { Entry number }
+  Search: String[30];  { Search text }
 begin
   Reset(UserFile);
   if Eof(UserFile) then begin

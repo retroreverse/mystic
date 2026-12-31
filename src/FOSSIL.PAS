@@ -1,3 +1,4 @@
+{ FOSSIL serial port interface. }
 unit Fossil;
 
 {$F+,G-,S+,R-}
@@ -23,18 +24,21 @@ type
   end;
 
 var
-  FossilPort, FossilBaudRate: Word;
+  FossilPort, FossilBaudRate: Word;  { FOSSIL port number, Configured serial speed }
 
 implementation
 
+{ No initialization required. }
 constructor TFossil.Create;
 begin
 end;
 
+{ No cleanup required. }
 destructor TFossil.Done;
 begin
 end;
 
+{ Initialize the communications port. }
 function TFossil.InitPort(Port: Word; BaudRate: LongInt): Boolean;
 begin
   asm
@@ -98,6 +102,7 @@ begin
   end;
 end;
 
+{ Release the serial port. }
 procedure TFossil.DeinitPort;
 begin
   asm
@@ -107,6 +112,7 @@ begin
   end;
 end;
 
+{ Test the modem carrier signal. }
 function TFossil.Carrier: Boolean;
 begin
   asm
@@ -122,6 +128,7 @@ begin
   end;
 end;
 
+{ Test for buffered input. }
 function TFossil.CharReady: Boolean;
 begin
   asm
@@ -137,6 +144,7 @@ begin
   end;
 end;
 
+{ Transmit one character. }
 procedure TFossil.SendChar(Value: Char);
 begin
   asm
@@ -147,6 +155,7 @@ begin
   end;
 end;
 
+{ Receive one character. }
 function TFossil.ReadChar: Char;
 assembler;
 asm
@@ -155,6 +164,7 @@ asm
   int $14
 end;
 
+{ Discard unread input. }
 procedure TFossil.PurgeInput;
 begin
   asm
@@ -164,6 +174,7 @@ begin
   end;
 end;
 
+{ Discard queued output. }
 procedure TFossil.PurgeOutput;
 begin
   asm
@@ -173,6 +184,7 @@ begin
   end;
 end;
 
+{ Control the modem's data terminal ready signal. }
 procedure TFossil.SetDTR(Enabled: Boolean);
 begin
   asm
@@ -183,6 +195,7 @@ begin
   end;
 end;
 
+{ Configure serial handshaking. }
 procedure TFossil.SetFlowControl(CTS, XON: Boolean);
 begin
   asm

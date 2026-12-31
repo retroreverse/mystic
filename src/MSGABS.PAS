@@ -1,3 +1,4 @@
+{ Message base interface and default methods. }
 unit MSGABS;
 
 {$A+,F+,G+,S-,I-,B-,R-,O-}
@@ -12,7 +13,7 @@ Type
 
   PMsgBaseABS = ^TMsgBaseABS;
   TMsgBaseABS = Object
-    LastSoft : Boolean;
+    LastSoft : Boolean;  { Soft line break pending }
 
     Procedure EditMsgInit; Virtual;
     Procedure EditMsgSave; Virtual;
@@ -113,40 +114,48 @@ Type
 
 Implementation
 
+{ Override to set the delivery cost. }
 Procedure TMsgBaseABS.SetCost(SCost: Word);
 Begin
 End;
 
+{ Write a message control line. }
 Procedure TMsgBaseABS.DoKludgeLn(Str: String);
 Begin
   DoStringLn(Str);
 End;
 
+{ Override to return the delivery cost. }
 Function TMsgBaseABS.GetCost: Word;
 Begin
 End;
 
+{ Override to set the echo status. }
 Procedure TMsgBaseABS.SetEcho(ES: Boolean);
 Begin
 End;
 
+{ Return the display number. }
 Function TMsgBaseABS.GetMsgDisplayNum: LongInt;
 Begin
   GetMsgDisplayNum := GetMsgNum;
 End;
 
+{ Override to set the next reply reference. }
 Procedure TMsgBaseABS.SetNextSeeAlso(SAlso: LongInt);
 Begin
 End;
 
+{ Return the next reply reference. }
 Function TMsgBaseABS.GetNextSeeAlso: LongInt;
 Begin
   GetNextSeeAlso:=0;
 End;
 
+{ Read the next line, skipping control lines. }
 Function TMsgBaseABS.GetNoKludgeStr(MaxLen: Word): String;
 Var
-  Line: String;
+  Line: String;  { Current line }
 Begin
   Line := GetString(MaxLen);
   While (Length(Line) > 0) and (Line[1] = #1) and (Not EOM) Do
@@ -154,6 +163,7 @@ Begin
   GetNoKludgeStr := Line;
 End;
 
+{ Find the highest active message number. }
 Function TMsgBaseABS.GetHighActiveMsgNum: LongInt;
 Begin
   SeekFirst(GetHighMsgNum);
@@ -167,148 +177,183 @@ Begin
     GetHighActiveMsgNum := 0;
 End;
 
+{ No initialization required. }
 Constructor TMsgBaseABS.Init;
 Begin
 End;
 
+{ No cleanup required. }
 Destructor TMsgBaseABS.Done;
 Begin
 End;
 
+{ Override to set the message base path. }
 Procedure TMsgBaseABS.SetMsgPath(MP: String);
 Begin
 End;
 
+{ Override to open the message base files. }
 Function TMsgBaseABS.OpenMsgBase: Boolean;
 Begin
 End;
 
+{ Override to close the message base files. }
 Procedure TMsgBaseABS.CloseMsgBase;
 Begin
 End;
 
+{ Override to lock the base for updates. }
 Function TMsgBaseABS.LockMsgBase: Boolean;
 Begin
 End;
 
+{ Override to release the message base lock. }
 Function TMsgBaseABS.UnLockMsgBase: Boolean;
 Begin
 End;
 
+{ Override to set the destination address. }
 Procedure TMsgBaseABS.SetDest(Var Addr: EchoAddrRec);
 Begin
 End;
 
+{ Override to set the origin address. }
 Procedure TMsgBaseABS.SetOrig(Var Addr: EchoAddrRec);
 Begin
 End;
 
+{ Override to set the sender name. }
 Procedure TMsgBaseABS.SetFrom(Name: String);
 Begin
 End;
 
+{ Override to set the recipient name. }
 Procedure TMsgBaseABS.SetTo(Name: String);
 Begin
 End;
 
+{ Override to set the subject line. }
 Procedure TMsgBaseABS.SetSubj(Str: String);
 Begin
 End;
 
+{ Override to set the parent message number. }
 Procedure TMsgBaseABS.SetRefer(SRefer: LongInt);
 Begin
 End;
 
+{ Override to set the related message number. }
 Procedure TMsgBaseABS.SetSeeAlso(SAlso: LongInt);
 Begin
 End;
 
+{ Override to set the message date. }
 Procedure TMsgBaseABS.SetDate(SDate: String);
 Begin
 End;
 
+{ Override to set the message time. }
 Procedure TMsgBaseABS.SetTime(STime: String);
 Begin
 End;
 
+{ Override to set the local message flag. }
 Procedure TMsgBaseABS.SetLocal(LS: Boolean);
 Begin
 End;
 
+{ Override to set the received flag. }
 Procedure TMsgBaseABS.SetRcvd(RS: Boolean);
 Begin
 End;
 
+{ Override to set the private message flag. }
 Procedure TMsgBaseABS.SetPriv(PS: Boolean);
 Begin
 End;
 
+{ Override to set the hold flag. }
 Procedure TMsgBaseABS.SetHold (SS: Boolean);
 Begin
 End;
 
+{ Override to set the crash mail flag. }
 Procedure TMsgBaseABS.SetCrash(SS: Boolean);
 Begin
 End;
 
+{ Override to set the delete-after-send flag. }
 Procedure TMsgBaseABS.SetKillSent(SS: Boolean);
 Begin
 End;
 
+{ Override to set the sent flag. }
 Procedure TMsgBaseABS.SetSent(SS: Boolean);
 Begin
 End;
 
+{ Override to set the file attachment flag. }
 Procedure TMsgBaseABS.SetFAttach(SS: Boolean);
 Begin
 End;
 
+{ Override to set the receipt request flag. }
 Procedure TMsgBaseABS.SetReqRct(SS: Boolean);
 Begin
 End;
 
+{ Override to set the audit request flag. }
 Procedure TMsgBaseABS.SetReqAud(SS: Boolean);
 Begin
 End;
 
+{ Override to set the return receipt flag. }
 Procedure TMsgBaseABS.SetRetRct(SS: Boolean);
 Begin
 End;
 
+{ Override to set the file request flag. }
 Procedure TMsgBaseABS.SetFileReq(SS: Boolean);
 Begin
 End;
 
+{ Append text to the message. }
 Procedure TMsgBaseABS.DoString (Str: String);
 Var
-  Count : Word;
+  Count : Word;  { Number of entries }
 Begin
   For Count := 1 to Length(Str) Do
     DoChar(Str[Count]);
 End;
 
+{ Override to append one character to the message. }
 Procedure TMsgBaseABS.DoChar(Ch: Char);
 Begin
 End;
 
+{ Append a line to the message. }
 Procedure TMsgBaseABS.DoStringLn(Str: String);
 Begin
   DoString(Str + #13);
 {  DoChar(#13);}
 End;
 
+{ Override to store the message in the base. }
 Function TMsgBaseABS.WriteMsg: Word;
 Begin
 End;
 
+{ Override to read the next character. }
 Function TMsgBaseABS.GetChar: Char;
 Begin
 End;
 
+{ Override to test whether the message text is exhausted. }
 Function TMsgBaseABS.EOM: Boolean;
 Begin
 End;
 
+{ Read a line of message text. }
 Function TMsgBaseABS.GetString(MaxLen: Word): String;
 (*
   Var
@@ -398,204 +443,254 @@ Function TMsgBaseABS.GetString(MaxLen: Word): String;
 Begin
 End;
 
+{ Override to position at the first matching message. }
 Procedure TMsgBaseABS.SeekFirst(MsgNum: LongInt);
 Begin
 End;
 
+{ Override to advance to the next matching message. }
 Procedure TMsgBaseABS.SeekNext;
 Begin
 End;
 
+{ Override to return the sender name. }
 Function TMsgBaseABS.GetFrom: String;
 Begin
 End;
 
+{ Override to return the recipient name. }
 Function TMsgBaseABS.GetTo: String;
 Begin
 End;
 
+{ Override to return the subject line. }
 Function TMsgBaseABS.GetSubj: String;
 Begin
 End;
 
+{ Override to return the message date. }
 Function TMsgBaseABS.GetDate: String;
 Begin
 End;
 
+{ Override to return the message time. }
 Function TMsgBaseABS.GetTime: String;
 Begin
 End;
 
+{ Override to return the parent message number. }
 Function TMsgBaseABS.GetRefer: LongInt;
 Begin
 End;
 
+{ Override to return the related message number. }
 Function TMsgBaseABS.GetSeeAlso: LongInt;
 Begin
 End;
 
+{ Override to return the message number. }
 Function TMsgBaseABS.GetMsgNum: LongInt;
 Begin
 End;
 
+{ Override to return the message length. }
 Function TMsgBaseABS.GetTextLen : LongInt;
 Begin
 End;
 
+{ Override to return the origin address. }
 Procedure TMsgBaseABS.GetOrig(Var Addr: EchoAddrRec);
 Begin
 End;
 
+{ Override to return the destination address. }
 Procedure TMsgBaseABS.GetDest(Var Addr: EchoAddrRec);
 Begin
 End;
 
+{ Override to test the local message flag. }
 Function TMsgBaseABS.IsLocal: Boolean;
 Begin
 End;
 
+{ Override to test the crash mail flag. }
 Function TMsgBaseABS.IsCrash: Boolean;
 Begin
 End;
 
+{ Override to test the delete-after-send flag. }
 Function TMsgBaseABS.IsKillSent: Boolean;
 Begin
 End;
 
+{ Override to test the sent flag. }
 Function TMsgBaseABS.IsSent: Boolean;
 Begin
 End;
 
+{ Override to test the file attachment flag. }
 Function TMsgBaseABS.IsFAttach: Boolean;
 Begin
 End;
 
+{ Override to test the receipt request flag. }
 Function TMsgBaseABS.IsReqRct: Boolean;
 Begin
 End;
 
+{ Override to test the audit request flag. }
 Function TMsgBaseABS.IsReqAud: Boolean;
 Begin
 End;
 
+{ Override to test the return receipt flag. }
 Function TMsgBaseABS.IsRetRct: Boolean;
 Begin
 End;
 
+{ Override to test the file request flag. }
 Function TMsgBaseABS.IsFileReq: Boolean;
 Begin
 End;
 
+{ Override to test the received flag. }
 Function TMsgBaseABS.IsRcvd: Boolean;
 Begin
 End;
 
+{ Override to test the private message flag. }
 Function TMsgBaseABS.IsPriv: Boolean;
 Begin
 End;
 
+{ Override to test the deletion flag. }
 Function TMsgBaseABS.IsDeleted: Boolean;
 Begin
 End;
 
+{ Override to test the echo status. }
 Function TMsgBaseABS.IsEchoed: Boolean;
 Begin
 End;
 
+{ Override to return the message location. }
 Function TMsgBaseABS.GetMsgLoc: LongInt;
 Begin
 End;
 
+{ Override to set the message location. }
 Procedure TMsgBaseABS.SetMsgLoc(ML: LongInt);
 Begin
 End;
 
+{ Override to initialize the message reader. }
 Procedure TMsgBaseABS.MsgStartUp;
 Begin
 End;
 
+{ Override to position the reader at the start of the text. }
 Procedure TMsgBaseABS.MsgTxtStartUp;
 Begin
 End;
 
+{ Override to find the first message addressed to the reader. }
 Procedure TMsgBaseABS.YoursFirst(Name: String; Handle: String);
 Begin
 End;
 
+{ Override to find the next message addressed to the reader. }
 Procedure TMsgBaseABS.YoursNext;
 Begin
 End;
 
+{ Override to report whether a personal message was found. }
 Function TMsgBaseABS.YoursFound: Boolean;
 Begin
 End;
 
+{ Override to create an empty message base. }
 Function TMsgBaseABS.CreateMsgBase(MaxMsg: Word; MaxDays: Word): Boolean;
 Begin
 End;
 
+{ Override to check for an existing message base. }
 Function TMsgBaseABS.MsgBaseExists: Boolean;
 Begin
 End;
 
+{ Override to prepare a fresh message buffer. }
 Procedure TMsgBaseABS.StartNewMsg;
 Begin
 End;
 
+{ Override to return the highest message number. }
 Function TMsgBaseABS.GetHighMsgNum: LongInt;
 Begin
 End;
 
+{ Override to report whether the message search succeeded. }
 Function TMsgBaseABS.SeekFound: Boolean;
 Begin
 End;
 
+{ Override to set the mail category. }
 Procedure TMsgBaseABS.SetMailType(MT: MsgMailType);
 Begin
 End;
 
+{ Return the subarea number. }
 Function TMsgBaseABS.GetSubArea: Word;
 Begin
   GetSubArea := 0;
 End;
 
+{ Override to update the stored message header. }
 Procedure TMsgBaseABS.ReWriteHdr;
 Begin
 End;
 
+{ Override to mark the message for deletion. }
 Procedure TMsgBaseABS.DeleteMsg;
 Begin
 End;
 
+{ Override to move to the preceding message. }
 Procedure TMsgBaseABS.SeekPrior;
 Begin
 End;
 
+{ Override to return the message count. }
 Function TMsgBaseABS.NumberOfMsgs: LongInt;
 Begin
 End;
 
+{ Override to return the last-read message number. }
 Function TMsgBaseABS.GetLastRead(UNum: LongInt): LongInt;
 Begin
 End;
 
+{ Override to set the last-read message number. }
 Procedure TMsgBaseABS.SetLastRead(UNum: LongInt; LR: LongInt);
 Begin
 End;
 
+{ Return the message text position. }
 Function TMsgBaseABS.GetTxtPos: LongInt;
 Begin
   GetTxtPos := 0;
 End;
 
+{ Override to set the position in the message text. }
 Procedure TMsgBaseABS.SetTxtPos(TP: LongInt);
 Begin
 End;
 
+{ Override to prepare the message for editing. }
 Procedure TMsgBaseABS.EditMsgInit;
 Begin
 End;
 
+{ Override to store the edited message. }
 Procedure TMsgBaseABS.EditMsgSave;
 Begin
 End;

@@ -1,3 +1,4 @@
+{ Calendar and timestamp conversion. }
 unit M_Date;
 
 {$A+,F+,G+,S-}
@@ -22,11 +23,12 @@ const
   DaySeconds = 86400;
 
 { Julian calendar formulas from the Mystic MDL m_datetime donor. }
+{ Convert Gregorian to Julian date. }
 function DateG2J(DT: DateTime): LongInt;
 var
-  Century, XYear: LongInt;
+  Century, XYear: LongInt;  { Result of DT.Year, Adjusted calendar year }
   Day: LongInt; { Reserved local slot in the 1.05 stack frame. }
-  Month: LongInt;
+  Month: LongInt;  { Calendar fields }
 begin
   Month := DT.Month;
   if Month <= 2 then begin
@@ -41,10 +43,11 @@ begin
   DateG2J := DT.Day + ((Month * 153 + 2) div 5) + JulianDay2 + XYear + Century;
 end;
 
+{ Convert Julian to Gregorian date. }
 procedure DateJ2G(Julian: LongInt; var Year, Month, Day: Word);
 var
-  Temp, XYear: LongInt;
-  YYear, YMonth, YDay: Integer;
+  Temp, XYear: LongInt;  { Adjusted calendar year }
+  YYear, YMonth, YDay: Integer;  { Result of XYear, Result of Temp }
 begin
   Temp := ((Julian - JulianDay2) shl 2) - 1;
   XYear := (Temp mod JulianDay1) or 3;
@@ -64,9 +67,10 @@ begin
   Day := YDay;
 end;
 
+{ Decode a Unix timestamp. }
 procedure UnixToDateTime(Stamp: LongInt; var DT: DateTime);
 var
-  Julian: LongInt;
+  Julian: LongInt;  { Result of Stamp }
   Year, Month, Day: Word; { Reserved local slots in the 1.05 stack frame. }
 begin
   Julian := Stamp div DaySeconds + UnixEpoch;
@@ -78,9 +82,10 @@ begin
   DT.Sec := Stamp mod 60;
 end;
 
+{ Encode a Unix timestamp. }
 function DateTimeToUnix(DT: DateTime): LongInt;
 var
-  Stamp, Julian: LongInt;
+  Stamp, Julian: LongInt;  { Result of Julian, Result of DateG2J }
 begin
   Julian := DateG2J(DT) - UnixEpoch;
   Stamp := Julian * DaySeconds;
@@ -88,9 +93,10 @@ begin
   DateTimeToUnix := Stamp;
 end;
 
+{ Convert DOS time to Unix time. }
 function DosToUnix(Stamp: LongInt): LongInt;
 var
-  DT: DateTime;
+  DT: DateTime;  { Date and time stamp }
 begin
   UnpackTime(Stamp, DT);
   DosToUnix := DateTimeToUnix(DT);

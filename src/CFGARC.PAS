@@ -1,3 +1,4 @@
+{ Archive command configuration. }
 unit CFGARC;
 
 {$A+,F+,G+,S-,I-,B-,R-,O+}
@@ -10,9 +11,10 @@ implementation
 
 uses MCommon, MStrings;
 
+{ Edit archiver commands. }
 procedure Configuration_ArchiveEditor;
 var
-  Pick: Integer;
+  Pick: Integer;  { Menu selection }
   Scratch: Integer; { Reserved local slot in the 1.05 stack frame. }
 begin
   SetEditorStatus('*ARC EDITOR*');

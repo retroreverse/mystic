@@ -1,3 +1,4 @@
+{ File and message group configuration. }
 unit CFGGROUP;
 
 {$A+,F+,G+,S-,I-,B-,R-,O+}
@@ -12,9 +13,10 @@ implementation
 
 uses MCommon, MStrings;
 
+{ Edit file groups. }
 procedure EditFileGroups;
 var
-  Pick: Integer;
+  Pick: Integer;  { Menu selection }
   Scratch: Integer; { Reserved local slot in the 1.05 stack frame. }
 begin
   Reset(FileGroupFile);
@@ -69,9 +71,10 @@ begin
   until False;
   Close(FileGroupFile);
 end;
+{ Edit message groups. }
 procedure EditMessageGroups;
 var
-  Pick: Integer;
+  Pick: Integer;  { Menu selection }
   Scratch: Integer; { Reserved local slot in the 1.05 stack frame. }
 begin
   Reset(MessageGroupFile);
@@ -127,6 +130,7 @@ begin
   Close(MessageGroupFile);
 end;
 
+{ Edit file and message groups. }
 procedure Configuration_GroupEditor;
 var
   Scratch: array[1..2] of Integer; { Reserved local slots in the 1.05 stack frame. }

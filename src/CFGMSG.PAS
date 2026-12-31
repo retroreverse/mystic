@@ -1,3 +1,4 @@
+{ Message area configuration. }
 unit CFGMSG;
 
 {$A+,F+,G+,S-,I-,B-,R-,O+}
@@ -10,9 +11,10 @@ implementation
 
 uses MCommon, MStrings, Records;
 
+{ Edit message areas. }
 procedure Configuration_MessageBaseEditor;
 var
-  Pick, Dest: Word;
+  Pick, Dest: Word;  { Menu selection, Destination address }
 begin
   SetEditorStatus('*MBASE EDITOR*');
   repeat

@@ -1,3 +1,4 @@
+{ Security level configuration. }
 unit CFGSEC;
 
 {$A+,F+,G+,S-,I-,B-,R-,O+}
@@ -10,11 +11,12 @@ implementation
 
 uses MCommon, MStrings, Records;
 
+{ Edit security levels. }
 procedure Configuration_SecurityEditor;
 var
-  Pick: Integer;
-  Saved: SecurityRec;
-  Flag: Char;
+  Pick: Integer;  { Menu selection }
+  Saved: SecurityRec;  { Access level settings }
+  Flag: Char;  { Loop index }
 begin
   SetEditorStatus('*LEVEL EDITOR*');
   Saved := Security;

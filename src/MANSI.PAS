@@ -1,3 +1,4 @@
+{ ANSI escape decoding and cursor control. }
 unit MAnsi;
 
 {$F+,G+,S-,I-,B-,R-}
@@ -5,8 +6,8 @@ unit MAnsi;
 interface
 
 var
-  AnsiState, AnsiSaveX, AnsiSaveY: Byte;
-  AnsiParams: String;
+  AnsiState, AnsiSaveX, AnsiSaveY: Byte;  { Escape parser state, Saved cursor coordinates }
+  AnsiParams: String;  { Escape sequence parameters }
 
 function ParseNumber(var Params: String): Integer;
 procedure ResetState;
@@ -22,10 +23,11 @@ implementation
 
 uses Crt;
 
+{ Decode a numeric escape parameter. }
 function ParseNumber(var Params: String): Integer;
 var
-  Number, Error: Integer;
-  Work, Digits: String;
+  Number, Error: Integer;  { Numeric parameter, I/O or processing error }
+  Work, Digits: String;  { Result of Params, Digits collected }
 begin
   Work := Params;
   Val(Work, Number, Error);
@@ -40,12 +42,14 @@ begin
   ParseNumber := Number;
 end;
 
+{ Clear the escape parser state. }
 procedure ResetState;
 begin
   AnsiState := 0;
   AnsiParams := '';
 end;
 
+{ Reposition the terminal cursor. }
 procedure CursorMove;
 var
   X, Y: Byte;
@@ -58,9 +62,10 @@ begin
   ResetState;
 end;
 
+{ Move up one line. }
 procedure CursorUp;
 var
-  Y, DestY, Count: Integer;
+  Y, DestY, Count: Integer;  { Argument to GotoXY, Number of entries }
 begin
   Count := ParseNumber(AnsiParams);
   if Count = 0 then Count := 1;
@@ -70,9 +75,10 @@ begin
   ResetState;
 end;
 
+{ Move down one line. }
 procedure CursorDown;
 var
-  Count: Byte;
+  Count: Byte;  { Number of entries }
 begin
   Count := ParseNumber(AnsiParams);
   if Count = 0 then Count := 1;
@@ -80,9 +86,10 @@ begin
   ResetState;
 end;
 
+{ Move the cursor one column left. }
 procedure CursorLeft;
 var
-  X, DestX, Count: Integer;
+  X, DestX, Count: Integer;  { Argument to GotoXY, Number of entries }
 begin
   Count := ParseNumber(AnsiParams);
   if Count = 0 then Count := 1;
@@ -92,9 +99,10 @@ begin
   ResetState;
 end;
 
+{ Move the cursor one column right. }
 procedure CursorRight;
 var
-  X, DestX, Count: Integer;
+  X, DestX, Count: Integer;  { Argument to GotoXY, Number of entries }
 begin
   Count := ParseNumber(AnsiParams);
   if Count = 0 then Count := 1;
@@ -104,6 +112,7 @@ begin
   ResetState;
 end;
 
+{ Interpret the completed escape sequence. }
 procedure CheckCode(Ch: Char);
 begin
   case Ch of
@@ -165,6 +174,7 @@ begin
   end;
 end;
 
+{ Feed a character to the ANSI parser. }
 procedure AnsiWriteChar(Ch: Char);
 begin
   case AnsiState of

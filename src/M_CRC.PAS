@@ -1,3 +1,4 @@
+{ CRC calculation. }
 {
   Mystic Software Development Library
   ===========================================================================
@@ -54,6 +55,7 @@ Const
 
 Implementation
 
+{ Update the running CRC-32 checksum. }
 Function Crc32 (Octet: Byte; CRC: LongInt) : LongInt;
 Begin
   Crc32 := ((CRC shr 8) and $00FFFFFF) xor CRC_32_TAB[Byte(LongInt(Octet) xor CRC)];

@@ -1,3 +1,4 @@
+{ Menu loading, navigation and command dispatch. }
 unit BBSMENU;
 
 {$A+,F+,G+,S-,I+,B-,R-,O+}
@@ -17,6 +18,7 @@ uses
   CfgSys, CfgProt, CfgGroup, CfgArc, CfgEvent, CfgVote, CfgUser;
 
 { Executes one menu command; True when the current menu must be reloaded. }
+{ Dispatch a selected menu command. }
 function ExecuteCommand(Cmd, Data: String): Boolean;
 var
   A: Integer;
@@ -210,11 +212,12 @@ begin
 end;
 
 { Loads MenuName: 0 = not found, 1 = loaded, 2 = refused or a FIRSTCMD ran. }
+{ Read the requested menu definition. }
 function LoadMenu(A, B, C: Boolean): Byte;
 var
-  F: Text;
+  F: Text;  { Stream for Language.MenuPath }
   S: String;
-  Buf: array[1..4096] of Char;
+  Buf: array[1..4096] of Char;  { I/O buffer }
 begin
   LoadMenu := 0;
   Assign(F, Language.MenuPath + MenuName + '.mnu');
@@ -284,27 +287,29 @@ begin
 end;
 
 { Menu input loop; C = only draw the current menu (editor preview). }
+{ Run the menu command loop. }
 procedure ExecuteMenu(A, B, C: Boolean);
 var
-  Keys: String[50];
-  Done: Boolean;
+  Keys: String[50];  { Accepted keystrokes }
+  Done: Boolean;  { Loop exit flag }
   I: Byte;
   Reserved: Word; { Unused slot in the 1.05 stack frame. }
-  SavedMenu: MenuRec;
+  SavedMenu: MenuRec;  { Saved menu }
 
+  { Navigate choices with a highlight bar. }
   procedure LightBarMenu;
   type
     BarRec = record
-      Keys: String[8];
-      X, Y: Byte;
-      LText, HText: String[79];
+      Keys: String[8];  { Accepted keystrokes }
+      X, Y: Byte;  { Screen column, Screen row }
+      LText, HText: String[79];  { Normal menu label, Highlighted menu label }
     end;
   var
     I: Byte;
-    Ch: Char;
-    Cur: Byte;
-    Count: Byte;
-    Bar: array[1..50] of BarRec;
+    Ch: Char;  { Input character }
+    Cur: Byte;  { Current selection }
+    Count: Byte;  { Number of entries }
+    Bar: array[1..50] of BarRec;  { Argument to AnsiGotoXY }
   begin
     Count := 0;
     for I := 1 to CmdCount do
@@ -361,14 +366,15 @@ var
     until Done;
   end;
 
+  { Render the current menu. }
   procedure GenericMenu;
   var
-    Width: Byte;
+    Width: Byte;  { Argument to strPadR }
     I: Byte;
-    Count: Byte;
+    Count: Byte;  { Number of entries }
     Str: String[8];
-    Ch: Char;
-    Found: Boolean;
+    Ch: Char;  { Input character }
+    Found: Boolean;  { Match located }
   begin
     ShowScreen(Menu.DispFile);
     if MenuListing then begin

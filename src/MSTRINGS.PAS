@@ -1,3 +1,4 @@
+{ String formatting and date conversion. }
 unit MStrings;
 
 {$A+,F+,G+,S-,B-,R-,N-}
@@ -38,6 +39,7 @@ implementation
 
 uses MCommon;
 
+{ Strip control characters. }
 function strStripLow(S: String): String;
 assembler;
 asm
@@ -66,12 +68,14 @@ asm
     pop ds
 end;
 
+{ Remove MCI display codes. }
 function strStripMCI(S: String): String;
 begin
   while Pos('|', S) > 0 do Delete(S, Pos('|', S), 3);
   strStripMCI := S;
 end;
 
+{ Measure text without MCI codes. }
 function strMCILen(S: String): Byte;
 var
   P: Byte;
@@ -86,6 +90,7 @@ begin
   strMCILen := Length(S);
 end;
 
+{ Build a repeated string. }
 function strRep(Value: Char; Len: Byte): String;
 assembler;
 asm
@@ -99,15 +104,17 @@ asm
     rep stosb
 end;
 
+{ Center text in a padded field. }
 function strPadC(S: String; Len: Byte; Value: Char): String;
 var
-  Space, Extra: Byte;
+  Space, Extra: Byte;  { Argument to strRep, Reserved extension bytes }
 begin
   Space := (Len - Length(S)) div 2;
   Extra := Len - ((Space * 2) + Length(S));
   strPadC := strRep(Value, Space) + S + strRep(Value, Space + Extra);
 end;
 
+{ Lowercase a character. }
 function LoCase(Value: Char): Char;
 assembler;
 asm
@@ -120,16 +127,18 @@ asm
 @@done:
 end;
 
+{ Convert decimal text to an integer. }
 function strS2I(S: String): LongInt;
 var
-  Error: Integer;
-  Num: LongInt;
+  Error: Integer;  { I/O or processing error }
+  Num: LongInt;  { Entry number }
 begin
   S := strStripB(S, ' ');
   Val(S, Num, Error);
   if Error = 0 then strS2I := Num else strS2I := 0;
 end;
 
+{ Pad with leading zeroes. }
 function strZero(Num: Word): String;
 begin
   if Length(strI2S(Num)) = 1 then
@@ -138,6 +147,7 @@ begin
     strZero := strI2S(Num);
 end;
 
+{ Format a Julian date. }
 function DateJulian2Str(Stamp: LongInt; Format: Byte): String;
 var
   M, D, Y: String[2];
@@ -165,9 +175,10 @@ begin
   end;
 end;
 
+{ Format a DOS date. }
 function DateDos2Str(Stamp: LongInt; Format: Byte): String;
 var
-  DT: DateTime;
+  DT: DateTime;  { Date and time stamp }
   M, D, Y: String[2];
 begin
   UnpackTime(Stamp, DT);
@@ -183,9 +194,10 @@ begin
   end;
 end;
 
+{ Format a DOS time. }
 function TimeDos2Str(Stamp: LongInt; Twelve: Boolean): String;
 var
-  DT: DateTime;
+  DT: DateTime;  { Date and time stamp }
 begin
   UnpackTime(Stamp, DT);
   if Twelve then begin
@@ -199,18 +211,20 @@ begin
     TimeDos2Str := strZero(DT.Hour) + ':' + strZero(DT.Min) + ':' + strZero(DT.Sec);
 end;
 
+{ Convert a number to text. }
 function strI2S(Num: LongInt): String;
 var
-  Work: String;
+  Work: String;  { Work text }
 begin
   Str(Num, Work);
   strI2S := Work;
 end;
 
+{ Insert thousands separators. }
 function strComma(Num: LongInt): String;
 var
-  Work: String;
-  Index: Integer;
+  Work: String;  { Work text }
+  Index: Integer;  { Current entry number }
 begin
   Str(Num, Work);
   Index := Length(Work) - 2;
@@ -221,6 +235,7 @@ begin
   strComma := Work;
 end;
 
+{ Capitalize the words in a string. }
 function strTitle(S: String): String;
 var
   I: Byte;
@@ -233,6 +248,7 @@ begin
   strTitle := S;
 end;
 
+{ Pad text to the requested width. }
 function strPadL(S: String; Len: Byte; Value: Char): String;
 assembler;
 asm
@@ -256,6 +272,7 @@ asm
     pop ds
 end;
 
+{ Pad text to the requested width. }
 function strPadR(S: String; Len: Byte; Value: Char): String;
 assembler;
 asm
@@ -279,6 +296,7 @@ asm
     pop ds
 end;
 
+{ Convert text to uppercase. }
 function strUpper(S: String): String;
 assembler;
 asm
@@ -305,6 +323,7 @@ asm
     pop ds
 end;
 
+{ Convert text to lowercase. }
 function strLower(S: String): String;
 var
   I: Byte;
@@ -313,30 +332,34 @@ begin
   strLower := S;
 end;
 
+{ Trim the left edge. }
 function strStripL(S: String; Value: Char): String;
 begin
   while (S[1] = Value) and (Length(S) > 0) do S := Copy(S, 2, Length(S));
   strStripL := S;
 end;
 
+{ Trim the right edge. }
 function strStripR(S: String; Value: Char): String;
 begin
   while S[Length(S)] = Value do Dec(S[0]);
   strStripR := S;
 end;
 
+{ Trim both edges. }
 function strStripB(S: String; Value: Char): String;
 begin
   strStripB := strStripR(strStripL(S, Value), Value);
 end;
 
+{ Format date and time fields. }
 function FormatDateTime(DT: DateTime; Format: String): String;
 var
   D, M: String[2];
-  Mon: String[3];
+  Mon: String[3];  { Result of MonthName }
   Y: String[4];
-  H, Min, Sec: String[2];
-  Work: String;
+  H, Min, Sec: String[2];  { Argument to strI2S }
+  Work: String;  { Result of Format }
   P, I: Word;
 begin
   Work := Format;
@@ -373,6 +396,7 @@ begin
   FormatDateTime := Work;
 end;
 
+{ Look up a month name. }
 function MonthName(Month: Word): String;
 begin
   case Month of
@@ -393,10 +417,11 @@ begin
   end;
 end;
 
+{ Convert a buffer to a Pascal string. }
 function BufToStr(var Buf; Len: Byte): String;
 var
   P: Word;
-  Work: String;
+  Work: String;  { Data to copy }
 begin
   Move(Buf, Work[1], Len);
   Work[0] := Chr(Len);
@@ -405,6 +430,7 @@ begin
   BufToStr := Work;
 end;
 
+{ Copy a Pascal string to a buffer. }
 procedure StrToBuf(S: String; Len: Byte; var Buf);
 begin
   if Length(S) >= Len then begin
@@ -416,9 +442,10 @@ begin
   end;
 end;
 
+{ Parse text into a Julian date. }
 function DateStr2Julian(S: String): LongInt;
 var
-  Month, Day, Year: Integer;
+  Month, Day, Year: Integer;  { Calendar fields }
   Temp, Temp2: Real;
 begin
   Month := strS2I(Copy(S, 1, 2));
@@ -432,10 +459,11 @@ begin
   DateStr2Julian := Trunc(Temp);
 end;
 
+{ Parse text into a DOS date. }
 function DateStr2Dos(S: String): LongInt;
 var
-  DT: DateTime;
-  Stamp: LongInt;
+  DT: DateTime;  { Date and time stamp }
+  Stamp: LongInt;  { Argument to PackTime }
 begin
   DT.Year := strS2I(Copy(S, 7, 2));
   if DT.Year < 80 then Inc(DT.Year, 2000) else Inc(DT.Year, 1900);

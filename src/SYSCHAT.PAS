@@ -1,3 +1,4 @@
+{ Local and remote sysop chat. }
 unit SysChat;
 
 {$A+,F+,G+,S-,I+,B-,R-,O+}
@@ -5,7 +6,7 @@ unit SysChat;
 interface
 
 var
-  ChatFile: Text;
+  ChatFile: Text;  { Working text stream }
 
 procedure OpenChatLog;
 procedure CloseChatLog;
@@ -16,6 +17,7 @@ implementation
 
 uses Crt, MCommon, MStrings;
 
+{ Open the chat transcript. }
 procedure OpenChatLog;
 begin
   if Config.ChatLogging then begin
@@ -29,6 +31,7 @@ begin
   end;
 end;
 
+{ Close the chat transcript. }
 procedure CloseChatLog;
 begin
   if not Config.ChatLogging then Exit;
@@ -36,14 +39,16 @@ begin
   Close(ChatFile);
 end;
 
+{ Run the interactive chat loop. }
 procedure SplitChat;
 var
-  LastUser: Boolean;
-  UserStr, SysopStr, Temp1, Temp2: String;
-  Ch: Char;
+  LastUser: Boolean;  { Last chat participant }
+  UserStr, SysopStr, Temp1, Temp2: String;  { Chat input lines }
+  Ch: Char;  { Input character }
   Scratch: Byte; { Reserved local slot in the 1.05 stack frame. }
-  UserX, UserY, SysopX, SysopY: Byte;
+  UserX, UserY, SysopX, SysopY: Byte;  { Chat cursor position }
 
+  { Repaint both chat windows. }
   procedure TotalRedraw;
   begin
     PromptInfo[1] := CurrentUser.Handle;
@@ -177,9 +182,10 @@ begin
   InChat := False;
 end;
 
+{ Run line-oriented chat. }
 procedure LineChat;
 var
-  Ch: Char;
+  Ch: Char;  { Input character }
   Str1, Str2: String;
 begin
   UpdateStatusLine(StatusPointer, '');
