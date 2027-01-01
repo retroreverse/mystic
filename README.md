@@ -42,6 +42,12 @@ Both rebuilt binaries are 100% SHA-256 bit-identical to the original 1999-05-02 
 
 The original DOS distribution archive (`mbbs_105.zip` (377,364 B)) is attached to this repository's **GitHub Releases** so you have all default menus, data files, ANSI screens, and documentation needed to run the BBS. Extract the original archive into a DOS / DOSBox directory and replace the `.EXE` / `.OVR` files with the freshly compiled binaries from `BUILD\`.
 
+## Lineage & Source Provenance
+
+- **BBS Lineage:** Independent Turbo Pascal BBS with Renegade/Iniquity-inspired conventions (`Mystic BBS`)
+- **Surviving Original / Donor Source:** Partial surviving Mystic Pascal source (`mystic`) plus minor shared third-party/utility overlap (`Iniquity 2.6`, `Renegade Y2K`)
+- **Original vs. Reconstructed Coverage:** 25 / 44 units (**56.8%**) match surviving Mystic / donor source; the remaining 19 / 44 units (**43.2%**) were reconstructed directly from the v1.05 DOS binary (see [`docs/LINEAGE_MAP.md`](docs/LINEAGE_MAP.md) for the full unit-by-unit breakdown).
+
 ## Preservation & Rights Disclaimer
 
 I claim **no ownership, copyright, or rights of any kind** over this software or this reconstructed source code. All rights remain with the original author(s) and rights holder(s).
